@@ -683,6 +683,195 @@ button, input, select, textarea {
   padding-bottom: 18px;
 }
 
+
+/* =========================================================
+   BintangCilik 3D WORLD v2.0 — Modern Mobile Game HUD
+   ========================================================= */
+.world3d-stage {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  background: #0ea5e9;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.world3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.w3d-top-hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.w3d-biome-strip {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(11, 16, 38, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: auto;
+}
+
+.w3d-biome-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.w3d-biome-btn.active {
+  background: rgba(251, 191, 36, 0.3);
+  border-color: #fde047;
+  transform: scale(1.08);
+}
+
+.w3d-pill-btn {
+  pointer-events: auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(11, 16, 38, 0.78);
+  backdrop-filter: blur(8px);
+  color: #fde047;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.w3d-guide-pill {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(11, 16, 38, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.w3d-float-pop {
+  position: absolute;
+  top: 98px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #1e1b4b;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.45);
+  animation: popIn 0.2s ease;
+  pointer-events: none;
+}
+
+.w3d-joy-base {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.46);
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.w3d-joy-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.w3d-actions {
+  position: absolute;
+  bottom: 18px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.w3d-jump-btn {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 0 #047857, 0 12px 24px rgba(0, 0, 0, 0.45);
+  color: #022c22;
+  font-weight: 900;
+  font-size: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+  cursor: pointer;
+}
+.w3d-jump-btn span { font-size: 10px; letter-spacing: 0.04em; }
+.w3d-jump-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #047857; }
+
+.w3d-action-btn {
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  border: 2.5px solid #ffffff;
+  color: #1e1b4b;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.55);
+  cursor: pointer;
+  animation: pulseSoft 1.2s ease-in-out infinite;
+}
+
 </style>
 </head>
 <body>
@@ -727,8 +916,8 @@ button, input, select, textarea {
     <!-- Bottom Navigation Dock -->
     <nav class="bottom-nav">
       <button class="nav-item active" data-tab="map">
-        <span class="nav-icon">🏝️</span>
-        <span>Peta</span>
+        <span class="nav-icon">🌍</span>
+        <span>Dunia 3D</span>
       </button>
       <button class="nav-item" data-tab="pet">
         <span class="nav-icon">🐉</span>
@@ -921,7 +1110,7 @@ window.AppData = {
         { day: 2, title: 'Lentera Napas Naga', game: 'calmBalloon', icon: '🎈', reward: 15, trait: 'Emosi' },
         { day: 3, title: 'Batu Kristal Ajaib', game: 'memoryBridge', icon: '💎', reward: 20, trait: 'Memori', chest: true },
         { day: 4, title: 'Bantu Kelinci Hujan', game: 'empathyTown', icon: '🐰', reward: 20, trait: 'Empati' },
-        { day: 5, title: 'Badai Bintang Emas', game: 'starCatcher', icon: '🌟', reward: 25, trait: 'Tangguh' }
+        { day: 5, title: 'Kebun Bibit Pertama', game: 'patienceGarden', icon: '🌱', reward: 25, trait: 'Sabar' }
       ]
     },
     {
@@ -931,7 +1120,7 @@ window.AppData = {
       themeClass: 'island-indep',
       icon: '🌲',
       days: [
-        { day: 6, title: 'Jembatan Sungai Pelangi', game: 'memoryBridge', icon: '🌈', reward: 20, trait: 'Logika', chest: true },
+        { day: 6, title: 'Detektif Wajah Rimba', game: 'emotionDetective', icon: '🕵️', reward: 20, trait: 'Emosi', chest: true },
         { day: 7, title: 'Desa Sahabat Rimba', game: 'empathyTown', icon: '🐻', reward: 20, trait: 'Sosial' },
         { day: 8, title: 'Balon Angin Hutan', game: 'calmBalloon', icon: '🍃', reward: 25, trait: 'Sabar' },
         { day: 9, title: 'Hujan Meteor Ceria', game: 'starCatcher', icon: '☄️', reward: 25, trait: 'Refleks', chest: true },
@@ -946,10 +1135,10 @@ window.AppData = {
       icon: '⛰️',
       days: [
         { day: 11, title: 'Puncak Awan Petir', game: 'starCatcher', icon: '⚡', reward: 30, trait: 'Tangguh' },
-        { day: 12, title: 'Napas Api Tenang', game: 'calmBalloon', icon: '🔥', reward: 30, trait: 'Kontrol', chest: true },
-        { day: 13, title: 'Misi Kura-Kura Hilang', game: 'empathyTown', icon: '🐢', reward: 30, trait: 'Empati' },
+        { day: 12, title: 'Bunga Salju Sabar', game: 'patienceGarden', icon: '🌻', reward: 30, trait: 'Tekun', chest: true },
+        { day: 13, title: 'Misi Kura-Kura Salju', game: 'empathyTown', icon: '🐢', reward: 30, trait: 'Empati' },
         { day: 14, title: 'Teka-Teki Gua Kristal', game: 'memoryBridge', icon: '🔮', reward: 35, trait: 'Analitis' },
-        { day: 15, title: 'Ujian Pahlawan Awan', game: 'starCatcher', icon: '🏆', reward: 40, trait: 'Grit', chest: true }
+        { day: 15, title: 'Detektif Puncak Awan', game: 'emotionDetective', icon: '🏆', reward: 40, trait: 'EQ', chest: true }
       ]
     },
     {
@@ -963,8 +1152,8 @@ window.AppData = {
         { day: 17, title: 'Pesta Warga Kastil', game: 'empathyTown', icon: '🎉', reward: 35, trait: 'Sosial' },
         { day: 18, title: 'Kode Rahasia Raja', game: 'memoryBridge', icon: '👑', reward: 40, trait: 'Logika', chest: true },
         { day: 19, title: 'Galaksi Bintang Raja', game: 'starCatcher', icon: '🌌', reward: 45, trait: 'Tangguh' },
-        { day: 20, title: 'Ritual Napas Juara', game: 'calmBalloon', icon: '✨', reward: 45, trait: 'Sabar' },
-        { day: 21, title: 'Mahkota Pahlawan Cilik', game: 'empathyTown', icon: '🎖️', reward: 100, trait: 'Tuntas', chest: true }
+        { day: 20, title: 'Taman Emas Kerajaan', game: 'patienceGarden', icon: '✨', reward: 45, trait: 'Tuntas' },
+        { day: 21, title: 'Mahkota Pahlawan Cilik', game: 'emotionDetective', icon: '🎖️', reward: 100, trait: 'Juara', chest: true }
       ]
     }
   ],
@@ -1716,6 +1905,58 @@ window.EmpathyTownGame = (() => {
         { id: 'help', icon: '🤝', label: 'Bantu Rapikan' },
         { id: 'run', icon: '🏃', label: 'Lari Pergi' }
       ]
+    },
+    {
+      friend: '🐢',
+      mood: '❄️🥶',
+      name: 'Kura-Kura Tobi',
+      situation: 'Angin gunung dingin sekali, Tobi menggigil kedinginan di luar rumah.',
+      correct: 'scarf',
+      reaction: 'Wah hangat banget syalnya! Terima kasih sahabat baik!',
+      tools: [
+        { id: 'fan', icon: '💨', label: 'Kipas Angin' },
+        { id: 'scarf', icon: '🧣', label: 'Syal Hangat' },
+        { id: 'ice', icon: '🧊', label: 'Es Batu' }
+      ]
+    },
+    {
+      friend: '🐶',
+      mood: '🍽️🥺',
+      name: 'Anjing Piko',
+      situation: 'Bekal makannya lupa dibawa ke sekolah dan perutnya keroncongan.',
+      correct: 'share',
+      reaction: 'Makasih mau berbagi roti denganku! Rasanya enak banget!',
+      tools: [
+        { id: 'share', icon: '🥪', label: 'Berbagi Roti' },
+        { id: 'hide', icon: '🙈', label: 'Sembunyikan' },
+        { id: 'tease', icon: '😜', label: 'Pamerkan' }
+      ]
+    },
+    {
+      friend: '🦊',
+      mood: '🌙😰',
+      name: 'Rubah Riko',
+      situation: 'Mati lampu di kamar dan Riko takut berjalan menuju ruang tamu.',
+      correct: 'lamp',
+      reaction: 'Lenteranya terang sekali! Sekarang aku jadi berani!',
+      tools: [
+        { id: 'lamp', icon: '🔦', label: 'Senter Terang' },
+        { id: 'glasses', icon: '🕶️', label: 'Kacamata Hitam' },
+        { id: 'pillow', icon: '🛏️', label: 'Tutup Mata' }
+      ]
+    },
+    {
+      friend: '🐼',
+      mood: '🧸😢',
+      name: 'Panda Pao',
+      situation: 'Boneka kesayangannya sobek kecil saat sedang bermain.',
+      correct: 'sew',
+      reaction: 'Hore bonekaku rapi lagi! Terima kasih ya sudah menolong!',
+      tools: [
+        { id: 'trash', icon: '🗑️', label: 'Buang Saja' },
+        { id: 'sew', icon: '🧵', label: 'Bantu Jahit' },
+        { id: 'kick', icon: '👟', label: 'Tendang' }
+      ]
     }
   ];
 
@@ -1805,6 +2046,1164 @@ window.EmpathyTownGame = (() => {
   }
 
   return { mount };
+})();
+
+
+// === js/games/patienceGarden.js ===
+/* =========================================================
+   MINI-GAME 5: KEBUN SABAR 3D (Perseverance, Order & Care)
+   Grow 3 magical star flowers step-by-step:
+   1. Tanam Bibit -> 2. Siram Air -> 3. Beri Cahaya -> 4. Panen!
+   Measures: Diligence, Patience, Following Sequence & Responsibility
+   ========================================================= */
+window.PatienceGardenGame = (() => {
+  const STEPS = [
+    { id: 'seed', icon: '🌰', label: 'Tanam Bibit', visual: '🟫', hint: 'Langkah 1: Tanam bibit bintang ke tanah dulu!' },
+    { id: 'water', icon: '🚿', label: 'Siram Air', visual: '🌱', hint: 'Langkah 2: Siram air segar biar tunasnya tumbuh!' },
+    { id: 'sun', icon: '☀️', label: 'Beri Cahaya', visual: '🌿', hint: 'Langkah 3: Beri sinar matahari hangat biar berbunga!' },
+    { id: 'harvest', icon: '✨', label: 'Panen Bintang', visual: '🌻⭐', hint: 'Langkah 4: Bunganya mekar! Petik Bintang Emasnya!' }
+  ];
+
+  function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
+    let plantsDone = 0;
+    const totalPlants = ageProfile.starSpeed < 2.2 ? 2 : 3;
+    let stepIdx = 0;
+    let mistakes = 0;
+
+    function render() {
+      const cur = STEPS[stepIdx];
+      const stageEmoji = stepIdx === 0 ? '🕳️' : STEPS[stepIdx - 1].visual;
+      const pct = Math.round((stepIdx / STEPS.length) * 100);
+      const shuffled = [...STEPS].sort(() => Math.random() - 0.5);
+
+      container.innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="flex items-center justify-between text-xs px-1">
+            <div class="glass-pill px-3 py-1 font-bold">🌻 Pohon Mekar: ${plantsDone} / ${totalPlants}</div>
+            <div class="glass-pill px-3 py-1 text-emerald-300 font-semibold">${mission.title}</div>
+          </div>
+
+          <div class="villager-stage text-center space-y-3" style="background:linear-gradient(180deg,#064e3b 0%,#0f172a 100%);">
+            <div class="text-6xl py-3 animate-float">${stageEmoji}</div>
+            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden max-w-xs mx-auto">
+              <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 transition-all" style="width:${Math.max(10, pct)}%"></div>
+            </div>
+            <div id="pgHint" class="text-xs font-bold text-amber-300">${cur.hint}</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            ${shuffled.map((st) => `
+              <button data-sid="${st.id}" class="tool-tile flex items-center justify-center gap-2.5 py-4">
+                <span class="text-3xl">${st.icon}</span>
+                <span class="text-xs font-extrabold text-white">${st.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (ageProfile.voiceAuto && stepIdx === 0) {
+        SoundFX.speak(cur.hint);
+      }
+
+      container.querySelectorAll('[data-sid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sid = btn.dataset.sid;
+          const hintEl = container.querySelector('#pgHint');
+          if (sid === cur.id) {
+            SoundFX.star();
+            stepIdx++;
+            if (stepIdx >= STEPS.length) {
+              plantsDone++;
+              stepIdx = 0;
+              SoundFX.calmSuccess();
+              onTelemetry({ gardenHarvests: 1 });
+              if (plantsDone >= totalPlants) {
+                SoundFX.fanfare();
+                onComplete({
+                  starsEarned: mission.reward,
+                  summary: `Sabar & telaten! Berhasil menumbuhkan ${totalPlants} Bunga Bintang sampai mekar!`
+                });
+                return;
+              }
+            }
+            render();
+          } else {
+            mistakes++;
+            SoundFX.bump();
+            onTelemetry({ retries: 1 });
+            hintEl.style.color = '#fb7185';
+            hintEl.textContent = `😊 Pelan-pelan ya! ${cur.hint}`;
+          }
+        });
+      });
+    }
+
+    render();
+    return () => {};
+  }
+
+  return { mount };
+})();
+
+
+// === js/games/emotionDetective.js ===
+/* =========================================================
+   MINI-GAME 6: DETEKTIF EKSPRESI (Emotional Intelligence)
+   Fast, playful visual face-emotion matching for everyday moments!
+   Measures: Emotional Literacy, Empathy & Social Perception
+   ========================================================= */
+window.EmotionDetectiveGame = (() => {
+  const CASES = [
+    {
+      scene: '🎂🎉',
+      story: 'Temanmu mendapat kejutan kue ulang tahun dari keluarganya!',
+      answer: 'senang',
+      options: [
+        { id: 'senang', face: '😄', label: 'Senang Sekali' },
+        { id: 'marah', face: '😡', label: 'Marah' },
+        { id: 'takut', face: '😨', label: 'Takut' }
+      ]
+    },
+    {
+      scene: '🍦💧',
+      story: 'Es krim kesukaan adik baru dibeli lalu tidak sengaja jatuh ke tanah...',
+      answer: 'sedih',
+      options: [
+        { id: 'kaget', face: '😲', label: 'Kaget' },
+        { id: 'sedih', face: '😢', label: 'Sedih & Kecewa' },
+        { id: 'bangga', face: '😎', label: 'Bangga' }
+      ]
+    },
+    {
+      scene: '⚡🌩️',
+      story: 'Malam hari tiba-tiba lampu padam dan suara petir menggelegar keras.',
+      answer: 'takut',
+      options: [
+        { id: 'takut', face: '😨', label: 'Takut / Kaget' },
+        { id: 'senang', face: '😁', label: 'Tertawa' },
+        { id: 'ngantuk', face: '😴', label: 'Mengantuk' }
+      ]
+    },
+    {
+      scene: '🏆⭐',
+      story: 'Kamu mencoba berkali-kali naik sepeda meski sempat jatuh, akhirnya berhasil!',
+      answer: 'bangga',
+      options: [
+        { id: 'marah', face: '😠', label: 'Kesal' },
+        { id: 'malu', face: '😳', label: 'Malu' },
+        { id: 'bangga', face: '🤩', label: 'Bangga & Hebat' }
+      ]
+    },
+    {
+      scene: '🧩😤',
+      story: 'Puzzle terakhir susah banget dipasang dan teman merebut potongannya.',
+      answer: 'kesal',
+      options: [
+        { id: 'kesal', face: '😠', label: 'Kesal (Perlu Napas!)' },
+        { id: 'ngantuk', face: '😴', label: 'Ngantuk' },
+        { id: 'senang', face: '😄', label: 'Gembira' }
+      ]
+    }
+  ];
+
+  function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
+    const deck = [...CASES].sort(() => Math.random() - 0.5).slice(0, 3);
+    let idx = 0;
+
+    function render() {
+      const c = deck[idx];
+      container.innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="flex items-center justify-between text-xs px-1">
+            <div class="glass-pill px-3 py-1 font-bold">🕵️ Kasus Emosi: ${idx + 1} / ${deck.length}</div>
+            <div class="glass-pill px-3 py-1 text-amber-300 font-semibold">${mission.title}</div>
+          </div>
+
+          <div class="villager-stage text-center space-y-2.5" style="background:linear-gradient(180deg,#312e81 0%,#0f172a 100%);">
+            <div class="text-5xl py-2 animate-float">${c.scene}</div>
+            <p class="text-sm font-bold text-white leading-snug max-w-xs mx-auto">${c.story}</p>
+            <div id="edMsg" class="text-xs text-sky-300 font-semibold">Menurutmu, ekspresi perasaan mana yang paling cocok?</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            ${c.options.map((o) => `
+              <button data-oid="${o.id}" class="tool-tile py-4">
+                <div class="text-4xl mb-1.5">${o.face}</div>
+                <div class="text-[11px] font-bold text-white leading-tight">${o.label}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (ageProfile.voiceAuto) SoundFX.speak(c.story);
+
+      container.querySelectorAll('[data-oid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const msg = container.querySelector('#edMsg');
+          if (btn.dataset.oid === c.answer) {
+            SoundFX.calmSuccess();
+            onTelemetry({ empathyHelps: 1, emotionReads: 1 });
+            msg.style.color = '#34d399';
+            msg.textContent = '🌟 Tepat sekali! Kamu peka membaca perasaan!';
+            btn.style.borderColor = '#34d399';
+            btn.style.background = 'rgba(16,185,129,0.28)';
+            setTimeout(() => {
+              idx++;
+              if (idx >= deck.length) {
+                SoundFX.fanfare();
+                onComplete({
+                  starsEarned: mission.reward,
+                  summary: 'Detektif Emosi Hebat! Berhasil mengenali semua ekspresi perasaan!'
+                });
+              } else {
+                render();
+              }
+            }, 900);
+          } else {
+            SoundFX.bump();
+            onTelemetry({ empathyRetries: 1 });
+            msg.style.color = '#fbbf24';
+            msg.textContent = '🤔 Coba bayangkan kalau kamu di posisi itu, perasaan apa yang muncul?';
+            btn.style.opacity = '0.45';
+          }
+        });
+      });
+    }
+
+    render();
+    return () => {};
+  }
+
+  return { mount };
+})();
+
+
+// === js/world3d.js ===
+/* =========================================================
+   BintangCilik 3D WORLD v2.0 — Real-Time WebGL 3D Island
+   Powered by Three.js (100% Offline Local Module)
+   Controls: Virtual Joystick + Jump + Tap-to-Walk + WASD
+   ========================================================= */
+window.World3D = (() => {
+  let THREE_REF = null;
+
+  async function ensureThree() {
+    if (THREE_REF) return THREE_REF;
+    if (window.THREE) {
+      THREE_REF = window.THREE;
+      return THREE_REF;
+    }
+    const candidates = ['./three.module.min.js', './vendor/three.module.min.js'];
+    for (const url of candidates) {
+      try {
+        const mod = await import(url);
+        THREE_REF = mod;
+        window.THREE = mod;
+        return mod;
+      } catch (_) {}
+    }
+    throw new Error('Three.js module not found');
+  }
+
+  const BIOMES = {
+    calm: {
+      name: 'Pulau Tenang',
+      icon: '🏝️',
+      sky: 0x38bdf8,
+      fog: 0x7dd3fc,
+      grass: 0x22c55e,
+      cliff: 0xb45309,
+      water: 0x0284c7,
+      sunColor: 0xfffbeb,
+      sunInt: 1.45,
+      ambColor: 0xbfe7ff,
+      ambInt: 0.85,
+      treeTop: 0x16a34a
+    },
+    indep: {
+      name: 'Hutan Mandiri',
+      icon: '🌲',
+      sky: 0xf97316,
+      fog: 0xfdba74,
+      grass: 0x15803d,
+      cliff: 0x78350f,
+      water: 0x0e7490,
+      sunColor: 0xffedd5,
+      sunInt: 1.5,
+      ambColor: 0xfde68a,
+      ambInt: 0.8,
+      treeTop: 0x047857
+    },
+    grit: {
+      name: 'Gunung Tangguh',
+      icon: '⛰️',
+      sky: 0x312e81,
+      fog: 0x4338ca,
+      grass: 0xe0f2fe,
+      cliff: 0x475569,
+      water: 0x1d4ed8,
+      sunColor: 0xe0e7ff,
+      sunInt: 1.35,
+      ambColor: 0x93c5fd,
+      ambInt: 0.9,
+      treeTop: 0x38bdf8
+    },
+    master: {
+      name: 'Kastil Tuntas',
+      icon: '🏰',
+      sky: 0x0b1026,
+      fog: 0x1e1b4b,
+      grass: 0x312e81,
+      cliff: 0x1e1b4b,
+      water: 0x4338ca,
+      sunColor: 0xfef08a,
+      sunInt: 1.4,
+      ambColor: 0xa5b4fc,
+      ambInt: 0.85,
+      treeTop: 0x8b5cf6
+    }
+  };
+
+  const ZONES = [
+    { id: 'starCatcher', title: 'Menara Bintang', label: 'Tangkap Bintang', icon: '⭐', x: 0, z: -10.5, color: 0xfbbf24 },
+    { id: 'calmBalloon', title: 'Danau Lentera', label: 'Lentera Napas', icon: '🎈', x: -10.2, z: -2.2, color: 0x34d399 },
+    { id: 'memoryBridge', title: 'Gerbang Kristal', label: 'Jembatan Kristal', icon: '💎', x: 10.2, z: -2.2, color: 0x38bdf8 },
+    { id: 'empathyTown', title: 'Desa Sahabat', label: 'Kota Sahabat', icon: '🐰', x: -8.0, z: 8.2, color: 0xfb7185 },
+    { id: 'patienceGarden', title: 'Kebun Sabar', label: 'Kebun Sabar', icon: '🌱', x: 8.0, z: 8.2, color: 0x10b981 },
+    { id: 'emotionDetective', title: 'Taman Ekspresi', label: 'Detektif Emosi', icon: '🕵️', x: 0, z: 11.2, color: 0xa78bfa }
+  ];
+
+  // Elevated Obby Stepping Platforms for real 3D jumping!
+  const PLATFORMS = [
+    { x: -3.5, y: 1.0, z: -5.2, r: 1.65 },
+    { x: -1.2, y: 1.9, z: -6.8, r: 1.6 },
+    { x: 1.6, y: 2.8, z: -6.8, r: 1.6 },
+    { x: 4.0, y: 3.6, z: -5.0, r: 1.9, megaStar: true }
+  ];
+
+  function createDragonMesh(THREE, stage, equipped) {
+    const root = new THREE.Group();
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: stage.body, roughness: 0.35, metalness: 0.08 });
+    const bellyMat = new THREE.MeshStandardMaterial({ color: stage.belly, roughness: 0.45 });
+    const hornMat = new THREE.MeshStandardMaterial({ color: stage.horn, roughness: 0.3, metalness: 0.35 });
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.1, metalness: 0.2 });
+    const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const cheekMat = new THREE.MeshBasicMaterial({ color: 0xfb7185 });
+
+    // Torso / Body
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.72, 22, 18), bodyMat);
+    body.position.y = 0.92;
+    body.scale.set(1.0, 0.96, 1.08);
+    body.castShadow = true;
+    root.add(body);
+
+    // Cream Belly
+    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 14), bellyMat);
+    belly.position.set(0, 0.84, 0.42);
+    belly.scale.set(0.95, 0.88, 0.6);
+    root.add(belly);
+
+    // Cute Head
+    const head = new THREE.Group();
+    head.position.set(0, 1.66, 0.22);
+    root.add(head);
+
+    const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.58, 22, 18), bodyMat);
+    headMesh.castShadow = true;
+    head.add(headMesh);
+
+    // Eyes + Specular dots
+    [-0.22, 0.22].forEach((ex) => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), eyeMat);
+      eye.position.set(ex, 0.08, 0.49);
+      head.add(eye);
+      const shine = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), whiteMat);
+      shine.position.set(ex + 0.03, 0.12, 0.57);
+      head.add(shine);
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), cheekMat);
+      cheek.position.set(ex * 1.55, -0.08, 0.44);
+      cheek.scale.set(1.2, 0.65, 0.5);
+      head.add(cheek);
+    });
+
+    // Golden Horns
+    [-0.24, 0.24].forEach((hx, i) => {
+      const horn = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.38, 10), hornMat);
+      horn.position.set(hx, 0.55, -0.06);
+      horn.rotation.z = i === 0 ? 0.35 : -0.35;
+      horn.rotation.x = -0.18;
+      head.add(horn);
+    });
+
+    // Cute Flapping Wings
+    const wingGeo = new THREE.BoxGeometry(0.55, 0.32, 0.08);
+    const wingL = new THREE.Mesh(wingGeo, hornMat);
+    wingL.position.set(-0.74, 1.15, -0.25);
+    wingL.rotation.y = 0.4;
+    root.add(wingL);
+
+    const wingR = new THREE.Mesh(wingGeo, hornMat);
+    wingR.position.set(0.74, 1.15, -0.25);
+    wingR.rotation.y = -0.4;
+    root.add(wingR);
+
+    // Wagging Tail
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.85, 12), bodyMat);
+    tail.position.set(0, 0.7, -0.78);
+    tail.rotation.x = -1.25;
+    root.add(tail);
+
+    // Bouncy Articulated Feet
+    const footGeo = new THREE.SphereGeometry(0.22, 14, 12);
+    const footL = new THREE.Mesh(footGeo, bodyMat);
+    footL.position.set(-0.32, 0.22, 0.14);
+    footL.scale.set(1.0, 0.72, 1.3);
+    footL.castShadow = true;
+    root.add(footL);
+
+    const footR = new THREE.Mesh(footGeo, bodyMat);
+    footR.position.set(0.32, 0.22, 0.14);
+    footR.scale.set(1.0, 0.72, 1.3);
+    footR.castShadow = true;
+    root.add(footR);
+
+    // ===== LIVE 3D EQUIPPED COSTUMES! =====
+    let haloRing = null;
+    if (equipped.includes('crown')) {
+      const crownMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.6, roughness: 0.2 });
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.24, 6), crownMat);
+      crown.position.set(0, 0.66, 0.04);
+      head.add(crown);
+    }
+    if (equipped.includes('glasses')) {
+      const glMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.1, metalness: 0.8 });
+      const rimMat = new THREE.MeshStandardMaterial({ color: 0xfde047, metalness: 0.5, roughness: 0.3 });
+      [-0.22, 0.22].forEach((gx) => {
+        const lens = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.16, 0.06), glMat);
+        lens.position.set(gx, 0.08, 0.56);
+        head.add(lens);
+      });
+      const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.05), rimMat);
+      bridge.position.set(0, 0.09, 0.56);
+      head.add(bridge);
+    }
+    if (equipped.includes('cape')) {
+      const capeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6, side: THREE.DoubleSide });
+      const cape = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.05), capeMat);
+      cape.position.set(0, 0.9, -0.68);
+      cape.rotation.x = 0.35;
+      root.add(cape);
+    }
+    if (equipped.includes('hat')) {
+      const hatMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.4 });
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 18), hatMat);
+      brim.position.set(0, 0.56, 0);
+      head.add(brim);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.72, 16), hatMat);
+      cone.position.set(0, 0.92, 0);
+      head.add(cone);
+    }
+    if (equipped.includes('halo')) {
+      haloRing = new THREE.Group();
+      haloRing.position.y = 1.25;
+      const starMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.11), starMat);
+        orb.position.set(Math.cos(a) * 1.15, Math.sin(i) * 0.15, Math.sin(a) * 1.15);
+        haloRing.add(orb);
+      }
+      root.add(haloRing);
+    }
+
+    return { root, head, wingL, wingR, tail, footL, footR, haloRing };
+  }
+
+  async function mount(container, { state, petStage, biomeKey, onStarCollect, onEnterZone, onBiomeChange, onOpenCampaign, onJumpTelemetry }) {
+    const THREE = await ensureThree();
+    let activeBiome = BIOMES[biomeKey] || BIOMES.calm;
+    let disposed = false;
+    let rafId = null;
+
+    const ageProfile = AppData.ageProfiles[state.ageGroup] || AppData.ageProfiles['6-8'];
+
+    container.innerHTML = `
+      <div class="world3d-stage" id="world3dWrap">
+        <canvas id="world3dCanvas" class="world3d-canvas"></canvas>
+
+        <!-- Top Floating Game HUD -->
+        <div class="w3d-top-hud">
+          <div class="w3d-biome-strip">
+            ${Object.entries(BIOMES).map(([k, b]) => `
+              <button data-biome="${k}" class="w3d-biome-btn ${k === biomeKey ? 'active' : ''}" title="${b.name}">${b.icon}</button>
+            `).join('')}
+          </div>
+          <button id="w3dMapBtn" class="w3d-pill-btn">🗺️ Peta 21 Hari (${state.completedDays.length}/21)</button>
+        </div>
+
+        <!-- Objective Guidance Pill -->
+        <div class="w3d-guide-pill" id="w3dGuidePill">
+          ✨ Geser Joystick / Tap Tanah untuk Jalan — Hampiri Zona Bercahaya!
+        </div>
+
+        <!-- Floating Pop-up Feedback (+1 Star etc.) -->
+        <div id="w3dFloatPop" class="w3d-float-pop hidden">+1 ⭐</div>
+
+        <!-- Bottom-Left Virtual Analog Joystick -->
+        <div id="w3dJoyBase" class="w3d-joy-base">
+          <div id="w3dJoyKnob" class="w3d-joy-knob">🕹️</div>
+        </div>
+
+        <!-- Bottom-Right Jump & Dynamic Zone Action Buttons -->
+        <div class="w3d-actions">
+          <button id="w3dActionBtn" class="w3d-action-btn hidden">✨ MAIN!</button>
+          <button id="w3dJumpBtn" class="w3d-jump-btn">⬆️<span>LOMPAT</span></button>
+        </div>
+      </div>
+    `;
+
+    const wrap = container.querySelector('#world3dWrap');
+    const canvas = container.querySelector('#world3dCanvas');
+    const actionBtn = container.querySelector('#w3dActionBtn');
+    const jumpBtn = container.querySelector('#w3dJumpBtn');
+    const guidePill = container.querySelector('#w3dGuidePill');
+    const floatPop = container.querySelector('#w3dFloatPop');
+    const joyBase = container.querySelector('#w3dJoyBase');
+    const joyKnob = container.querySelector('#w3dJoyKnob');
+
+    // Three.js Scene Setup
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(activeBiome.sky);
+    scene.fog = new THREE.FogExp2(activeBiome.fog, 0.017);
+
+    const w = wrap.clientWidth || 440;
+    const h = wrap.clientHeight || 540;
+    const camera = new THREE.PerspectiveCamera(52, w / h, 0.1, 140);
+    camera.position.set(0, 9.5, 13.5);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    // Lights
+    const hemi = new THREE.HemisphereLight(activeBiome.ambColor, 0x1e293b, activeBiome.ambInt);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(activeBiome.sunColor, activeBiome.sunInt);
+    sun.position.set(14, 24, 12);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.near = 2;
+    sun.shadow.camera.far = 65;
+    sun.shadow.camera.left = -20;
+    sun.shadow.camera.right = 20;
+    sun.shadow.camera.top = 20;
+    sun.shadow.camera.bottom = -20;
+    scene.add(sun);
+
+    // ===== FLOATING SKY ISLAND =====
+    const ISLAND_R = 16.5;
+    const grassMat = new THREE.MeshStandardMaterial({ color: activeBiome.grass, roughness: 0.8 });
+    const cliffMat = new THREE.MeshStandardMaterial({ color: activeBiome.cliff, roughness: 0.9 });
+    const waterMat = new THREE.MeshStandardMaterial({ color: activeBiome.water, roughness: 0.2, metalness: 0.3, transparent: true, opacity: 0.86 });
+
+    const islandTop = new THREE.Mesh(new THREE.CylinderGeometry(ISLAND_R, ISLAND_R - 0.6, 1.4, 42), grassMat);
+    islandTop.position.y = -0.7;
+    islandTop.receiveShadow = true;
+    scene.add(islandTop);
+
+    const islandBottom = new THREE.Mesh(new THREE.ConeGeometry(ISLAND_R - 0.6, 6.5, 24), cliffMat);
+    islandBottom.position.y = -4.6;
+    islandBottom.rotation.x = Math.PI;
+    scene.add(islandBottom);
+
+    // Ocean ring around floating island
+    const ocean = new THREE.Mesh(new THREE.CylinderGeometry(52, 52, 0.4, 48), waterMat);
+    ocean.position.y = -2.4;
+    scene.add(ocean);
+
+    // Central Golden Star Compass Plaza
+    const plaza = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.2, 3.4, 0.08, 28),
+      new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 })
+    );
+    plaza.position.y = 0.02;
+    plaza.receiveShadow = true;
+    scene.add(plaza);
+
+    // Shimmering Lake near Calm Balloon zone
+    const lake = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.3, 3.3, 0.08, 28),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.12, metalness: 0.35 })
+    );
+    lake.position.set(-10.2, 0.03, -2.2);
+    scene.add(lake);
+
+    // Stylized 3D Trees around the perimeter
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
+    const leafMat = new THREE.MeshStandardMaterial({ color: activeBiome.treeTop, roughness: 0.75 });
+    const treeCoords = [
+      [-13, -8], [-6, -13], [6, -13], [13, -8],
+      [-13.5, 4], [13.5, 4], [-11, 11.5], [11, 11.5],
+      [-4.5, 13.5], [4.5, 13.5], [12.5, -10.5], [-12.5, -10.5]
+    ];
+    const trees = [];
+    treeCoords.forEach(([tx, tz], i) => {
+      const tg = new THREE.Group();
+      tg.position.set(tx, 0, tz);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 1.6, 8), trunkMat);
+      trunk.position.y = 0.8;
+      trunk.castShadow = true;
+      tg.add(trunk);
+      if (i % 2 === 0) {
+        const cone1 = new THREE.Mesh(new THREE.ConeGeometry(1.35, 2.2, 10), leafMat);
+        cone1.position.y = 2.2;
+        cone1.castShadow = true;
+        tg.add(cone1);
+        const cone2 = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.7, 10), leafMat);
+        cone2.position.y = 3.3;
+        tg.add(cone2);
+      } else {
+        const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.18, 1), leafMat);
+        crown.position.y = 2.3;
+        crown.castShadow = true;
+        tg.add(crown);
+      }
+      scene.add(tg);
+      trees.push(tg);
+    });
+
+    // Cute Village House + Hopping 3D Bunny Friend at Empathy Town
+    const house = new THREE.Group();
+    house.position.set(-10.2, 0, 9.6);
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.9, 2.2), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 }));
+    walls.position.y = 0.95;
+    walls.castShadow = true;
+    house.add(walls);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.15, 1.5, 4), new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.6 }));
+    roof.position.y = 2.6;
+    roof.rotation.y = Math.PI / 4;
+    roof.castShadow = true;
+    house.add(roof);
+    scene.add(house);
+
+    const bunny = new THREE.Group();
+    bunny.position.set(-7.6, 0, 8.6);
+    const bMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
+    const bBody = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 12), bMat);
+    bBody.position.y = 0.45;
+    bunny.add(bBody);
+    const bHead = new THREE.Mesh(new THREE.SphereGeometry(0.35, 14, 12), bMat);
+    bHead.position.y = 1.0;
+    bunny.add(bHead);
+    [-0.12, 0.12].forEach((ex) => {
+      const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.32, 6, 8), bMat);
+      ear.position.set(ex, 1.48, 0);
+      bunny.add(ear);
+    });
+    scene.add(bunny);
+
+    // 3D Crystal Spires at Memory Bridge
+    [0x38bdf8, 0x34d399, 0xfbbf24, 0xc084fc].forEach((col, i) => {
+      const crys = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.65, 0),
+        new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.35, roughness: 0.15 })
+      );
+      const a = (i / 4) * Math.PI * 2;
+      crys.position.set(10.2 + Math.cos(a) * 1.7, 1.15, -2.2 + Math.sin(a) * 1.7);
+      crys.scale.set(0.75, 1.75, 0.75);
+      scene.add(crys);
+    });
+
+    // 3D Obby Stepping Platforms!
+    const platMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.25 });
+    const platTopMat = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.5 });
+    PLATFORMS.forEach((pl) => {
+      const pg = new THREE.Group();
+      pg.position.set(pl.x, pl.y - 0.22, pl.z);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(pl.r, pl.r * 0.85, 0.44, 18), platMat);
+      base.castShadow = true;
+      base.receiveShadow = true;
+      pg.add(base);
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(pl.r * 0.92, pl.r * 0.92, 0.08, 18), platTopMat);
+      top.position.y = 0.23;
+      top.receiveShadow = true;
+      pg.add(top);
+      scene.add(pg);
+    });
+
+    // Drifting Fluffy 3D Clouds in Sky
+    const clouds = [];
+    const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, transparent: true, opacity: 0.92 });
+    for (let i = 0; i < 6; i++) {
+      const cg = new THREE.Group();
+      for (let j = 0; j < 3; j++) {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(1.4 - j * 0.22, 12, 10), cloudMat);
+        puff.position.set((j - 1) * 1.1, j === 1 ? 0.35 : 0, 0);
+        cg.add(puff);
+      }
+      cg.position.set(-20 + i * 8, 12 + (i % 3) * 2.2, -16 - (i % 2) * 8);
+      scene.add(cg);
+      clouds.push(cg);
+    }
+
+    // 6 Glowing Mission Zone Portals on Ground
+    const zoneRings = [];
+    ZONES.forEach((z) => {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.75, 0.14, 12, 32),
+        new THREE.MeshStandardMaterial({ color: z.color, emissive: z.color, emissiveIntensity: 0.55 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(z.x, 0.14, z.z);
+      scene.add(ring);
+
+      const beacon = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.55, 0),
+        new THREE.MeshStandardMaterial({ color: z.color, emissive: z.color, emissiveIntensity: 0.65, roughness: 0.2 })
+      );
+      beacon.position.set(z.x, 2.3, z.z);
+      scene.add(beacon);
+      zoneRings.push({ z, ring, beacon });
+    });
+
+    // Collectible Spinning 3D Golden Stars scattered around the Island + Obby Top!
+    const starMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.5, metalness: 0.4, roughness: 0.2 });
+    const collectibles = [];
+    const starSpots = [
+      [-4.5, 1.1, 2.5], [4.5, 1.1, 2.5], [0, 1.1, -3.2],
+      [-5.5, 1.1, -7.5], [5.5, 1.1, -7.5], [-4.8, 1.1, 6.5],
+      [4.8, 1.1, 6.5], [0, 1.1, 6.5],
+      [-3.5, 2.1, -5.2], [4.0, 4.8, -5.0, true] // Mega star atop Obby!
+    ];
+    starSpots.forEach(([sx, sy, sz, mega]) => {
+      const m = new THREE.Mesh(new THREE.OctahedronGeometry(mega ? 0.68 : 0.42, 0), starMat);
+      m.position.set(sx, sy, sz);
+      m.castShadow = true;
+      scene.add(m);
+      collectibles.push({ mesh: m, baseY: sy, active: true, respawnAt: 0, mega: !!mega });
+    });
+
+    // Patrolling 3D Storm Cloud (for ages 6-8 & 9-12)
+    let stormCloud = null;
+    if (state.ageGroup !== '3-5') {
+      stormCloud = new THREE.Group();
+      const sm = new THREE.MeshStandardMaterial({ color: 0x4c1d95, emissive: 0x6d28d9, emissiveIntensity: 0.35, roughness: 0.7 });
+      [-0.5, 0, 0.5].forEach((ox, i) => {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(i === 1 ? 0.65 : 0.48, 12, 10), sm);
+        s.position.set(ox, 0, 0);
+        stormCloud.add(s);
+      });
+      stormCloud.position.set(3, 1.35, 3);
+      scene.add(stormCloud);
+    }
+
+    // Tap-to-walk target ring
+    const tapRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.45, 0.68, 24),
+      new THREE.MeshBasicMaterial({ color: 0x34d399, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+    );
+    tapRing.rotation.x = -Math.PI / 2;
+    tapRing.position.y = 0.08;
+    tapRing.visible = false;
+    scene.add(tapRing);
+
+    // 3D Particle burst pool
+    const burstParticles = [];
+    const partGeo = new THREE.SphereGeometry(0.12, 6, 6);
+    function spawn3DBurst(pos, colorHex) {
+      const pm = new THREE.MeshBasicMaterial({ color: colorHex });
+      for (let i = 0; i < 12; i++) {
+        const mesh = new THREE.Mesh(partGeo, pm);
+        mesh.position.copy(pos);
+        scene.add(mesh);
+        const a = (i / 12) * Math.PI * 2;
+        burstParticles.push({
+          mesh,
+          vx: Math.cos(a) * (2.2 + Math.random() * 2.5),
+          vy: 2.8 + Math.random() * 3.0,
+          vz: Math.sin(a) * (2.2 + Math.random() * 2.5),
+          life: 0.55
+        });
+      }
+    }
+
+    // ===== PLAYABLE 3D NAGA CIO CHARACTER =====
+    const dragon = createDragonMesh(THREE, petStage, state.equippedItems || []);
+    scene.add(dragon.root);
+
+    // Floating 3D Guide Arrow above Naga Cio pointing to next mission
+    const arrowMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+    const guideArrow = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.55, 8), arrowMat);
+    guideArrow.rotation.x = Math.PI / 2;
+    guideArrow.position.set(0, 2.85, 0);
+    scene.add(guideArrow);
+
+    // Player Physics & Input State
+    const pos = new THREE.Vector3(0, 0, 2.0);
+    let velY = 0;
+    let grounded = true;
+    let facing = 0.25;
+    let walkPhase = 0;
+    let joyVec = { x: 0, y: 0 };
+    let tapTarget = null;
+    const keys = {};
+    let nearZone = null;
+    let hitCooldown = 0;
+
+    function showPop(txt) {
+      floatPop.textContent = txt;
+      floatPop.classList.remove('hidden');
+      clearTimeout(showPop._t);
+      showPop._t = setTimeout(() => floatPop.classList.add('hidden'), 1100);
+    }
+
+    function doJump() {
+      if (!grounded) return;
+      velY = 9.2;
+      grounded = false;
+      SoundFX.click();
+      spawn3DBurst(new THREE.Vector3(pos.x, pos.y + 0.15, pos.z), 0xe2e8f0);
+      if (onJumpTelemetry) onJumpTelemetry();
+    }
+
+    // Virtual Joystick Pointer Handling
+    let joyActive = false;
+    let joyPid = null;
+    function updateJoy(clientX, clientY) {
+      const r = joyBase.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const maxR = r.width * 0.36;
+      let dx = clientX - cx;
+      let dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) {
+        dx = (dx / dist) * maxR;
+        dy = (dy / dist) * maxR;
+      }
+      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      joyVec.x = dx / maxR;
+      joyVec.y = dy / maxR;
+      if (Math.hypot(joyVec.x, joyVec.y) > 0.12) {
+        tapTarget = null;
+        tapRing.visible = false;
+      }
+    }
+
+    joyBase.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      joyActive = true;
+      joyPid = e.pointerId;
+      joyBase.setPointerCapture(e.pointerId);
+      updateJoy(e.clientX, e.clientY);
+    });
+    joyBase.addEventListener('pointermove', (e) => {
+      if (!joyActive || e.pointerId !== joyPid) return;
+      updateJoy(e.clientX, e.clientY);
+    });
+    function releaseJoy() {
+      joyActive = false;
+      joyPid = null;
+      joyVec.x = 0;
+      joyVec.y = 0;
+      joyKnob.style.transform = 'translate(0px, 0px)';
+    }
+    joyBase.addEventListener('pointerup', releaseJoy);
+    joyBase.addEventListener('pointercancel', releaseJoy);
+
+    // Tap-to-Walk Raycaster on 3D Canvas (super intuitive for 3-5 yr olds!)
+    const raycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(ndc, camera);
+      const hitPt = new THREE.Vector3();
+      if (raycaster.ray.intersectPlane(groundPlane, hitPt)) {
+        const len = Math.hypot(hitPt.x, hitPt.z);
+        if (len <= ISLAND_R - 1.2) {
+          tapTarget = hitPt;
+          tapRing.position.set(hitPt.x, 0.08, hitPt.z);
+          tapRing.visible = true;
+          SoundFX.click();
+        }
+      }
+    });
+
+    jumpBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      doJump();
+    });
+
+    actionBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (nearZone) {
+        SoundFX.star();
+        onEnterZone(nearZone.id);
+      }
+    });
+
+    container.querySelector('#w3dMapBtn').addEventListener('click', () => {
+      SoundFX.click();
+      onOpenCampaign();
+    });
+
+    container.querySelectorAll('[data-biome]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SoundFX.click();
+        const bk = btn.dataset.biome;
+        activeBiome = BIOMES[bk];
+        scene.background.setHex(activeBiome.sky);
+        scene.fog.color.setHex(activeBiome.fog);
+        grassMat.color.setHex(activeBiome.grass);
+        cliffMat.color.setHex(activeBiome.cliff);
+        waterMat.color.setHex(activeBiome.water);
+        leafMat.color.setHex(activeBiome.treeTop);
+        sun.color.setHex(activeBiome.sunColor);
+        hemi.color.setHex(activeBiome.ambColor);
+        container.querySelectorAll('[data-biome]').forEach((b) => b.classList.toggle('active', b.dataset.biome === bk));
+        showPop(`${activeBiome.icon} ${activeBiome.name}`);
+        if (onBiomeChange) onBiomeChange(bk);
+      });
+    });
+
+    function onKeyDown(e) {
+      keys[e.code] = true;
+      if (e.code === 'Space') { e.preventDefault(); doJump(); }
+      if ((e.code === 'KeyE' || e.code === 'Enter') && nearZone) {
+        SoundFX.star();
+        onEnterZone(nearZone.id);
+      }
+    }
+    function onKeyUp(e) { keys[e.code] = false; }
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+
+    function onResize() {
+      if (disposed) return;
+      const nw = wrap.clientWidth || 440;
+      const nh = wrap.clientHeight || 540;
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh, false);
+    }
+    window.addEventListener('resize', onResize);
+
+    // ===== MAIN 60FPS GAME LOOP =====
+    let lastTime = performance.now();
+    const moveSpeed = state.ageGroup === '3-5' ? 6.2 : (state.ageGroup === '9-12' ? 8.6 : 7.4);
+
+    function animate(now) {
+      if (disposed) return;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const t = now * 0.001;
+
+      // Compute movement input (Joystick + Keyboard + Tap-to-Walk)
+      let ix = joyVec.x;
+      let iz = joyVec.y;
+      if (keys.ArrowLeft || keys.KeyA) ix -= 1;
+      if (keys.ArrowRight || keys.KeyD) ix += 1;
+      if (keys.ArrowUp || keys.KeyW) iz -= 1;
+      if (keys.ArrowDown || keys.KeyS) iz += 1;
+
+      if (Math.hypot(ix, iz) > 0.05) {
+        tapTarget = null;
+        tapRing.visible = false;
+      } else if (tapTarget) {
+        const dx = tapTarget.x - pos.x;
+        const dz = tapTarget.z - pos.z;
+        const d = Math.hypot(dx, dz);
+        if (d < 0.45) {
+          tapTarget = null;
+          tapRing.visible = false;
+        } else {
+          ix = dx / d;
+          iz = dz / d;
+        }
+      }
+
+      const mag = Math.hypot(ix, iz);
+      const moving = mag > 0.06;
+      if (moving) {
+        const nx = ix / Math.max(1, mag);
+        const nz = iz / Math.max(1, mag);
+        pos.x += nx * moveSpeed * dt;
+        pos.z += nz * moveSpeed * dt;
+
+        // Keep Naga Cio safely on the floating island
+        const rLen = Math.hypot(pos.x, pos.z);
+        if (rLen > ISLAND_R - 1.15) {
+          pos.x = (pos.x / rLen) * (ISLAND_R - 1.15);
+          pos.z = (pos.z / rLen) * (ISLAND_R - 1.15);
+        }
+
+        const targetAngle = Math.atan2(nx, nz);
+        let diff = targetAngle - facing;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        facing += diff * Math.min(1, dt * 12);
+        walkPhase += dt * 13;
+      }
+
+      // Gravity & 3D Platform Landing Collision
+      let floorY = 0;
+      for (const pl of PLATFORMS) {
+        const pd = Math.hypot(pos.x - pl.x, pos.z - pl.z);
+        if (pd < pl.r && pos.y >= pl.y - 0.55) {
+          floorY = Math.max(floorY, pl.y);
+        }
+      }
+      velY -= 24 * dt;
+      pos.y += velY * dt;
+      if (pos.y <= floorY) {
+        pos.y = floorY;
+        velY = 0;
+        grounded = true;
+      } else {
+        grounded = false;
+      }
+
+      // Update Dragon 3D Transform & Cute Articulation
+      dragon.root.position.set(pos.x, pos.y + (moving && grounded ? Math.abs(Math.sin(walkPhase)) * 0.14 : 0), pos.z);
+      dragon.root.rotation.y = facing;
+      dragon.footL.position.z = 0.14 + (moving ? Math.sin(walkPhase) * 0.22 : 0);
+      dragon.footR.position.z = 0.14 - (moving ? Math.sin(walkPhase) * 0.22 : 0);
+      dragon.wingL.rotation.z = Math.sin(t * (grounded ? 5 : 16)) * 0.35;
+      dragon.wingR.rotation.z = -Math.sin(t * (grounded ? 5 : 16)) * 0.35;
+      dragon.tail.rotation.z = Math.sin(t * 7) * 0.22;
+      dragon.head.rotation.x = Math.sin(t * 2.5) * 0.05;
+      if (dragon.haloRing) dragon.haloRing.rotation.y = t * 1.8;
+
+      // Smooth Third-Person Follow Camera
+      const camTargetX = pos.x * 0.82;
+      const camTargetY = pos.y + 8.6;
+      const camTargetZ = pos.z + 11.4;
+      camera.position.x += (camTargetX - camera.position.x) * Math.min(1, dt * 4.5);
+      camera.position.y += (camTargetY - camera.position.y) * Math.min(1, dt * 4.5);
+      camera.position.z += (camTargetZ - camera.position.z) * Math.min(1, dt * 4.5);
+      camera.lookAt(pos.x, pos.y + 1.1, pos.z - 0.5);
+
+      // Animate Environment (Clouds, Bunny, Portals, Stars, Storm Cloud)
+      clouds.forEach((c, i) => {
+        c.position.x += dt * (0.4 + i * 0.08);
+        if (c.position.x > 26) c.position.x = -26;
+      });
+      bunny.position.y = Math.abs(Math.sin(t * 4.5)) * 0.45;
+      bunny.rotation.y = Math.sin(t * 1.5) * 0.6;
+      tapRing.scale.setScalar(1 + Math.sin(t * 8) * 0.12);
+
+      // Zone Beacons & Proximity Detection
+      let foundZone = null;
+      zoneRings.forEach(({ z, ring, beacon }) => {
+        beacon.rotation.y = t * 2.0;
+        beacon.position.y = 2.2 + Math.sin(t * 3 + z.x) * 0.28;
+        ring.scale.setScalar(1 + Math.sin(t * 3.5) * 0.05);
+        const d = Math.hypot(pos.x - z.x, pos.z - z.z);
+        if (d < 2.65) foundZone = z;
+      });
+
+      if (foundZone !== nearZone) {
+        nearZone = foundZone;
+        if (nearZone) {
+          actionBtn.textContent = `${nearZone.icon} MAIN: ${nearZone.label}`;
+          actionBtn.classList.remove('hidden');
+          guidePill.textContent = `🎯 Kamu di ${nearZone.title}! Klik tombol emas untuk bermain!`;
+        } else {
+          actionBtn.classList.add('hidden');
+          guidePill.textContent = `✨ Jalan & Lompat di ${activeBiome.name} — Hampiri Zona Bercahaya!`;
+        }
+      }
+
+      // Guide Arrow points to first zone (or rotating next mission)
+      const targetZone = ZONES[state.completedDays.length % ZONES.length];
+      guideArrow.position.set(pos.x, pos.y + 3.05 + Math.sin(t * 4) * 0.12, pos.z);
+      guideArrow.lookAt(targetZone.x, pos.y + 3.05, targetZone.z);
+
+      // Collectibles
+      collectibles.forEach((c) => {
+        if (!c.active) {
+          if (t >= c.respawnAt) {
+            c.active = true;
+            c.mesh.visible = true;
+          }
+          return;
+        }
+        c.mesh.rotation.y = t * 2.8;
+        c.mesh.position.y = c.baseY + Math.sin(t * 3.5 + c.mesh.position.x) * 0.18;
+        const dist = pos.distanceTo(new THREE.Vector3(c.mesh.position.x, c.mesh.position.y - 0.8, c.mesh.position.z));
+        if (dist < 1.35) {
+          c.active = false;
+          c.mesh.visible = false;
+          c.respawnAt = t + 14;
+          const pts = c.mega ? 3 : 1;
+          if (c.mega) SoundFX.megaStar();
+          else SoundFX.star();
+          spawn3DBurst(c.mesh.position, 0xfde047);
+          showPop(c.mega ? '🌈 MEGA BINTANG +3 ⭐' : '+1 ⭐ Bintang!');
+          if (onStarCollect) onStarCollect(pts);
+        }
+      });
+
+      // Patrolling Storm Cloud
+      if (stormCloud) {
+        if (hitCooldown > 0) hitCooldown -= dt;
+        const sp = state.ageGroup === '9-12' ? 1.15 : 0.72;
+        stormCloud.position.x = Math.cos(t * sp) * 6.2;
+        stormCloud.position.z = Math.sin(t * sp) * 6.2 - 1.5;
+        stormCloud.position.y = 1.45 + Math.sin(t * 5) * 0.2;
+        const cd = Math.hypot(pos.x - stormCloud.position.x, pos.z - stormCloud.position.z);
+        if (cd < 1.4 && pos.y < 1.8 && hitCooldown <= 0) {
+          hitCooldown = 1.8;
+          velY = 6.2;
+          grounded = false;
+          SoundFX.bump();
+          spawn3DBurst(stormCloud.position, 0xfb7185);
+          showPop('⛈️ Ups kena awan! Lompat lagi yuk!');
+        }
+      }
+
+      // 3D Burst Particles
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const p = burstParticles[i];
+        p.life -= dt;
+        if (p.life <= 0) {
+          scene.remove(p.mesh);
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        p.vy -= 12 * dt;
+        p.mesh.position.x += p.vx * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.position.z += p.vz * dt;
+        p.mesh.scale.setScalar(Math.max(0.01, p.life / 0.55));
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    rafId = requestAnimationFrame(animate);
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('resize', onResize);
+      renderer.dispose();
+    };
+  }
+
+  return { mount, ZONES, BIOMES };
 })();
 
 
@@ -2080,12 +3479,12 @@ window.ParentAnalytics = (() => {
     const completedQuests = state.completedQuests.length;
     const completedDays = state.completedDays.length;
 
-    const emosi = clamp(55 + t.breathPerfect * 9 - t.breathRush * 4 - t.breathBurst * 4 + completedQuests * 2);
-    const kemandirian = clamp(52 + completedQuests * 9 + completedDays * 3);
-    const ketangguhan = clamp(54 + t.retries * 8 + t.starsCaught * 1.2 + completedDays * 2);
-    const fokus = clamp(56 + t.memoryWins * 8 + t.starsCaught * 1.5 - t.cloudsHit * 3 - t.memoryMistakes * 3);
-    const empati = clamp(58 + t.empathyHelps * 9 + t.fastHelps * 4 - t.empathyRetries * 3);
-    const tanggungJawab = clamp(50 + completedDays * 4 + completedQuests * 7);
+    const emosi = clamp(55 + t.breathPerfect * 9 + (t.emotionReads || 0) * 6 - t.breathRush * 4 - t.breathBurst * 4 + completedQuests * 2);
+    const kemandirian = clamp(52 + completedQuests * 9 + completedDays * 3 + Math.min(12, (t.world3dStars || 0) * 1.5));
+    const ketangguhan = clamp(54 + t.retries * 8 + t.starsCaught * 1.2 + Math.min(10, (t.jumps3d || 0) * 0.6) + completedDays * 2);
+    const fokus = clamp(56 + t.memoryWins * 8 + t.starsCaught * 1.5 + (t.gardenHarvests || 0) * 6 - t.cloudsHit * 3 - t.memoryMistakes * 3);
+    const empati = clamp(58 + t.empathyHelps * 9 + t.fastHelps * 4 + (t.emotionReads || 0) * 5 - t.empathyRetries * 3);
+    const tanggungJawab = clamp(50 + completedDays * 4 + completedQuests * 7 + (t.gardenHarvests || 0) * 8);
 
     // Dominant Learning Style & Talent Inference
     const styles = [
@@ -2271,6 +3670,7 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
     petExp: 35,
     ownedItems: [],
     equippedItems: [],
+    activeBiome: 'calm',
     completedDays: [],
     completedQuests: [],
     pin: '1234',
@@ -2288,7 +3688,11 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
       memoryMistakes: 0,
       empathyHelps: 0,
       fastHelps: 0,
-      empathyRetries: 0
+      empathyRetries: 0,
+      world3dStars: 0,
+      jumps3d: 0,
+      gardenHarvests: 0,
+      emotionReads: 0
     }
   };
 
@@ -2473,105 +3877,102 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
     saveState();
   }
 
-  /* ==================== TAB 1: WORLD MAP ==================== */
-  function renderMap() {
+  /* ==================== TAB 1: DUNIA 3D INTERAKTIF ==================== */
+  function openCampaignModal() {
     const nextDay = Math.min(21, state.completedDays.length + 1);
     const pct = Math.round((state.completedDays.length / 21) * 100);
+    openModal(`
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-white">🗺️ Peta Petualangan 21 Hari</h2>
+            <p class="text-[11px] text-slate-300">Progres: <strong class="text-amber-300">${state.completedDays.length}/21 Misi (${pct}%)</strong></p>
+          </div>
+          <button id="closeCampBtn" class="btn-ghost px-3 py-1.5 text-xs font-bold">✕</button>
+        </div>
+        ${AppData.islands.map((island) => `
+          <div class="space-y-2">
+            <div class="island-banner ${island.themeClass}" style="padding:10px 14px;">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">${island.icon} ${island.name}</span>
+                <span class="text-[10px] font-bold bg-black/25 px-2 py-0.5 rounded-full">Hari ${island.days[0].day}–${island.days[island.days.length - 1].day}</span>
+              </div>
+            </div>
+            <div class="mission-grid">
+              ${island.days.map((m) => {
+                const done = state.completedDays.includes(m.day);
+                const unlocked = done || m.day <= nextDay || m.day <= 6;
+                const isCurrent = m.day === nextDay;
+                return `
+                  <button data-mday="${m.day}" class="mission-node ${done ? 'completed' : ''} ${isCurrent ? 'current' : ''} ${!unlocked ? 'locked' : ''}">
+                    <div class="text-[10px] font-bold text-slate-300">H${m.day} ${m.chest ? '🎁' : ''}</div>
+                    <div class="text-xl my-0.5">${done ? '✅' : (unlocked ? m.icon : '🔒')}</div>
+                    <div class="text-[10px] font-bold leading-tight text-white line-clamp-2">${m.title}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `, (root) => {
+      root.querySelector('#closeCampBtn').addEventListener('click', closeModal);
+      root.querySelectorAll('[data-mday]').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (b.classList.contains('locked')) {
+            SoundFX.bump();
+            showToast('Selesaikan misi sebelumnya untuk membuka level ini! 🔒');
+            return;
+          }
+          const day = Number(b.dataset.mday);
+          const m = AppData.islands.flatMap((i) => i.days).find((d) => d.day === day);
+          closeModal();
+          launchMission(m, false);
+        });
+      });
+    });
+  }
 
+  function renderMap() {
     mainView.innerHTML = `
-      <!-- Hero Welcome Banner -->
-      <section class="glass-card p-4 relative overflow-hidden">
-        <div class="flex items-center justify-between gap-3">
-          <div class="space-y-1">
-            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
-              Petualangan Hari ke-${nextDay} / 21
-            </span>
-            <h1 class="text-lg font-bold text-white leading-snug">Halo, Pahlawan ${state.childName}! ✨</h1>
-            <p class="text-xs text-slate-300">Main 1 misi seru hari ini untuk melatih ${state.petName}!</p>
-          </div>
-          <div class="w-20 shrink-0">${renderDragonSVG(78)}</div>
-        </div>
-        <div class="mt-3 space-y-1">
-          <div class="flex justify-between text-[11px] text-slate-300">
-            <span>Progres 21 Hari</span>
-            <span class="font-bold text-amber-300">${pct}% (${state.completedDays.length}/21)</span>
-          </div>
-          <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 transition-all" style="width:${Math.max(5, pct)}%"></div>
-          </div>
-        </div>
+      <!-- LIVE THREE.JS 3D OPEN-ISLAND WORLD -->
+      <section id="world3dMount" class="animate-pop">
+        <div class="glass-card p-6 text-center text-xs text-slate-300">⏳ Memuat Dunia Pulau 3D BintangCilik...</div>
       </section>
 
-      <!-- Quick Free-Play Arcade Bar (Biar Review / Anak Bisa Coba 4 Game Kapan Saja!) -->
+      <!-- 6 Zona Misi Cepat (Jalan di 3D atau Tap Langsung!) -->
       <section class="glass-card p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">🎮 Arena 4 Game Utama (Bebas Pilih)</h2>
-          <button id="btnQuickVideo" class="text-[11px] font-bold text-amber-300 underline">🎬 Video Panduan</button>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">🎮 6 Zona Game (Jalan di 3D / Tap)</h2>
+          <button id="btnQuickVideo" class="btn-ghost px-2.5 py-1 text-[11px] font-bold text-amber-300 shrink-0">🎬 Panduan</button>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button data-quick="starCatcher" class="btn-ghost p-2.5 text-left flex items-center gap-2.5">
-            <span class="text-2xl">⭐</span>
-            <div>
-              <div class="text-xs font-bold">Tangkap Bintang</div>
-              <div class="text-[10px] text-slate-400">Fokus &amp; Tangguh</div>
-            </div>
+          <button data-quick="starCatcher" class="btn-ghost p-2.5 text-left flex items-center gap-2">
+            <span class="text-xl">⭐</span>
+            <div><div class="text-xs font-bold">Tangkap Bintang</div><div class="text-[10px] text-slate-400">Fokus &amp; Tangguh</div></div>
           </button>
-          <button data-quick="calmBalloon" class="btn-ghost p-2.5 text-left flex items-center gap-2.5">
-            <span class="text-2xl">🎈</span>
-            <div>
-              <div class="text-xs font-bold">Lentera Napas</div>
-              <div class="text-[10px] text-slate-400">Sabar &amp; Emosi</div>
-            </div>
+          <button data-quick="calmBalloon" class="btn-ghost p-2.5 text-left flex items-center gap-2">
+            <span class="text-xl">🎈</span>
+            <div><div class="text-xs font-bold">Lentera Napas</div><div class="text-[10px] text-slate-400">Sabar &amp; Emosi</div></div>
           </button>
-          <button data-quick="memoryBridge" class="btn-ghost p-2.5 text-left flex items-center gap-2.5">
-            <span class="text-2xl">💎</span>
-            <div>
-              <div class="text-xs font-bold">Jembatan Kristal</div>
-              <div class="text-[10px] text-slate-400">Memori &amp; Logika</div>
-            </div>
+          <button data-quick="memoryBridge" class="btn-ghost p-2.5 text-left flex items-center gap-2">
+            <span class="text-xl">💎</span>
+            <div><div class="text-xs font-bold">Jembatan Kristal</div><div class="text-[10px] text-slate-400">Memori &amp; Logika</div></div>
           </button>
-          <button data-quick="empathyTown" class="btn-ghost p-2.5 text-left flex items-center gap-2.5">
-            <span class="text-2xl">🐰</span>
-            <div>
-              <div class="text-xs font-bold">Kota Sahabat</div>
-              <div class="text-[10px] text-slate-400">Empati &amp; Sosial</div>
-            </div>
+          <button data-quick="empathyTown" class="btn-ghost p-2.5 text-left flex items-center gap-2">
+            <span class="text-xl">🐰</span>
+            <div><div class="text-xs font-bold">Kota Sahabat</div><div class="text-[10px] text-slate-400">Empati &amp; Sosial</div></div>
+          </button>
+          <button data-quick="patienceGarden" class="btn-ghost p-2.5 text-left flex items-center gap-2">
+            <span class="text-xl">🌱</span>
+            <div><div class="text-xs font-bold">Kebun Sabar</div><div class="text-[10px] text-slate-400">Tekun &amp; Tuntas</div></div>
+          </button>
+          <button data-quick="emotionDetective" class="btn-ghost p-2.5 text-left flex items-center gap-2">
+            <span class="text-xl">🕵️</span>
+            <div><div class="text-xs font-bold">Detektif Emosi</div><div class="text-[10px] text-slate-400">Peka Perasaan</div></div>
           </button>
         </div>
       </section>
-
-      <!-- 4 Islands 21-Day Campaign -->
-      ${AppData.islands.map((island) => `
-        <section class="space-y-2.5">
-          <div class="island-banner ${island.themeClass}">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-base font-bold text-white">${island.icon} ${island.name}</h2>
-                <p class="text-xs text-white/85">${island.subtitle}</p>
-              </div>
-              <span class="text-xs font-extrabold bg-black/25 px-2.5 py-1 rounded-full">
-                Hari ${island.days[0].day}–${island.days[island.days.length - 1].day}
-              </span>
-            </div>
-          </div>
-
-          <div class="mission-grid">
-            ${island.days.map((m) => {
-              const done = state.completedDays.includes(m.day);
-              const unlocked = done || m.day <= nextDay || m.day <= 4; // First 4 days unlocked for immediate showcase!
-              const isCurrent = m.day === nextDay;
-              return `
-                <button data-day="${m.day}" class="mission-node ${done ? 'completed' : ''} ${isCurrent ? 'current' : ''} ${!unlocked ? 'locked' : ''}">
-                  <div class="text-[10px] font-bold text-slate-300 mb-1">Hari ${m.day} ${m.chest ? '🎁' : ''}</div>
-                  <div class="text-2xl mb-1">${done ? '✅' : (unlocked ? m.icon : '🔒')}</div>
-                  <div class="text-[11px] font-bold leading-tight text-white line-clamp-2">${m.title}</div>
-                  <div class="text-[10px] text-amber-300 font-semibold mt-1">+${m.reward} ⭐</div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </section>
-      `).join('')}
     `;
 
     mainView.querySelector('#btnQuickVideo').addEventListener('click', () => switchTab('guide'));
@@ -2581,22 +3982,38 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
         SoundFX.click();
         const gameType = btn.dataset.quick;
         const sampleMission = AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType);
-        launchMission(sampleMission, true);
+        launchMission(sampleMission, false);
       });
     });
 
-    mainView.querySelectorAll('[data-day]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.classList.contains('locked')) {
-          SoundFX.bump();
-          showToast('Selesaikan misi sebelumnya untuk membuka level ini! 🔒');
-          return;
-        }
-        SoundFX.click();
-        const day = Number(btn.dataset.day);
-        const mission = AppData.islands.flatMap((i) => i.days).find((d) => d.day === day);
+    // Mount Real-Time Three.js 3D World!
+    const w3dMount = mainView.querySelector('#world3dMount');
+    World3D.mount(w3dMount, {
+      state,
+      petStage: getPetStage(),
+      biomeKey: state.activeBiome || 'calm',
+      onStarCollect: (pts) => {
+        addExpAndStars(pts, pts * 4);
+        recordTelemetry({ world3dStars: pts, starsCaught: pts });
+      },
+      onJumpTelemetry: () => {
+        recordTelemetry({ jumps3d: 1 });
+      },
+      onBiomeChange: (bk) => {
+        state.activeBiome = bk;
+        saveState();
+      },
+      onOpenCampaign: openCampaignModal,
+      onEnterZone: (gameType) => {
+        const mission = AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType && !state.completedDays.includes(d.day))
+          || AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType);
         launchMission(mission, false);
-      });
+      }
+    }).then((cleanup) => {
+      if (activeTab === 'map') activeCleanup = cleanup;
+      else if (typeof cleanup === 'function') cleanup();
+    }).catch((err) => {
+      w3dMount.innerHTML = `<div class="glass-card p-5 text-center space-y-2"><div class="text-3xl">🏝️🐉</div><div class="text-sm font-bold text-amber-300">Mode 2D Fallback Aktif</div><p class="text-xs text-slate-300">Perangkat tidak mendukung WebGL 3D (${err.message}). Anda tetap bisa memainkan semua 6 game di bawah!</p></div>`;
     });
   }
 
@@ -2624,7 +4041,9 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
       starCatcher: StarCatcherGame,
       calmBalloon: CalmBalloonGame,
       memoryBridge: MemoryBridgeGame,
-      empathyTown: EmpathyTownGame
+      empathyTown: EmpathyTownGame,
+      patienceGarden: PatienceGardenGame,
+      emotionDetective: EmotionDetectiveGame
     };
 
     const engine = gameMap[mission.game];
@@ -3199,8 +4618,8 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
             <img src="${window.BrandAssets ? BrandAssets.wordmarkWhite : ''}" alt="Shaqila Library" style="height:14px;width:auto;" />
           </div>
           <div class="text-4xl animate-float">🐉✨</div>
-          <h2 class="text-xl font-bold text-white">Selamat Datang di BintangCilik!</h2>
-          <p class="text-xs text-slate-300">Game petualangan karakter 21 hari untuk anak + Dashboard Analisa 360° &amp; Gemini AI untuk Orang Tua.</p>
+          <h2 class="text-xl font-bold text-white">Selamat Datang di BintangCilik 3D!</h2>
+          <p class="text-xs text-slate-300">Game petualangan pulau 3D interaktif + 6 misi karakter anak + Dashboard Analisa 360° &amp; Gemini AI untuk Orang Tua.</p>
         </div>
 
         <div class="space-y-3 text-xs">

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'bintang-cilik-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'bintang-cilik-v2';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './three.module.min.js'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
   self.skipWaiting();
