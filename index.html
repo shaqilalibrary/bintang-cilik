@@ -679,27 +679,45 @@ button, input, select, textarea {
   display: block;
   opacity: 0.92;
 }
+.top-2\.5 { top: 10px; }
+.right-2\.5 { right: 10px; }
+.bg-slate-900\/85 { background: rgba(15, 23, 42, 0.88); }
+.border-white\/25 { border-color: rgba(255, 255, 255, 0.28); }
 .main-content {
   padding-bottom: 18px;
 }
-
+.main-content.map-fullscreen {
+  padding: 0;
+  gap: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.main-content.map-fullscreen #world3dMount {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
 
 /* =========================================================
-   BintangCilik 3D WORLD v2.0 — Modern Mobile Game HUD
+   BintangCilik 3D WORLD v4.0 — True Full-Screen Mobile 3D HUD
    ========================================================= */
 .world3d-stage {
   position: relative;
   width: 100%;
-  height: 540px;
-  border-radius: 24px;
+  flex: 1;
+  min-height: calc(100vh - 166px);
+  height: calc(100dvh - 166px);
+  border-radius: 0;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  border: none;
   background: #0ea5e9;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  cursor: grab;
 }
+.world3d-stage:active { cursor: grabbing; }
 
 .world3d-canvas {
   width: 100%;
@@ -715,28 +733,35 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   pointer-events: none;
+}
+
+.w3d-right-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
 }
 
 .w3d-biome-strip {
   display: flex;
-  gap: 4px;
-  padding: 4px;
+  gap: 3px;
+  padding: 3px;
   border-radius: 999px;
-  background: rgba(11, 16, 38, 0.72);
+  background: rgba(11, 16, 38, 0.74);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   pointer-events: auto;
 }
 
 .w3d-biome-btn {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 1.5px solid transparent;
   background: transparent;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -752,15 +777,57 @@ button, input, select, textarea {
 
 .w3d-pill-btn {
   pointer-events: auto;
-  padding: 8px 12px;
+  padding: 7px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(11, 16, 38, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(11, 16, 38, 0.8);
   backdrop-filter: blur(8px);
   color: #fde047;
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
+}
+.w3d-pill-btn.w3d-game-pill {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.92), rgba(124, 58, 237, 0.92));
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.w3d-cam-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: rgba(11, 16, 38, 0.72);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.w3d-welcome-ov {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(7, 11, 26, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.w3d-welcome-card {
+  width: 100%;
+  max-width: 340px;
+  background: rgba(22, 29, 66, 0.96);
+  border: 2px solid rgba(253, 224, 71, 0.55);
+  border-radius: 24px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
 .w3d-guide-pill {
@@ -1070,31 +1137,31 @@ window.AppData = {
       label: '3–5 Tahun (PAUD / TK)',
       badge: 'Mode Balita Pintar',
       voiceAuto: true,
-      starSpeed: 1.9,
-      cloudRatio: 0.22,
-      balloonSpeed: 1.6,
+      starSpeed: 1.25,
+      cloudRatio: 0.16,
+      balloonSpeed: 1.2,
       memoryLen: 2,
-      empathyTime: 40
+      empathyTime: 45
     },
     '6-8': {
       label: '6–8 Tahun (SD Kelas 1–3)',
       badge: 'Mode Penjelajah',
       voiceAuto: false,
-      starSpeed: 2.8,
-      cloudRatio: 0.34,
-      balloonSpeed: 2.3,
+      starSpeed: 1.75,
+      cloudRatio: 0.24,
+      balloonSpeed: 1.65,
       memoryLen: 3,
-      empathyTime: 32
+      empathyTime: 36
     },
     '9-12': {
       label: '9–12 Tahun (SD Kelas 4–6)',
       badge: 'Mode Master Pahlawan',
       voiceAuto: false,
-      starSpeed: 3.9,
-      cloudRatio: 0.42,
-      balloonSpeed: 3.1,
-      memoryLen: 5,
-      empathyTime: 25
+      starSpeed: 2.35,
+      cloudRatio: 0.30,
+      balloonSpeed: 2.15,
+      memoryLen: 4,
+      empathyTime: 28
     }
   },
 
@@ -1102,58 +1169,67 @@ window.AppData = {
     {
       id: 'calm',
       name: 'Pulau Tenang',
-      subtitle: 'Melatih kesabaran, fokus & kontrol emosi',
+      subtitle: 'Melatih kesabaran, fokus & kontrol emosi (Hari 1–7)',
       themeClass: 'island-calm',
       icon: '🏝️',
       days: [
-        { day: 1, title: 'Langit Bintang Pertama', game: 'starCatcher', icon: '⭐', reward: 15, trait: 'Fokus' },
-        { day: 2, title: 'Lentera Napas Naga', game: 'calmBalloon', icon: '🎈', reward: 15, trait: 'Emosi' },
-        { day: 3, title: 'Batu Kristal Ajaib', game: 'memoryBridge', icon: '💎', reward: 20, trait: 'Memori', chest: true },
-        { day: 4, title: 'Bantu Kelinci Hujan', game: 'empathyTown', icon: '🐰', reward: 20, trait: 'Empati' },
-        { day: 5, title: 'Kebun Bibit Pertama', game: 'patienceGarden', icon: '🌱', reward: 25, trait: 'Sabar' }
+        { day: 1, title: 'Langit Bintang Pertama', game: 'starCatcher', icon: '⭐', reward: 20, trait: 'Fokus' },
+        { day: 2, title: 'Terbang Lentera Senja', game: 'calmBalloon', icon: '🏮', reward: 20, trait: 'Emosi' },
+        { day: 3, title: 'Jembatan Kristal Awal', game: 'memoryBridge', icon: '💎', reward: 25, trait: 'Memori', chest: true },
+        { day: 4, title: 'Tolong Sahabat Taman', game: 'empathyTown', icon: '🐰', reward: 25, trait: 'Empati' },
+        { day: 5, title: 'Kebun Bibit Bintang', game: 'patienceGarden', icon: '🌻', reward: 25, trait: 'Sabar' },
+        { day: 6, title: 'Berburu Balon Ekspresi', game: 'emotionDetective', icon: '🕵️', reward: 25, trait: 'EQ' },
+        { day: 7, title: 'Boss Pulau Tenang', game: 'starCatcher', icon: '👑', reward: 40, trait: 'Juara', chest: true }
       ]
     },
     {
       id: 'indep',
       name: 'Hutan Mandiri',
-      subtitle: 'Membangun inisiatif, keberanian & kepedulian',
+      subtitle: 'Membangun inisiatif, keberanian & kepedulian (Hari 8–14)',
       themeClass: 'island-indep',
       icon: '🌲',
       days: [
-        { day: 6, title: 'Detektif Wajah Rimba', game: 'emotionDetective', icon: '🕵️', reward: 20, trait: 'Emosi', chest: true },
-        { day: 7, title: 'Desa Sahabat Rimba', game: 'empathyTown', icon: '🐻', reward: 20, trait: 'Sosial' },
-        { day: 8, title: 'Balon Angin Hutan', game: 'calmBalloon', icon: '🍃', reward: 25, trait: 'Sabar' },
-        { day: 9, title: 'Hujan Meteor Ceria', game: 'starCatcher', icon: '☄️', reward: 25, trait: 'Refleks', chest: true },
-        { day: 10, title: 'Kunci Gerbang Hutan', game: 'memoryBridge', icon: '🗝️', reward: 30, trait: 'Fokus' }
+        { day: 8, title: 'Lentera Hutan Rimba', game: 'calmBalloon', icon: '🏮', reward: 25, trait: 'Sabar' },
+        { day: 9, title: 'Penyelamat Desa Rimba', game: 'empathyTown', icon: '🐻', reward: 25, trait: 'Sosial' },
+        { day: 10, title: 'Kebun Bunga Hutan', game: 'patienceGarden', icon: '🌻', reward: 30, trait: 'Tekun', chest: true },
+        { day: 11, title: 'Lari Gerbang Hutan', game: 'memoryBridge', icon: '💎', reward: 30, trait: 'Fokus' },
+        { day: 12, title: 'Hujan Meteor Ceria', game: 'starCatcher', icon: '☄️', reward: 30, trait: 'Refleks' },
+        { day: 13, title: 'Detektif Hutan Rimba', game: 'emotionDetective', icon: '🕵️', reward: 30, trait: 'Emosi' },
+        { day: 14, title: 'Boss Hutan Mandiri', game: 'empathyTown', icon: '🏆', reward: 45, trait: 'Mandiri', chest: true }
       ]
     },
     {
       id: 'grit',
       name: 'Gunung Tangguh',
-      subtitle: 'Pantang menyerah saat ketemu tantangan sulit',
+      subtitle: 'Pantang menyerah saat ketemu tantangan seru (Hari 15–22)',
       themeClass: 'island-grit',
       icon: '⛰️',
       days: [
-        { day: 11, title: 'Puncak Awan Petir', game: 'starCatcher', icon: '⚡', reward: 30, trait: 'Tangguh' },
-        { day: 12, title: 'Bunga Salju Sabar', game: 'patienceGarden', icon: '🌻', reward: 30, trait: 'Tekun', chest: true },
-        { day: 13, title: 'Misi Kura-Kura Salju', game: 'empathyTown', icon: '🐢', reward: 30, trait: 'Empati' },
-        { day: 14, title: 'Teka-Teki Gua Kristal', game: 'memoryBridge', icon: '🔮', reward: 35, trait: 'Analitis' },
-        { day: 15, title: 'Detektif Puncak Awan', game: 'emotionDetective', icon: '🏆', reward: 40, trait: 'EQ', chest: true }
+        { day: 15, title: 'Puncak Awan Petir', game: 'starCatcher', icon: '⚡', reward: 30, trait: 'Tangguh' },
+        { day: 16, title: 'Terbang Puncak Salju', game: 'calmBalloon', icon: '🏮', reward: 30, trait: 'Tenang' },
+        { day: 17, title: 'Bunga Salju Sabar', game: 'patienceGarden', icon: '🌻', reward: 35, trait: 'Tekun', chest: true },
+        { day: 18, title: 'Misi Gunung Salju', game: 'empathyTown', icon: '🐢', reward: 35, trait: 'Empati' },
+        { day: 19, title: 'Teka-Teki Gua Kristal', game: 'memoryBridge', icon: '🔮', reward: 35, trait: 'Analitis' },
+        { day: 20, title: 'Balon Emosi Puncak', game: 'emotionDetective', icon: '🕵️', reward: 35, trait: 'EQ', chest: true },
+        { day: 21, title: 'Badai Bintang Gunung', game: 'starCatcher', icon: '🌟', reward: 40, trait: 'Tangguh' },
+        { day: 22, title: 'Boss Gunung Tangguh', game: 'memoryBridge', icon: '👑', reward: 55, trait: 'Juara', chest: true }
       ]
     },
     {
       id: 'master',
       name: 'Kastil Tuntas',
-      subtitle: 'Menuntaskan misi dengan penuh tanggung jawab',
+      subtitle: 'Menuntaskan petualangan pahlawan sejati (Hari 23–30)',
       themeClass: 'island-master',
       icon: '🏰',
       days: [
-        { day: 16, title: 'Lentera Malam Kastil', game: 'calmBalloon', icon: '🏮', reward: 35, trait: 'Emosi' },
-        { day: 17, title: 'Pesta Warga Kastil', game: 'empathyTown', icon: '🎉', reward: 35, trait: 'Sosial' },
-        { day: 18, title: 'Kode Rahasia Raja', game: 'memoryBridge', icon: '👑', reward: 40, trait: 'Logika', chest: true },
-        { day: 19, title: 'Galaksi Bintang Raja', game: 'starCatcher', icon: '🌌', reward: 45, trait: 'Tangguh' },
-        { day: 20, title: 'Taman Emas Kerajaan', game: 'patienceGarden', icon: '✨', reward: 45, trait: 'Tuntas' },
-        { day: 21, title: 'Mahkota Pahlawan Cilik', game: 'emotionDetective', icon: '🎖️', reward: 100, trait: 'Juara', chest: true }
+        { day: 23, title: 'Lentera Aurora Kastil', game: 'calmBalloon', icon: '🏮', reward: 35, trait: 'Emosi' },
+        { day: 24, title: 'Pesta Warga Kastil', game: 'empathyTown', icon: '🎉', reward: 40, trait: 'Sosial' },
+        { day: 25, title: 'Kode Rahasia Raja', game: 'memoryBridge', icon: '💎', reward: 40, trait: 'Logika', chest: true },
+        { day: 26, title: 'Kebun Emas Kerajaan', game: 'patienceGarden', icon: '🌻', reward: 40, trait: 'Tuntas' },
+        { day: 27, title: 'Galaksi Bintang Raja', game: 'starCatcher', icon: '🌌', reward: 45, trait: 'Tangguh' },
+        { day: 28, title: 'Detektif Istana Cahaya', game: 'emotionDetective', icon: '🕵️', reward: 45, trait: 'EQ', chest: true },
+        { day: 29, title: 'Lari Pelangi Kastil', game: 'calmBalloon', icon: '🌈', reward: 50, trait: 'Fokus' },
+        { day: 30, title: 'Mahkota Pahlawan 30 Hari', game: 'starCatcher', icon: '🎖️', reward: 120, trait: 'Legenda', chest: true }
       ]
     }
   ],
@@ -1238,9 +1314,9 @@ window.AppData = {
 
 // === js/games/starCatcher.js ===
 /* =========================================================
-   MINI-GAME 1: TANGKAP BINTANG LANGIT v3.0 (60fps Canvas)
-   Real-time arcade catcher with parallax night sky, combos,
-   sparkle trail, floating score popups & storm dodging!
+   MINI-GAME 1: TANGKAP BINTANG LANGIT v4.0 (Trial 1x + 3 Waves)
+   Interactive 1x Guided Trial -> 3 Progressive Waves (Santai ->
+   Hujan Pelangi -> Badai Bintang + Magnet 🧲!) — Calmer & Deeper!
    Measures: Focus, Reaction Speed, Impulse Control & Grit
    ========================================================= */
 window.StarCatcherGame = (() => {
@@ -1248,8 +1324,8 @@ window.StarCatcherGame = (() => {
   let running = false;
 
   function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
+    const targetScore = ageProfile.starSpeed < 1.5 ? 18 : (ageProfile.starSpeed < 2.0 ? 24 : 30);
     let score = 0;
-    const targetScore = ageProfile.starSpeed < 2.2 ? 8 : (ageProfile.starSpeed < 3.2 ? 12 : 16);
     let lives = 3;
     let combo = 0;
     let maxCombo = 0;
@@ -1258,6 +1334,11 @@ window.StarCatcherGame = (() => {
     let moveDir = 0;
     let playerX = 180;
     let prevX = 180;
+    let mode = 'idle'; // 'trial' | 'banner' | 'play'
+    let bannerTimer = 0;
+    let bannerText = '';
+    let wave = 1;
+    let magnetTimer = 0;
     let items = [];
     let particles = [];
     let popups = [];
@@ -1271,26 +1352,27 @@ window.StarCatcherGame = (() => {
       x: (i * 53) % 360,
       y: (i * 89) % 350,
       r: 0.9 + (i % 3) * 0.7,
-      sp: 0.25 + (i % 4) * 0.18
+      sp: 0.2 + (i % 4) * 0.14
     }));
 
     container.innerHTML = `
       <div class="space-y-3 animate-pop">
         <div class="flex items-center justify-between text-xs px-1">
           <div class="glass-pill px-3 py-1 font-bold">⭐ <span id="scScore">0</span> / ${targetScore}</div>
+          <div class="glass-pill px-3 py-1 font-bold text-sky-300" id="scWave">🎯 Latihan</div>
           <div class="glass-pill px-3 py-1 font-bold" id="scLives">❤️❤️❤️</div>
-          <div class="glass-pill px-3 py-1 font-bold text-amber-300" id="scCombo">Combo x0</div>
         </div>
 
         <div class="game-canvas-wrap">
           <canvas id="scCanvas" width="360" height="350" class="w-full block touch-none cursor-pointer"></canvas>
+          <button id="scSkipTrial" class="hidden absolute top-2.5 right-2.5 bg-slate-900/85 border border-white/25 text-[11px] font-bold text-amber-300 px-3 py-1 rounded-full cursor-pointer">Lewati Latihan »</button>
           <div id="scOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-slate-950/88 space-y-3">
-            <div class="text-5xl animate-float">🐉⭐</div>
+            <div class="text-5xl animate-float">🐉⭐🧲</div>
             <h3 id="scOvTitle" class="text-lg font-bold text-amber-300">${mission.title}</h3>
             <p id="scOvDesc" class="text-xs text-slate-300 leading-relaxed max-w-xs">
-              Geser Naga Cio untuk menangkap <strong>${targetScore} Bintang ⭐</strong> &amp; Pelangi 🌈, lalu hindari <strong>Awan Petir ⛈️</strong>!
+              Kita <strong>Latihan 1× dulu</strong> biar paham! Lalu taklukkan <strong>3 Gelombang (${targetScore} Bintang ⭐)</strong>, ambil <strong>Magnet 🧲</strong>, &amp; hindari <strong>Awan Petir ⛈️</strong>!
             </p>
-            <button id="scStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Petualangan!</button>
+            <button id="scStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Latihan 1×!</button>
           </div>
         </div>
 
@@ -1306,6 +1388,7 @@ window.StarCatcherGame = (() => {
     const ctx = canvas.getContext('2d');
     const overlay = container.querySelector('#scOverlay');
     const startBtn = container.querySelector('#scStartBtn');
+    const skipBtn = container.querySelector('#scSkipTrial');
     const leftBtn = container.querySelector('#scLeft');
     const rightBtn = container.querySelector('#scRight');
 
@@ -1340,27 +1423,50 @@ window.StarCatcherGame = (() => {
     function burst(x, y, color, count = 12) {
       for (let i = 0; i < count; i++) {
         const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
-        particles.push({
-          x, y,
-          vx: Math.cos(ang) * (1.8 + Math.random() * 2.8),
-          vy: Math.sin(ang) * (1.8 + Math.random() * 2.8),
-          life: 24,
-          color
-        });
+        particles.push({ x, y, vx: Math.cos(ang) * (1.6 + Math.random() * 2.4), vy: Math.sin(ang) * (1.6 + Math.random() * 2.4), life: 24, color });
+      }
+    }
+    function addPopup(x, y, text, color) {
+      popups.push({ x, y, text, color, life: 38 });
+    }
+
+    function updateHud() {
+      const scEl = container.querySelector('#scScore');
+      const lvEl = container.querySelector('#scLives');
+      const wvEl = container.querySelector('#scWave');
+      if (scEl) scEl.textContent = score;
+      if (lvEl) lvEl.textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
+      if (wvEl) {
+        if (mode === 'trial') wvEl.textContent = '🎯 Latihan 1×';
+        else wvEl.textContent = magnetTimer > 0 ? `🧲 Gel. ${wave}/3` : (combo >= 4 ? `🔥 x${combo} • G${wave}` : `🌊 Gel. ${wave}/3`);
       }
     }
 
-    function addPopup(x, y, text, color) {
-      popups.push({ x, y, text, color, life: 34 });
+    function startRealPlay() {
+      mode = 'banner';
+      bannerText = '🎉 PAHAM! GELOMBANG 1 DIMULAI!';
+      bannerTimer = 75;
+      items = [];
+      spawnTick = 20;
+      wave = 1;
+      skipBtn.classList.add('hidden');
+      updateHud();
     }
 
-    function start() {
+    skipBtn.addEventListener('click', () => {
+      SoundFX.click();
+      startRealPlay();
+    });
+
+    function start(skipTrial = false) {
       SoundFX.click();
       if (lives <= 0) onTelemetry({ retries: 1 });
       score = 0;
       lives = 3;
       combo = 0;
       maxCombo = 0;
+      wave = 1;
+      magnetTimer = 0;
       items = [];
       particles = [];
       popups = [];
@@ -1370,46 +1476,43 @@ window.StarCatcherGame = (() => {
       shake = 0;
       hitFlash = 0;
       running = true;
-      updateHud();
       overlay.classList.add('hidden');
-      if (ageProfile.voiceAuto) {
-        SoundFX.speak('Ayo tangkap bintang emas dan hindari awan petir!');
-      }
-      loop();
-    }
 
-    function updateHud() {
-      const scEl = container.querySelector('#scScore');
-      const lvEl = container.querySelector('#scLives');
-      const cbEl = container.querySelector('#scCombo');
-      if (scEl) scEl.textContent = score;
-      if (lvEl) lvEl.textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
-      if (cbEl) cbEl.textContent = combo >= 3 ? `🔥 Combo x${combo}` : `Combo x${combo}`;
+      if (skipTrial) {
+        startRealPlay();
+      } else {
+        mode = 'trial';
+        items = [{ x: 265, y: 70, speed: 0.72, wobble: 0, type: 'trialStar' }];
+        skipBtn.classList.remove('hidden');
+        if (ageProfile.voiceAuto) SoundFX.speak('Latihan dulu ya! Geser Naga Cio ke kanan untuk menangkap satu bintang emas!');
+      }
+      updateHud();
+      loop();
     }
 
     function finish(won) {
       running = false;
       cancelAnimationFrame(rafId);
-      onTelemetry({
-        starsCaught: caught,
-        cloudsHit,
-        maxCombo
-      });
+      skipBtn.classList.add('hidden');
+      onTelemetry({ starsCaught: caught, cloudsHit, maxCombo });
       caught = 0;
       cloudsHit = 0;
 
       if (won) {
         SoundFX.fanfare();
-        if (ageProfile.voiceAuto) SoundFX.speak('Hore! Kamu berhasil menyelesaikan misi bintang!');
+        if (ageProfile.voiceAuto) SoundFX.speak('Hore! Kamu menaklukkan tiga gelombang bintang!');
+        const rating = lives === 3 ? 3 : (lives === 2 ? 2 : 1);
         onComplete({
           starsEarned: mission.reward,
-          summary: `Berhasil menangkap ${targetScore} bintang (Combo terbaik x${maxCombo})!`
+          scoreValue: score + maxCombo * 2,
+          rating,
+          summary: `Menaklukkan 3 Gelombang (${score} bintang, Combo terbaik x${maxCombo})!`
         });
       } else {
         SoundFX.bump();
         container.querySelector('#scOvTitle').textContent = 'Hebat Sudah Berusaha!';
         container.querySelector('#scOvDesc').innerHTML =
-          `Kamu sudah dapat <strong>${score} bintang</strong>! Pahlawan tangguh selalu berani mencoba lagi. Yuk coba sekali lagi!`;
+          `Kamu sudah dapat <strong>${score} bintang</strong> di Gelombang ${wave}! Pahlawan tangguh selalu berani mencoba lagi!`;
         startBtn.textContent = '💪 Coba Lagi!';
         overlay.classList.remove('hidden');
       }
@@ -1418,7 +1521,7 @@ window.StarCatcherGame = (() => {
     function loop() {
       if (!running) return;
       tick++;
-      playerX += moveDir * 6.8;
+      playerX += moveDir * 5.8;
       playerX = Math.max(28, Math.min(canvas.width - 28, playerX));
 
       if (Math.abs(playerX - prevX) > 2.2) {
@@ -1426,19 +1529,49 @@ window.StarCatcherGame = (() => {
       }
       prevX = playerX;
 
-      spawnTick++;
-      const spawnInterval = ageProfile.starSpeed > 3.2 ? 25 : 33;
-      if (spawnTick >= spawnInterval) {
-        spawnTick = 0;
-        const roll = Math.random();
-        const type = roll < ageProfile.cloudRatio ? 'cloud' : (roll > 0.87 ? 'mega' : 'star');
-        items.push({
-          x: 28 + Math.random() * (canvas.width - 56),
-          y: -18,
-          speed: ageProfile.starSpeed + Math.random() * 1.4,
-          wobble: Math.random() * Math.PI * 2,
-          type
-        });
+      if (magnetTimer > 0) {
+        magnetTimer--;
+        if (magnetTimer === 0) updateHud();
+      }
+
+      if (mode === 'banner') {
+        bannerTimer--;
+        if (bannerTimer <= 0) {
+          mode = 'play';
+          updateHud();
+        }
+      } else if (mode === 'play') {
+        // Progressive wave check!
+        const nextWave = score >= Math.floor(targetScore * 0.66) ? 3 : (score >= Math.floor(targetScore * 0.33) ? 2 : 1);
+        if (nextWave > wave) {
+          wave = nextWave;
+          mode = 'banner';
+          bannerText = wave === 2 ? '🌈 GELOMBANG 2: HUJAN PELANGI!' : '⚡ GELOMBANG 3: BADAI BINTANG!';
+          bannerTimer = 70;
+          SoundFX.calmSuccess();
+          updateHud();
+        }
+
+        spawnTick++;
+        const baseInterval = ageProfile.starSpeed < 1.5 ? 54 : (ageProfile.starSpeed < 2.0 ? 46 : 38);
+        const waveInterval = Math.max(28, baseInterval - (wave - 1) * 5);
+        if (spawnTick >= waveInterval) {
+          spawnTick = 0;
+          const roll = Math.random();
+          const cloudChance = ageProfile.cloudRatio + (wave - 1) * 0.04;
+          let type = 'star';
+          if (roll < cloudChance) type = 'cloud';
+          else if (roll > 0.92 && magnetTimer === 0) type = 'magnet';
+          else if (roll > (wave >= 2 ? 0.78 : 0.88)) type = 'mega';
+          const waveSpeedBoost = (wave - 1) * 0.32;
+          items.push({
+            x: 30 + Math.random() * (canvas.width - 60),
+            y: -20,
+            speed: ageProfile.starSpeed + waveSpeedBoost + Math.random() * 0.65,
+            wobble: Math.random() * Math.PI * 2,
+            type
+          });
+        }
       }
 
       ctx.save();
@@ -1448,83 +1581,107 @@ window.StarCatcherGame = (() => {
         if (shake < 0.4) shake = 0;
       }
 
-      // Rich Night Sky Gradient
+      // Sky Palette evolves per wave!
       const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grad.addColorStop(0, '#0b102c');
-      grad.addColorStop(0.6, '#1e1b4b');
-      grad.addColorStop(1, '#312e81');
+      if (wave === 1) { grad.addColorStop(0, '#0b102c'); grad.addColorStop(1, '#1e3a8a'); }
+      else if (wave === 2) { grad.addColorStop(0, '#1e1b4b'); grad.addColorStop(1, '#4c1d95'); }
+      else { grad.addColorStop(0, '#0f172a'); grad.addColorStop(1, '#701a75'); }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Parallax twinkling stars
       bgStars.forEach((s) => {
         s.y = (s.y + s.sp) % canvas.height;
         const alpha = 0.35 + 0.55 * Math.abs(Math.sin(tick * 0.04 + s.x));
         ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       });
 
-      // Glowing Moon
-      const moonGrad = ctx.createRadialGradient(306, 52, 8, 306, 52, 42);
-      moonGrad.addColorStop(0, 'rgba(254, 240, 138, 0.45)');
-      moonGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
-      ctx.fillStyle = moonGrad;
-      ctx.beginPath();
-      ctx.arc(306, 52, 42, 0, Math.PI * 2);
-      ctx.fill();
+      // Moon
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.25)';
+      ctx.beginPath(); ctx.arc(306, 52, 34, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fef9c3';
-      ctx.beginPath();
-      ctx.arc(306, 52, 16, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(306, 52, 16, 0, Math.PI * 2); ctx.fill();
 
-      // Ground glow strip
+      // Ground strip
       ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
       ctx.fillRect(0, canvas.height - 16, canvas.width, 16);
 
-      // Motion sparkle trail
+      // Trail
       for (let i = trail.length - 1; i >= 0; i--) {
         const tr = trail[i];
         tr.life--;
-        ctx.fillStyle = combo >= 3 ? `rgba(251, 191, 36, ${tr.life / 20})` : `rgba(56, 189, 248, ${tr.life / 24})`;
-        ctx.beginPath();
-        ctx.arc(tr.x, tr.y, 4 + tr.life * 0.45, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = magnetTimer > 0 ? `rgba(251, 113, 133, ${tr.life / 20})` : `rgba(56, 189, 248, ${tr.life / 24})`;
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, 3.5 + tr.life * 0.4, 0, Math.PI * 2); ctx.fill();
         if (tr.life <= 0) trail.splice(i, 1);
       }
 
-      // Player aura & bouncy dragon
-      const bob = Math.sin(tick * 0.18) * 3;
-      ctx.fillStyle = combo >= 3 ? 'rgba(251, 191, 36, 0.28)' : 'rgba(52, 211, 153, 0.22)';
-      ctx.beginPath();
-      ctx.arc(playerX, canvas.height - 34 + bob, combo >= 3 ? 33 : 28, 0, Math.PI * 2);
-      ctx.fill();
+      // Player aura + magnet ring + dragon
+      const bob = Math.sin(tick * 0.16) * 3;
+      if (magnetTimer > 0) {
+        ctx.strokeStyle = 'rgba(251, 113, 133, 0.75)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(playerX, canvas.height - 34 + bob, 52 + Math.sin(tick * 0.25) * 4, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = combo >= 4 ? 'rgba(251, 191, 36, 0.28)' : 'rgba(52, 211, 153, 0.22)';
+      ctx.beginPath(); ctx.arc(playerX, canvas.height - 34 + bob, 29, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '38px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('🐉', playerX, canvas.height - 34 + bob);
 
-      // Falling items
+      // Items
       for (let i = items.length - 1; i >= 0; i--) {
         const it = items[i];
-        it.y += it.speed;
-        const drawX = it.x + Math.sin(tick * 0.08 + it.wobble) * (it.type === 'cloud' ? 0.6 : 0.35) * 8;
-        ctx.fillStyle = '#ffffff';
-        ctx.font = it.type === 'mega' ? '32px sans-serif' : '27px sans-serif';
-        ctx.fillText(it.type === 'cloud' ? '⛈️' : (it.type === 'mega' ? '🌈' : '⭐'), drawX, it.y);
+        if (it.type === 'trialStar') {
+          it.y = Math.min(canvas.height - 90, it.y + it.speed);
+          // Animated yellow guide ring & dashed arrow from Naga Cio!
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath(); ctx.moveTo(playerX, canvas.height - 34); ctx.lineTo(it.x, it.y); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.beginPath(); ctx.arc(it.x, it.y, 28 + Math.sin(tick * 0.18) * 4, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '36px sans-serif';
+          ctx.fillText('⭐', it.x, it.y);
 
-        if (Math.abs(drawX - playerX) < 33 && Math.abs(it.y - (canvas.height - 34)) < 31) {
+          if (Math.abs(it.x - playerX) < 38) {
+            SoundFX.megaStar();
+            burst(it.x, it.y, '#fde047', 16);
+            addPopup(it.x, it.y - 16, '🎉 HEBAT!', '#fde047');
+            startRealPlay();
+            break;
+          }
+          continue;
+        }
+
+        // Magnet pulls stars smoothly toward Naga Cio!
+        if (magnetTimer > 0 && it.type !== 'cloud' && it.y > 120) {
+          it.x += (playerX - it.x) * 0.08;
+        }
+        it.y += it.speed;
+        const drawX = it.x + Math.sin(tick * 0.06 + it.wobble) * 5;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = it.type === 'mega' || it.type === 'magnet' ? '32px sans-serif' : '27px sans-serif';
+        const glyph = it.type === 'cloud' ? '⛈️' : (it.type === 'mega' ? '🌈' : (it.type === 'magnet' ? '🧲' : '⭐'));
+        ctx.fillText(glyph, drawX, it.y);
+
+        if (Math.abs(drawX - playerX) < 35 && Math.abs(it.y - (canvas.height - 34)) < 32) {
           if (it.type === 'cloud') {
             lives--;
             combo = 0;
             cloudsHit++;
-            shake = 9;
+            shake = 8;
             hitFlash = 10;
             SoundFX.bump();
             burst(drawX, it.y, '#fb7185', 14);
-            addPopup(drawX, it.y - 10, '⚡ Hati-hati!', '#fb7185');
+            addPopup(drawX, it.y - 12, '⚡ Hati-hati!', '#fb7185');
+          } else if (it.type === 'magnet') {
+            magnetTimer = 260;
+            SoundFX.megaStar();
+            burst(drawX, it.y, '#fb7185', 16);
+            addPopup(drawX, it.y - 14, '🧲 MAGNET AKTIF!', '#fb7185');
           } else {
             const pts = it.type === 'mega' ? 2 : 1;
             score += pts;
@@ -1534,7 +1691,7 @@ window.StarCatcherGame = (() => {
             if (it.type === 'mega') SoundFX.megaStar();
             else SoundFX.star();
             burst(drawX, it.y, it.type === 'mega' ? '#38bdf8' : '#fde047', it.type === 'mega' ? 16 : 10);
-            addPopup(drawX, it.y - 12, it.type === 'mega' ? '+2 🌈 MEGA!' : (combo >= 3 ? `+1 ⭐ x${combo}!` : '+1 ⭐'), '#fde047');
+            addPopup(drawX, it.y - 12, it.type === 'mega' ? '+2 🌈 MEGA!' : (combo >= 4 ? `+1 ⭐ x${combo}!` : '+1 ⭐'), '#fde047');
           }
           items.splice(i, 1);
           updateHud();
@@ -1545,26 +1702,46 @@ window.StarCatcherGame = (() => {
         if (it.y > canvas.height + 24) items.splice(i, 1);
       }
 
-      // Particles
+      // Trial Instruction Banner
+      if (mode === 'trial') {
+        ctx.fillStyle = 'rgba(11, 16, 38, 0.85)';
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(18, 12, 232, 48, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('🎯 LATIHAN 1× (Tanpa Kalah)', 30, 30);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Geser Naga Cio ke bintang ⭐ →', 30, 47);
+        ctx.textAlign = 'center';
+      }
+
+      // Wave Transition Banner
+      if (mode === 'banner') {
+        ctx.fillStyle = 'rgba(11, 16, 38, 0.9)';
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(26, 130, 308, 72, 18); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(bannerText, 180, 168);
+      }
+
+      // Particles & Popups
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life--;
+        p.x += p.vx; p.y += p.vy; p.life--;
         ctx.globalAlpha = Math.max(0, p.life / 24);
         ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2); ctx.fill();
         ctx.globalAlpha = 1;
         if (p.life <= 0) particles.splice(i, 1);
       }
-
-      // Floating Popups
       for (let i = popups.length - 1; i >= 0; i--) {
         const pp = popups[i];
-        pp.y -= 1.25;
-        pp.life--;
+        pp.y -= 1.1; pp.life--;
         ctx.globalAlpha = Math.min(1, pp.life / 16);
         ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = pp.color;
@@ -1583,7 +1760,7 @@ window.StarCatcherGame = (() => {
       rafId = requestAnimationFrame(loop);
     }
 
-    startBtn.addEventListener('click', start);
+    startBtn.addEventListener('click', () => start(lives <= 0));
 
     return () => {
       running = false;
@@ -1599,9 +1776,10 @@ window.StarCatcherGame = (() => {
 
 // === js/games/calmBalloon.js ===
 /* =========================================================
-   MINI-GAME 2: TERBANG LENTERA NAGA v3.0 (60fps Sky Glider)
-   Modern Jetpack/Glider Calm Adventure! Hold gently to glide
-   up through glowing Lantern Rings & avoid ceiling/ground storms.
+   MINI-GAME 2: TERBANG LENTERA NAGA v4.0 (Trial 1x + 3 Sky Zones)
+   Calmer 40% floaty Sky Glider! 1x Guided Trial -> 3 Sky Zones
+   (Senja -> Malam Berbintang -> Langit Aurora!) collecting 12-18
+   glowing lanterns + bonus stars!
    Measures: Emotion Regulation, Impulse Control & Calm Focus
    ========================================================= */
 window.CalmBalloonGame = (() => {
@@ -1609,14 +1787,21 @@ window.CalmBalloonGame = (() => {
   let running = false;
 
   function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
-    const targetLanterns = ageProfile.balloonSpeed < 1.9 ? 6 : (ageProfile.balloonSpeed < 2.6 ? 8 : 10);
+    const targetLanterns = ageProfile.balloonSpeed < 1.4 ? 12 : (ageProfile.balloonSpeed < 1.9 ? 15 : 18);
     let collected = 0;
+    let bonusStars = 0;
     let combo = 0;
+    let bestCombo = 0;
     let holding = false;
     let dragonY = 175;
     let dragonVy = 0;
+    let mode = 'idle'; // 'trial' | 'banner' | 'play'
+    let bannerTimer = 0;
+    let bannerText = '';
+    let zone = 1;
     let rings = [];
     let clouds = [];
+    let goldStars = [];
     let particles = [];
     let popups = [];
     let skyLanterns = [];
@@ -1625,41 +1810,34 @@ window.CalmBalloonGame = (() => {
     let spawnTimer = 0;
     let hitCooldown = 0;
 
-    const bgMountains = Array.from({ length: 7 }, (_, i) => ({
-      x: i * 85,
-      h: 44 + (i % 3) * 22,
-      w: 110
-    }));
-    const bgStars = Array.from({ length: 28 }, (_, i) => ({
-      x: (i * 61) % 360,
-      y: 18 + (i * 37) % 200,
-      r: 1 + (i % 2) * 0.8
-    }));
+    const bgMountains = Array.from({ length: 7 }, (_, i) => ({ x: i * 85, h: 42 + (i % 3) * 20, w: 110 }));
+    const bgStars = Array.from({ length: 30 }, (_, i) => ({ x: (i * 61) % 360, y: 18 + (i * 37) % 200, r: 1 + (i % 2) * 0.8 }));
 
     container.innerHTML = `
       <div class="space-y-3 animate-pop">
         <div class="flex items-center justify-between text-xs px-1">
           <div class="glass-pill px-3 py-1 font-bold text-amber-300">🏮 <span id="cbCount">0</span> / ${targetLanterns}</div>
-          <div class="glass-pill px-3 py-1 font-bold text-emerald-300" id="cbStreak">🌬️ Stabil x0</div>
-          <div class="glass-pill px-3 py-1 text-sky-300 font-semibold">${mission.title}</div>
+          <div class="glass-pill px-3 py-1 font-bold text-emerald-300" id="cbStreak">🎯 Latihan 1×</div>
+          <div class="glass-pill px-3 py-1 text-sky-300 font-semibold" id="cbZone">🌅 Senja</div>
         </div>
 
         <div class="game-canvas-wrap">
           <canvas id="cbCanvas" width="360" height="350" class="w-full block touch-none cursor-pointer"></canvas>
+          <button id="cbSkipTrial" class="hidden absolute top-2.5 right-2.5 bg-slate-900/85 border border-white/25 text-[11px] font-bold text-amber-300 px-3 py-1 rounded-full cursor-pointer">Lewati Latihan »</button>
           <div id="cbOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-slate-950/88 space-y-3">
-            <div class="text-5xl animate-float">🐉🏮</div>
+            <div class="text-5xl animate-float">🐉🏮🌌</div>
             <h3 class="text-lg font-bold text-emerald-300">Terbang Lentera Naga</h3>
             <p class="text-xs text-slate-300 leading-relaxed max-w-xs">
-              <strong>TAHAN</strong> layar untuk terbang naik pelan, <strong>LEPAS</strong> untuk meluncur turun! Lewati <strong>${targetLanterns} Lentera Cahaya 🏮</strong> &amp; hindari awan petir!
+              Kita <strong>Latihan 1× dulu</strong>! <strong>TAHAN</strong> layar untuk terbang naik pelan, <strong>LEPAS</strong> untuk turun santai. Lewati <strong>${targetLanterns} Lentera 🏮</strong> di 3 suasana langit!
             </p>
-            <button id="cbStartBtn" class="btn-emerald px-6 py-3 text-sm">▶ Terbang Sekarang!</button>
+            <button id="cbStartBtn" class="btn-emerald px-6 py-3 text-sm">▶ Mulai Latihan 1×!</button>
           </div>
         </div>
 
         <button id="cbHoldBtn" class="btn-emerald w-full py-4 text-sm font-extrabold select-none touch-none">
-          🌬️ TAHAN = TERBANG NAIK • LEPAS = TURUN PELAN
+          🌬️ TAHAN = NAIK PELAN • LEPAS = TURUN SANTAI
         </button>
-        <p id="cbTip" class="text-[11px] text-center text-emerald-300 font-semibold">Tips: Bisa juga langsung tahan layar langit atau tekan SPASI!</p>
+        <p id="cbTip" class="text-[11px] text-center text-emerald-300 font-semibold">Tips: Tahan lembut di layar langit atau tekan SPASI!</p>
       </div>
     `;
 
@@ -1667,15 +1845,14 @@ window.CalmBalloonGame = (() => {
     const ctx = canvas.getContext('2d');
     const overlay = container.querySelector('#cbOverlay');
     const startBtn = container.querySelector('#cbStartBtn');
+    const skipBtn = container.querySelector('#cbSkipTrial');
     const holdBtn = container.querySelector('#cbHoldBtn');
     const countEl = container.querySelector('#cbCount');
     const streakEl = container.querySelector('#cbStreak');
+    const zoneEl = container.querySelector('#cbZone');
     const tipEl = container.querySelector('#cbTip');
 
-    function setHold(val, e) {
-      if (e) e.preventDefault();
-      holding = val;
-    }
+    function setHold(val, e) { if (e) e.preventDefault(); holding = val; }
     holdBtn.addEventListener('pointerdown', (e) => setHold(true, e));
     holdBtn.addEventListener('pointerup', () => setHold(false));
     holdBtn.addEventListener('pointerleave', () => setHold(false));
@@ -1685,8 +1862,7 @@ window.CalmBalloonGame = (() => {
 
     function keyDown(e) {
       if (running && (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W')) {
-        e.preventDefault();
-        holding = true;
+        e.preventDefault(); holding = true;
       }
     }
     function keyUp(e) {
@@ -1698,119 +1874,137 @@ window.CalmBalloonGame = (() => {
     function burst(x, y, color) {
       for (let i = 0; i < 12; i++) {
         const a = (Math.PI * 2 * i) / 12;
-        particles.push({ x, y, vx: Math.cos(a) * (1.8 + Math.random() * 2.4), vy: Math.sin(a) * (1.8 + Math.random() * 2.4), life: 24, color });
+        particles.push({ x, y, vx: Math.cos(a) * (1.6 + Math.random() * 2.2), vy: Math.sin(a) * (1.6 + Math.random() * 2.2), life: 24, color });
       }
     }
+    function addPopup(x, y, text, color) { popups.push({ x, y, text, color, life: 38 }); }
 
-    function addPopup(x, y, text, color) {
-      popups.push({ x, y, text, color, life: 36 });
+    function startRealPlay() {
+      mode = 'banner';
+      bannerText = '🎉 PAHAM! ZONA 1: LANGIT SENJA!';
+      bannerTimer = 70;
+      rings = [];
+      clouds = [];
+      goldStars = [];
+      spawnTimer = 25;
+      zone = 1;
+      skipBtn.classList.add('hidden');
+      streakEl.textContent = '🌬️ Stabil x0';
+      zoneEl.textContent = '🌅 Senja';
     }
+
+    skipBtn.addEventListener('click', () => { SoundFX.click(); startRealPlay(); });
 
     function start() {
       SoundFX.click();
       collected = 0;
+      bonusStars = 0;
       combo = 0;
+      bestCombo = 0;
       holding = false;
-      dragonY = 175;
+      dragonY = 205;
       dragonVy = 0;
-      rings = [];
+      zone = 1;
+      rings = [{ x: 300, y: 125, r: 34, hit: false, isTrial: true }];
       clouds = [];
+      goldStars = [];
       particles = [];
       popups = [];
       skyLanterns = [];
       trail = [];
-      spawnTimer = 25;
       hitCooldown = 0;
+      mode = 'trial';
       running = true;
       countEl.textContent = '0';
-      streakEl.textContent = '🌬️ Stabil x0';
+      streakEl.textContent = '🎯 Latihan 1×';
+      skipBtn.classList.remove('hidden');
       overlay.classList.add('hidden');
-      if (ageProfile.voiceAuto) {
-        SoundFX.speak('Tahan layar pelan-pelan supaya Naga Cio terbang melewati lentera cahaya!');
-      }
+      if (ageProfile.voiceAuto) SoundFX.speak('Latihan dulu ya! Tahan layar pelan-pelan supaya Naga Cio terbang melewati lentera hijau!');
       loop();
     }
 
-    const scrollSpeed = ageProfile.balloonSpeed < 1.9 ? 2.2 : (ageProfile.balloonSpeed < 2.6 ? 2.7 : 3.2);
+    const baseScroll = ageProfile.balloonSpeed < 1.4 ? 1.45 : (ageProfile.balloonSpeed < 1.9 ? 1.75 : 2.1);
 
     function loop() {
       if (!running) return;
       tick++;
       if (hitCooldown > 0) hitCooldown--;
+      const scrollSpeed = mode === 'trial' ? 0.9 : baseScroll + (zone - 1) * 0.25;
 
-      // Super smooth, kid-friendly calm glider physics!
-      const accel = holding ? -0.34 : 0.27;
-      dragonVy = Math.max(-4.0, Math.min(3.8, dragonVy + accel));
-      dragonVy *= 0.96;
+      // Extra-gentle floaty kid-friendly glider physics!
+      const accel = holding ? -0.21 : 0.17;
+      dragonVy = Math.max(-2.7, Math.min(2.6, dragonVy + accel));
+      dragonVy *= 0.955;
       dragonY += dragonVy;
 
-      // Soft safe bounce at sky ceiling / meadow floor
-      if (dragonY < 32) {
-        dragonY = 32;
-        dragonVy = 1.4;
-        if (hitCooldown === 0) {
-          hitCooldown = 40;
-          combo = 0;
-          SoundFX.bump();
+      if (dragonY < 34) {
+        dragonY = 34; dragonVy = 1.0;
+        if (mode === 'play' && hitCooldown === 0) {
+          hitCooldown = 48; combo = 0; SoundFX.bump();
           onTelemetry({ breathBurst: 1 });
-          addPopup(92, 48, '🌬️ Terlalu tinggi! Lepas pelan', '#fbbf24');
-          tipEl.textContent = 'Pelan-pelan ya! Lepas tombol sebentar biar turun ke jalur lentera!';
+          addPopup(96, 52, '🌬️ Lepas sebentar biar turun!', '#fbbf24');
+          tipEl.textContent = 'Lepas tombol pelan-pelan biar Naga Cio turun ke jalur tengah!';
         }
       } else if (dragonY > canvas.height - 46) {
-        dragonY = canvas.height - 46;
-        dragonVy = -1.6;
-        if (hitCooldown === 0) {
-          hitCooldown = 40;
-          combo = 0;
-          SoundFX.bump();
+        dragonY = canvas.height - 46; dragonVy = -1.1;
+        if (mode === 'play' && hitCooldown === 0) {
+          hitCooldown = 48; combo = 0; SoundFX.bump();
           onTelemetry({ breathRush: 1 });
-          addPopup(92, canvas.height - 62, '⬆️ Tahan pelan biar naik!', '#38bdf8');
-          tipEl.textContent = 'Tahan lembut tombolnya supaya Naga Cio terbang tenang di tengah!';
+          addPopup(96, canvas.height - 62, '⬆️ Tahan lembut biar naik!', '#38bdf8');
+          tipEl.textContent = 'Tahan lembut tombolnya supaya Naga Cio melayang tenang!';
         }
       }
 
-      if (tick % 3 === 0) {
-        trail.push({ x: 76, y: dragonY, life: 18, glow: holding });
-      }
+      if (tick % 3 === 0) trail.push({ x: 76, y: dragonY, life: 18, glow: holding });
 
-      // Spawn glowing lantern hoops + optional upper/lower thunderclouds
-      spawnTimer--;
-      if (spawnTimer <= 0) {
-        spawnTimer = ageProfile.balloonSpeed < 1.9 ? 88 : 74;
-        const laneY = 85 + Math.sin(tick * 0.03) * 58 + (Math.random() - 0.5) * 65;
-        const clampedY = Math.max(76, Math.min(canvas.height - 92, laneY));
-        rings.push({ x: canvas.width + 36, y: clampedY, r: 28, hit: false });
+      if (mode === 'banner') {
+        bannerTimer--;
+        if (bannerTimer <= 0) mode = 'play';
+      } else if (mode === 'play') {
+        const nextZone = collected >= Math.floor(targetLanterns * 0.66) ? 3 : (collected >= Math.floor(targetLanterns * 0.33) ? 2 : 1);
+        if (nextZone > zone) {
+          zone = nextZone;
+          mode = 'banner';
+          bannerText = zone === 2 ? '🌙 ZONA 2: MALAM BERBINTANG!' : '✨ ZONA 3: LANGIT AURORA!';
+          zoneEl.textContent = zone === 2 ? '🌙 Malam' : '✨ Aurora';
+          bannerTimer = 70;
+          SoundFX.calmSuccess();
+        }
 
-        // Spawn gentle obstacle cloud well away from the lantern ring
-        if (Math.random() < 0.65) {
-          const cy = clampedY > 175 ? 54 : canvas.height - 68;
-          clouds.push({ x: canvas.width + 105, y: cy, hit: false });
+        spawnTimer--;
+        if (spawnTimer <= 0) {
+          spawnTimer = ageProfile.balloonSpeed < 1.4 ? 115 : 96;
+          const laneY = 92 + Math.sin(tick * 0.025) * 56 + (Math.random() - 0.5) * 55;
+          const clampedY = Math.max(76, Math.min(canvas.height - 92, laneY));
+          rings.push({ x: canvas.width + 38, y: clampedY, r: 30, hit: false });
+          if (Math.random() < 0.55) {
+            goldStars.push({ x: canvas.width + 110, y: Math.max(70, Math.min(260, clampedY + (Math.random() - 0.5) * 80)) });
+          }
+          if (Math.random() < (zone === 1 ? 0.35 : 0.6)) {
+            const cy = clampedY > 175 ? 52 : canvas.height - 68;
+            clouds.push({ x: canvas.width + 135, y: cy, hit: false });
+          }
         }
       }
 
-      // Twilight Sunset -> Starry Sky Background
+      // Evolving Sky Gradient across 3 Zones!
       const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grad.addColorStop(0, '#0f172a');
-      grad.addColorStop(0.55, '#1e1b4b');
-      grad.addColorStop(1, '#3b1d5a');
+      if (zone === 1) { grad.addColorStop(0, '#1e1b4b'); grad.addColorStop(0.6, '#4c1d95'); grad.addColorStop(1, '#9a3412'); }
+      else if (zone === 2) { grad.addColorStop(0, '#090d24'); grad.addColorStop(0.6, '#1e1b4b'); grad.addColorStop(1, '#1e3a8a'); }
+      else { grad.addColorStop(0, '#064e3b'); grad.addColorStop(0.55, '#1e1b4b'); grad.addColorStop(1, '#4c1d95'); }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Stars
       bgStars.forEach((s) => {
-        s.x -= 0.25;
+        s.x -= 0.2;
         if (s.x < 0) s.x = canvas.width;
         ctx.fillStyle = `rgba(254,240,138,${0.4 + 0.4 * Math.sin(tick * 0.05 + s.x)})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       });
 
-      // Released floating sky lanterns
       for (let i = skyLanterns.length - 1; i >= 0; i--) {
         const sl = skyLanterns[i];
-        sl.y -= 0.85;
-        sl.x -= 0.6;
+        sl.y -= 0.8; sl.x -= 0.5;
         ctx.globalAlpha = Math.max(0, sl.life / 80);
         ctx.fillStyle = '#ffffff';
         ctx.font = '18px sans-serif';
@@ -1821,63 +2015,90 @@ window.CalmBalloonGame = (() => {
         if (sl.life <= 0) skyLanterns.splice(i, 1);
       }
 
-      // Scrolling distant hills silhouette
-      ctx.fillStyle = '#141738';
+      ctx.fillStyle = '#111430';
       bgMountains.forEach((m) => {
         m.x -= scrollSpeed * 0.35;
         if (m.x + m.w < 0) m.x = canvas.width + 40;
-        ctx.beginPath();
-        ctx.moveTo(m.x, canvas.height);
+        ctx.beginPath(); ctx.moveTo(m.x, canvas.height);
         ctx.quadraticCurveTo(m.x + m.w / 2, canvas.height - m.h * 2, m.x + m.w, canvas.height);
         ctx.fill();
       });
 
-      // Subtle Calm Safe Zone Guide Band
       ctx.fillStyle = 'rgba(16, 185, 129, 0.06)';
       ctx.fillRect(0, 62, canvas.width, canvas.height - 134);
 
-      // Dragon wind trail
       for (let i = trail.length - 1; i >= 0; i--) {
         const tr = trail[i];
-        tr.x -= scrollSpeed * 0.9;
-        tr.life--;
+        tr.x -= scrollSpeed * 0.9; tr.life--;
         ctx.fillStyle = tr.glow ? `rgba(52, 211, 153, ${tr.life / 24})` : `rgba(125, 211, 252, ${tr.life / 26})`;
-        ctx.beginPath();
-        ctx.arc(tr.x, tr.y + 4, 2 + tr.life * 0.35, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(tr.x, tr.y + 4, 2 + tr.life * 0.35, 0, Math.PI * 2); ctx.fill();
         if (tr.life <= 0) trail.splice(i, 1);
       }
 
-      // Lantern Rings
       const dragonX = 86;
+
+      // Bonus Gold Stars
+      for (let i = goldStars.length - 1; i >= 0; i--) {
+        const gs = goldStars[i];
+        gs.x -= scrollSpeed;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '22px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('⭐', gs.x, gs.y);
+        if (Math.hypot(gs.x - dragonX, gs.y - dragonY) < 34) {
+          bonusStars++;
+          SoundFX.star();
+          burst(gs.x, gs.y, '#fde047');
+          addPopup(gs.x, gs.y - 18, '+1 ⭐ Bonus!', '#fde047');
+          goldStars.splice(i, 1);
+          continue;
+        }
+        if (gs.x < -30) goldStars.splice(i, 1);
+      }
+
+      // Lantern Rings
       for (let i = rings.length - 1; i >= 0; i--) {
         const rg = rings[i];
-        rg.x -= scrollSpeed;
+        if (rg.isTrial) {
+          rg.x = Math.max(200, rg.x - scrollSpeed);
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath(); ctx.moveTo(dragonX, dragonY); ctx.lineTo(rg.x, rg.y); ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          rg.x -= scrollSpeed;
+        }
         const pulse = Math.sin(tick * 0.12 + i) * 3;
-
-        // Glowing emerald-gold halo ring
-        ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)';
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.9)';
         ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(rg.x, rg.y, rg.r + pulse * 0.4, 0, Math.PI * 2);
-        ctx.stroke();
-
+        ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r + pulse * 0.4, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = 'rgba(253, 224, 71, 0.18)';
-        ctx.beginPath();
-        ctx.arc(rg.x, rg.y, rg.r - 4, 0, Math.PI * 2);
-        ctx.fill();
-
+        ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r - 4, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.font = '28px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('🏮', rg.x, rg.y);
 
-        const dist = Math.hypot(rg.x - dragonX, rg.y - dragonY);
-        if (!rg.hit && dist < 38) {
+        if (rg.isTrial) {
+          if (Math.abs(rg.y - dragonY) < 42 && holding) {
+            rg.x -= 4.2; // glides smoothly into Naga Cio once altitude matches!
+          }
+          if (Math.hypot(rg.x - dragonX, rg.y - dragonY) < 44) {
+            SoundFX.calmSuccess();
+            burst(rg.x, rg.y, '#34d399');
+            addPopup(rg.x, rg.y - 20, '🎉 PAS BANGET!', '#34d399');
+            startRealPlay();
+            break;
+          }
+          continue;
+        }
+
+        if (!rg.hit && Math.hypot(rg.x - dragonX, rg.y - dragonY) < 40) {
           rg.hit = true;
           collected++;
           combo++;
+          if (combo > bestCombo) bestCombo = combo;
           SoundFX.calmSuccess();
           onTelemetry({ breathPerfect: 1 });
           burst(rg.x, rg.y, '#34d399');
@@ -1885,17 +2106,19 @@ window.CalmBalloonGame = (() => {
           addPopup(rg.x, rg.y - 24, combo >= 3 ? `🌟 TENANG x${combo}!` : '+1 🏮 PAS!', '#34d399');
           countEl.textContent = collected;
           streakEl.textContent = `🌬️ Stabil x${combo}`;
-          tipEl.textContent = 'Keren banget! Napas teratur bikin Naga Cio meluncur mulus!';
+          tipEl.textContent = 'Mulus banget! Napas teratur bikin Naga Cio terbang stabil!';
           rings.splice(i, 1);
 
           if (collected >= targetLanterns) {
             running = false;
             cancelAnimationFrame(rafId);
             SoundFX.fanfare();
-            if (ageProfile.voiceAuto) SoundFX.speak('Hebat! Kamu menerbangkan semua lentera dengan tenang!');
+            if (ageProfile.voiceAuto) SoundFX.speak('Hebat! Kamu menerbangkan semua lentera melintasi tiga langit!');
             onComplete({
-              starsEarned: mission.reward,
-              summary: `Berhasil terbang tenang melewati ${targetLanterns} Lentera Cahaya!`
+              starsEarned: mission.reward + Math.min(10, bonusStars),
+              scoreValue: collected * 10 + bestCombo * 5 + bonusStars * 3,
+              rating: bestCombo >= 5 ? 3 : (bestCombo >= 3 ? 2 : 1),
+              summary: `Melintasi 3 Suasana Langit & menerbangkan ${targetLanterns} Lentera Tenang (+${bonusStars} bintang bonus)!`
             });
             return;
           }
@@ -1907,58 +2130,75 @@ window.CalmBalloonGame = (() => {
       // Storm Clouds
       for (let i = clouds.length - 1; i >= 0; i--) {
         const cl = clouds[i];
-        cl.x -= scrollSpeed * 1.05;
+        cl.x -= scrollSpeed * 1.04;
         ctx.fillStyle = '#ffffff';
         ctx.font = '32px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('⛈️', cl.x, cl.y);
 
-        if (!cl.hit && hitCooldown === 0 && Math.hypot(cl.x - dragonX, cl.y - dragonY) < 30) {
-          cl.hit = true;
-          hitCooldown = 35;
-          combo = 0;
+        if (!cl.hit && hitCooldown === 0 && Math.hypot(cl.x - dragonX, cl.y - dragonY) < 28) {
+          cl.hit = true; hitCooldown = 40; combo = 0;
           SoundFX.bump();
           onTelemetry({ breathBurst: 1, retries: 1 });
           burst(cl.x, cl.y, '#fb7185');
-          addPopup(dragonX, dragonY - 22, '⚡ Ups! Awan Petir', '#fb7185');
+          addPopup(dragonX, dragonY - 22, '⚡ Ups! Hindari awan', '#fb7185');
           streakEl.textContent = '🌬️ Stabil x0';
-          dragonVy = cl.y < 175 ? 2.5 : -2.5;
+          dragonVy = cl.y < 175 ? 1.8 : -1.8;
         }
         if (cl.x < -45) clouds.splice(i, 1);
       }
 
-      // Flying Naga Cio with tilt angle!
+      // Flying Naga Cio
       ctx.save();
       ctx.translate(dragonX, dragonY);
-      ctx.rotate(Math.max(-0.35, Math.min(0.35, dragonVy * 0.08)));
+      ctx.rotate(Math.max(-0.3, Math.min(0.3, dragonVy * 0.08)));
       ctx.fillStyle = holding ? 'rgba(52, 211, 153, 0.28)' : 'rgba(125, 211, 252, 0.18)';
-      ctx.beginPath();
-      ctx.arc(0, 0, 26, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '38px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.scale(-1, 1); // face right!
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.scale(-1, 1);
       ctx.fillText('🐉', 0, 0);
       ctx.restore();
 
-      // Particles & popups
+      if (mode === 'trial') {
+        ctx.fillStyle = 'rgba(11, 16, 38, 0.85)';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(14, 12, 238, 48, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('🎯 LATIHAN 1× (Tanpa Awan)', 26, 30);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('TAHAN tombol hijau biar naik ke 🏮!', 26, 47);
+        ctx.textAlign = 'center';
+      }
+
+      if (mode === 'banner') {
+        ctx.fillStyle = 'rgba(11, 16, 38, 0.9)';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(24, 132, 312, 70, 18); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(bannerText, 180, 169);
+      }
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx; p.y += p.vy; p.life--;
         ctx.globalAlpha = Math.max(0, p.life / 24);
         ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
         ctx.globalAlpha = 1;
         if (p.life <= 0) particles.splice(i, 1);
       }
       for (let i = popups.length - 1; i >= 0; i--) {
         const pp = popups[i];
-        pp.y -= 1.1; pp.life--;
+        pp.y -= 1.05; pp.life--;
         ctx.globalAlpha = Math.min(1, pp.life / 16);
         ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = pp.color;
@@ -1987,10 +2227,9 @@ window.CalmBalloonGame = (() => {
 
 // === js/games/memoryBridge.js ===
 /* =========================================================
-   MINI-GAME 3: LARI JEMBATAN KRISTAL v3.0 (3-Lane Runner)
-   Real-time 60fps 3-lane adventure runner! Remember the
-   crystal sequence, then steer Naga Cio across the glowing
-   sky bridge lanes to smash matching crystals in order!
+   MINI-GAME 3: LARI JEMBATAN KRISTAL v4.0 (Trial 1x + 5 Waves)
+   42% Calmer Speed + Interactive 1x Guided Trial + 5 Progressive
+   Waves + "👀 Intip Urutan" helper button!
    Measures: Working Memory, Focus Under Motion & Logic
    ========================================================= */
 window.MemoryBridgeGame = (() => {
@@ -2005,14 +2244,14 @@ window.MemoryBridgeGame = (() => {
   ];
 
   function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
-    const totalWaves = 3;
+    const totalWaves = 5;
     let wave = 1;
     let sequence = [];
     let stepIdx = 0;
     let mistakes = 0;
-    let lane = 1; // 0 = left, 1 = mid, 2 = right
+    let lane = 1;
     let playerX = 180;
-    let phase = 'idle'; // 'memorize' | 'run'
+    let phase = 'idle'; // 'trial' | 'memorize' | 'run'
     let memorizeTimer = 0;
     let gates = [];
     let particles = [];
@@ -2023,24 +2262,28 @@ window.MemoryBridgeGame = (() => {
     let tick = 0;
 
     const LANE_X = [76, 180, 284];
-    const runSpeed = ageProfile.starSpeed < 2.2 ? 2.5 : (ageProfile.starSpeed < 3.2 ? 3.2 : 3.9);
+    const baseRunSpeed = ageProfile.starSpeed < 1.5 ? 1.45 : (ageProfile.starSpeed < 2.0 ? 1.85 : 2.3);
 
     container.innerHTML = `
       <div class="space-y-3 animate-pop">
         <div class="flex items-center justify-between text-xs px-1">
-          <div class="glass-pill px-3 py-1 font-bold text-sky-300">🌉 Babak <span id="mbWave">1</span> / ${totalWaves}</div>
-          <div class="glass-pill px-3 py-1 font-bold text-amber-300" id="mbSeqHud">Siap Berlari!</div>
+          <div class="glass-pill px-3 py-1 font-bold text-sky-300">🌉 <span id="mbWave">Latihan 1×</span></div>
+          <div class="flex items-center gap-1.5">
+            <div class="glass-pill px-2.5 py-1 font-bold text-amber-300" id="mbSeqHud">Siap!</div>
+            <button id="mbPeekBtn" class="hidden glass-pill px-2.5 py-1 font-bold text-emerald-300 cursor-pointer">👀 Intip</button>
+          </div>
         </div>
 
         <div class="game-canvas-wrap">
           <canvas id="mbCanvas" width="360" height="350" class="w-full block touch-none cursor-pointer"></canvas>
+          <button id="mbSkipTrial" class="hidden absolute top-2.5 right-2.5 bg-slate-900/85 border border-white/25 text-[11px] font-bold text-amber-300 px-3 py-1 rounded-full cursor-pointer">Lewati Latihan »</button>
           <div id="mbOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-slate-950/88 space-y-3">
-            <div class="text-5xl animate-float">🐉💎</div>
+            <div class="text-5xl animate-float">🐉💎🌉</div>
             <h3 class="text-lg font-bold text-sky-300">Lari Jembatan Kristal</h3>
             <p class="text-xs text-slate-300 leading-relaxed max-w-xs">
-              Hafalkan urutan kristal yang muncul, lalu <strong>geser Naga Cio ke jalur kiri, tengah, atau kanan</strong> untuk menabrak kristal yang benar!
+              Kita <strong>Latihan 1× dulu</strong>! Hafalkan urutan kristal, lalu <strong>geser Naga Cio ke jalur kiri, tengah, atau kanan</strong> melewati <strong>5 Babak</strong> sampai Peti Harta 🎁!
             </p>
-            <button id="mbStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Berlari!</button>
+            <button id="mbStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Latihan 1×!</button>
           </div>
         </div>
 
@@ -2049,7 +2292,7 @@ window.MemoryBridgeGame = (() => {
           <button data-lane="1" class="btn-ghost py-3.5 text-sm font-bold select-none">▲ Tengah</button>
           <button data-lane="2" class="btn-ghost py-3.5 text-sm font-bold select-none">Kanan ▶</button>
         </div>
-        <p class="text-[11px] text-center text-slate-400">Tips: Bisa tap/geser langsung jalur di layar jembatan!</p>
+        <p class="text-[11px] text-center text-slate-400">Tips: Tap langsung jalurnya! Kalau lupa urutan, klik "👀 Intip"!</p>
       </div>
     `;
 
@@ -2057,12 +2300,12 @@ window.MemoryBridgeGame = (() => {
     const ctx = canvas.getContext('2d');
     const overlay = container.querySelector('#mbOverlay');
     const startBtn = container.querySelector('#mbStartBtn');
+    const skipBtn = container.querySelector('#mbSkipTrial');
+    const peekBtn = container.querySelector('#mbPeekBtn');
     const waveEl = container.querySelector('#mbWave');
     const seqHud = container.querySelector('#mbSeqHud');
 
-    function setLane(l) {
-      lane = Math.max(0, Math.min(2, l));
-    }
+    function setLane(l) { lane = Math.max(0, Math.min(2, l)); }
 
     container.querySelectorAll('[data-lane]').forEach((b) => {
       b.addEventListener('pointerdown', () => {
@@ -2088,23 +2331,32 @@ window.MemoryBridgeGame = (() => {
     }
     window.addEventListener('keydown', keyHandler);
 
+    peekBtn.addEventListener('click', () => {
+      if (phase === 'run') {
+        SoundFX.click();
+        phase = 'memorize';
+        memorizeTimer = 95;
+        gates = [];
+        updateSeqHud();
+      }
+    });
+
     function burst(x, y, color) {
       for (let i = 0; i < 14; i++) {
         const a = (Math.PI * 2 * i) / 14;
-        particles.push({ x, y, vx: Math.cos(a) * (2 + Math.random() * 2.8), vy: Math.sin(a) * (2 + Math.random() * 2.8), life: 24, color });
+        particles.push({ x, y, vx: Math.cos(a) * (1.8 + Math.random() * 2.5), vy: Math.sin(a) * (1.8 + Math.random() * 2.5), life: 24, color });
       }
     }
-
-    function addPopup(x, y, text, color) {
-      popups.push({ x, y, text, color, life: 36 });
-    }
+    function addPopup(x, y, text, color) { popups.push({ x, y, text, color, life: 40 }); }
 
     function updateSeqHud() {
-      if (phase === 'memorize') {
-        seqHud.textContent = '👀 Hafalkan: ' + sequence.map((id) => GEMS[id].icon).join(' → ');
+      if (phase === 'trial') {
+        seqHud.textContent = '🎯 Tabrak 💧 Safir';
+      } else if (phase === 'memorize') {
+        seqHud.textContent = '👀 ' + sequence.map((id) => GEMS[id].icon).join('→');
       } else {
         const parts = sequence.map((id, idx) => idx < stepIdx ? '✅' : (idx === stepIdx && ageProfile.memoryLen <= 2 ? GEMS[id].icon : '❓'));
-        seqHud.textContent = 'Urutan: ' + parts.join(' ');
+        seqHud.textContent = parts.join(' ');
       }
     }
 
@@ -2115,7 +2367,7 @@ window.MemoryBridgeGame = (() => {
       const decoys = GEMS.filter((g) => g.id !== targetGem).sort(() => Math.random() - 0.5);
       const row = [0, 1, 2].map((li) => {
         if (li === correctLane) return { gemId: targetGem, isTarget: true, isRock: false };
-        if (Math.random() < 0.28) return { gemId: -1, isTarget: false, isRock: true };
+        if (Math.random() < 0.25) return { gemId: -1, isTarget: false, isRock: true };
         const d = decoys.pop() || GEMS[0];
         return { gemId: d.id, isTarget: false, isRock: false };
       });
@@ -2123,19 +2375,24 @@ window.MemoryBridgeGame = (() => {
     }
 
     function beginWave() {
-      const len = Math.min(4, Math.max(2, ageProfile.memoryLen - 1 + wave));
+      const len = wave <= 2 ? 2 : (wave <= 4 ? Math.min(3, ageProfile.memoryLen) : Math.min(4, ageProfile.memoryLen));
       sequence = Array.from({ length: len }, () => Math.floor(Math.random() * GEMS.length));
       stepIdx = 0;
       gates = [];
       phase = 'memorize';
-      memorizeTimer = ageProfile.memoryLen <= 2 ? 155 : 135;
-      waveEl.textContent = wave;
+      memorizeTimer = ageProfile.memoryLen <= 2 ? 175 : 150;
+      waveEl.textContent = `Babak ${wave}/${totalWaves}`;
+      skipBtn.classList.add('hidden');
+      peekBtn.classList.remove('hidden');
       updateSeqHud();
-      sequence.forEach((gid, i) => setTimeout(() => { if (running) SoundFX.crystal(gid); }, 250 + i * 320));
-      if (ageProfile.voiceAuto && wave === 1) {
-        SoundFX.speak('Ingat urutan kristalnya, lalu gerakkan Naga Cio ke jalur yang sama!');
-      }
+      sequence.forEach((gid, i) => setTimeout(() => { if (running) SoundFX.crystal(gid); }, 250 + i * 360));
     }
+
+    skipBtn.addEventListener('click', () => {
+      SoundFX.click();
+      wave = 1;
+      beginWave();
+    });
 
     function start() {
       SoundFX.click();
@@ -2147,20 +2404,35 @@ window.MemoryBridgeGame = (() => {
       popups = [];
       boostTimer = 0;
       shake = 0;
+      phase = 'trial';
+      gates = [{
+        y: -15,
+        isTrial: true,
+        resolved: false,
+        row: [
+          { gemId: 0, isTarget: true, isRock: false },
+          { gemId: 2, isTarget: false, isRock: false },
+          { gemId: 3, isTarget: false, isRock: false }
+        ]
+      }];
       running = true;
+      waveEl.textContent = 'Latihan 1×';
+      skipBtn.classList.remove('hidden');
+      peekBtn.classList.add('hidden');
       overlay.classList.add('hidden');
-      beginWave();
+      updateSeqHud();
+      if (ageProfile.voiceAuto) SoundFX.speak('Latihan dulu! Geser Naga Cio ke jalur kiri untuk menabrak kristal biru Safir!');
       loop();
     }
 
     function loop() {
       if (!running) return;
       tick++;
-      const spd = runSpeed + (boostTimer > 0 ? 2.1 : 0);
+      const waveSpeed = baseRunSpeed + (wave - 1) * 0.16;
+      const spd = (phase === 'trial' ? 0.95 : waveSpeed) + (boostTimer > 0 ? 1.4 : 0);
       if (boostTimer > 0) boostTimer--;
-      bridgeScroll = (bridgeScroll + spd * 1.6) % 44;
+      bridgeScroll = (bridgeScroll + spd * 1.45) % 44;
 
-      // Smooth lane slide
       playerX += (LANE_X[lane] - playerX) * 0.24;
 
       if (phase === 'memorize') {
@@ -2183,28 +2455,21 @@ window.MemoryBridgeGame = (() => {
         if (shake < 0.4) shake = 0;
       }
 
-      // Starry Galaxy River Sky
       const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
       bg.addColorStop(0, '#090e26');
       bg.addColorStop(1, '#1e1b4b');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Glowing 3-Lane Crystal Bridge Deck
       ctx.fillStyle = 'rgba(30, 58, 138, 0.58)';
       ctx.fillRect(26, 0, 308, canvas.height);
 
-      // Animated scrolling bridge slats
       ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
       ctx.lineWidth = 2;
       for (let y = bridgeScroll - 44; y < canvas.height + 44; y += 44) {
-        ctx.beginPath();
-        ctx.moveTo(26, y);
-        ctx.lineTo(334, y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(26, y); ctx.lineTo(334, y); ctx.stroke();
       }
 
-      // Lane Dividers & Neon Rails
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
       ctx.lineWidth = 3;
       ctx.strokeRect(26, 0, 308, canvas.height);
@@ -2212,31 +2477,26 @@ window.MemoryBridgeGame = (() => {
       ctx.lineDashOffset = -bridgeScroll;
       ctx.strokeStyle = 'rgba(255,255,255,0.22)';
       ctx.lineWidth = 2;
-      [128, 232].forEach((lx) => {
-        ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, canvas.height); ctx.stroke();
-      });
+      [128, 232].forEach((lx) => { ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, canvas.height); ctx.stroke(); });
       ctx.setLineDash([]);
 
-      // Highlight Active Player Lane Glow
       ctx.fillStyle = 'rgba(251, 191, 36, 0.08)';
       ctx.fillRect(26 + lane * 102.6, 0, 102.6, canvas.height);
 
-      // Speed boost lines
-      if (boostTimer > 0) {
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
-        ctx.lineWidth = 2;
-        for (let s = 0; s < 6; s++) {
-          const sx = 40 + ((s * 61 + tick * 7) % 280);
-          const sy = (tick * 16 + s * 60) % canvas.height;
-          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + 28); ctx.stroke();
-        }
-      }
-
-      // Gates rushing down the bridge
       const playerY = canvas.height - 54;
+
       for (let i = gates.length - 1; i >= 0; i--) {
         const gt = gates[i];
         gt.y += spd;
+
+        // Highlight target lane during trial!
+        if (gt.isTrial) {
+          ctx.fillStyle = `rgba(56, 189, 248, ${0.14 + 0.08 * Math.sin(tick * 0.2)})`;
+          ctx.fillRect(26, 0, 102.6, canvas.height);
+          if (gt.y > playerY - 85 && lane !== 0) {
+            gt.y = playerY - 85; // patiently waits during trial until child steers left!
+          }
+        }
 
         gt.row.forEach((cell, li) => {
           const cx = LANE_X[li];
@@ -2250,8 +2510,8 @@ window.MemoryBridgeGame = (() => {
           } else {
             const g = GEMS[cell.gemId];
             ctx.fillStyle = g.color + '33';
-            ctx.strokeStyle = g.color;
-            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = (gt.isTrial && cell.isTarget) ? '#fde047' : g.color;
+            ctx.lineWidth = (gt.isTrial && cell.isTarget) ? 4 : 2.5;
             ctx.beginPath(); ctx.arc(cx, gt.y, 27, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#ffffff';
             ctx.font = '28px sans-serif';
@@ -2260,15 +2520,24 @@ window.MemoryBridgeGame = (() => {
           }
         });
 
-        if (!gt.resolved && Math.abs(gt.y - playerY) < 28) {
+        if (!gt.resolved && Math.abs(gt.y - playerY) < 30) {
           gt.resolved = true;
           const hitCell = gt.row[lane];
+          if (gt.isTrial) {
+            SoundFX.crystal(0);
+            burst(playerX, playerY, '#38bdf8');
+            addPopup(180, playerY - 30, '🎉 PAHAM! BABAK 1 DIMULAI!', '#fde047');
+            gates = [];
+            wave = 1;
+            beginWave();
+            break;
+          }
           if (hitCell.isTarget) {
             const g = GEMS[hitCell.gemId];
             SoundFX.crystal(hitCell.gemId);
             burst(playerX, playerY, g.color);
             addPopup(playerX, playerY - 26, `✨ ${g.name.toUpperCase()} TEPAT!`, '#fde047');
-            boostTimer = 26;
+            boostTimer = 24;
             stepIdx++;
             updateSeqHud();
             gates.splice(i, 1);
@@ -2280,66 +2549,73 @@ window.MemoryBridgeGame = (() => {
                 cancelAnimationFrame(rafId);
                 ctx.restore();
                 SoundFX.fanfare();
-                if (ageProfile.voiceAuto) SoundFX.speak('Keren! Kamu berhasil melewati seluruh jembatan kristal!');
+                if (ageProfile.voiceAuto) SoundFX.speak('Keren! Kamu berhasil melewati lima jembatan kristal sampai peti harta!');
                 onComplete({
                   starsEarned: mission.reward,
-                  summary: `Berhasil berlari menuntaskan ${totalWaves} Jembatan Kristal (Salah: ${mistakes}x)!`
+                  scoreValue: Math.max(50, totalWaves * 30 - mistakes * 8),
+                  rating: mistakes === 0 ? 3 : (mistakes <= 2 ? 2 : 1),
+                  summary: `Menaklukkan ${totalWaves} Babak Jembatan Kristal sampai Peti Harta 🎁 (Salah: ${mistakes}x)!`
                 });
                 return;
               } else {
                 wave++;
                 SoundFX.calmSuccess();
-                addPopup(180, 150, `🎉 BABAK ${wave}!`, '#34d399');
+                addPopup(180, 150, `🎉 BABAK ${wave} / ${totalWaves}!`, '#34d399');
                 beginWave();
               }
             }
             continue;
           } else {
             mistakes++;
-            shake = 8;
+            shake = 7;
             SoundFX.bump();
             onTelemetry({ memoryMistakes: 1, retries: 1 });
             const need = GEMS[sequence[stepIdx]];
             burst(playerX, playerY, '#fb7185');
             addPopup(180, playerY - 34, `👀 Cari ${need.icon} ${need.name}!`, '#fb7185');
-            // Briefly show reminder banner on canvas & re-spawn the gate!
             phase = 'memorize';
-            memorizeTimer = 85;
+            memorizeTimer = 95;
             gates = [];
             break;
           }
         }
-        if (gt.y > canvas.height + 40) {
-          gates.splice(i, 1);
-        }
+        if (gt.y > canvas.height + 40) gates.splice(i, 1);
       }
 
       // Running Naga Cio
-      const runBob = Math.abs(Math.sin(tick * 0.25)) * 6;
+      const runBob = Math.abs(Math.sin(tick * 0.22)) * 5;
       ctx.fillStyle = boostTimer > 0 ? 'rgba(253, 224, 71, 0.35)' : 'rgba(56, 189, 248, 0.22)';
-      ctx.beginPath();
-      ctx.arc(playerX, playerY - runBob, 28, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(playerX, playerY - runBob, 28, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '38px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('🐉', playerX, playerY - runBob);
 
-      // Memorize Banner Overlay (Floating Magic Sky Arch!)
-      if (phase === 'memorize') {
+      if (phase === 'trial') {
         ctx.fillStyle = 'rgba(11, 16, 38, 0.88)';
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(14, 12, 232, 48, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('🎯 LATIHAN 1× (Santai)', 26, 30);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Tap ◀ Kiri untuk tabrak 💧 Safir!', 26, 47);
+        ctx.textAlign = 'center';
+      }
+
+      if (phase === 'memorize') {
+        ctx.fillStyle = 'rgba(11, 16, 38, 0.9)';
         ctx.strokeStyle = '#fde047';
         ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(24, 78, 312, 126, 20);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(24, 78, 312, 128, 20); ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = '#fde047';
         ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(stepIdx === 0 ? `✨ HAFALKAN URUTAN BABAK ${wave}:` : '🔁 INGAT URUTAN SELANJUTNYA:', 180, 104);
+        ctx.fillText(stepIdx === 0 ? `✨ HAFALKAN BABAK ${wave}/${totalWaves}:` : '🔁 INGAT URUTAN SELANJUTNYA:', 180, 104);
 
         const gap = 64;
         const startX = 180 - ((sequence.length - 1) * gap) / 2;
@@ -2360,7 +2636,6 @@ window.MemoryBridgeGame = (() => {
         });
       }
 
-      // Particles & Popups
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx; p.y += p.vy; p.life--;
@@ -2372,7 +2647,7 @@ window.MemoryBridgeGame = (() => {
       }
       for (let i = popups.length - 1; i >= 0; i--) {
         const pp = popups[i];
-        pp.y -= 1.2; pp.life--;
+        pp.y -= 1.1; pp.life--;
         ctx.globalAlpha = Math.min(1, pp.life / 16);
         ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = pp.color;
@@ -2401,11 +2676,9 @@ window.MemoryBridgeGame = (() => {
 
 // === js/games/empathyTown.js ===
 /* =========================================================
-   MINI-GAME 4: PENYELAMAT DESA SAHABAT v3.0 (Top-Down RPG)
-   Real-time 60fps top-down village rescue adventure!
-   Run Naga Cio freely around the village, pick up the right
-   helper item (carry it on your head!), and deliver it to
-   the friend in need!
+   MINI-GAME 4: PENYELAMAT DESA SAHABAT v4.0 (Trial 1x + 5 Sahabat)
+   Interactive 1x Guided Trial -> Rescue 5 Villagers across the
+   village while collecting Bonus Coins ⭐ & dodging mud puddles!
    Measures: Empathy, Social Awareness, Initiative & Speed
    ========================================================= */
 window.EmpathyTownGame = (() => {
@@ -2415,109 +2688,93 @@ window.EmpathyTownGame = (() => {
   const SCENES = [
     {
       friend: '🐰', name: 'Kelinci Pipi', weather: 'rain',
-      story: 'Pipi kehujanan di taman! Ambilkan Payung ☂️ & antar ke Pipi!',
+      story: 'Pipi kehujanan di taman! Ambil Payung ☂️ lalu antar ke Pipi!',
       correct: 'umbrella', reaction: 'Makasih payungnya hangat!',
-      items: [
-        { id: 'umbrella', icon: '☂️', label: 'Payung' },
-        { id: 'icecream', icon: '🍦', label: 'Es Krim' },
-        { id: 'ball', icon: '⚽', label: 'Bola' }
-      ]
+      items: [{ id: 'umbrella', icon: '☂️', label: 'Payung' }, { id: 'icecream', icon: '🍦', label: 'Es Krim' }, { id: 'ball', icon: '⚽', label: 'Bola' }]
     },
     {
       friend: '🐻', name: 'Beruang Boni', weather: 'ouch',
-      story: 'Lutut Boni lecet jatuh dari sepeda! Antar Plester 🩹 ke Boni!',
+      story: 'Lutut Boni lecet jatuh sepeda! Antar Plester 🩹 ke Boni!',
       correct: 'bandage', reaction: 'Wah lututku jadi sembuh!',
-      items: [
-        { id: 'bandage', icon: '🩹', label: 'Plester' },
-        { id: 'drum', icon: '🥁', label: 'Drum' },
-        { id: 'chili', icon: '🌶️', label: 'Cabai' }
-      ]
+      items: [{ id: 'bandage', icon: '🩹', label: 'Plester' }, { id: 'drum', icon: '🥁', label: 'Drum' }, { id: 'chili', icon: '🌶️', label: 'Cabai' }]
     },
     {
       friend: '🐢', name: 'Kura-Kura Tobi', weather: 'snow',
-      story: 'Tobi menggigil kedinginan! Ambilkan Syal Hangat 🧣 & antar!',
+      story: 'Tobi menggigil kedinginan! Ambil Syal Hangat 🧣 & antar!',
       correct: 'scarf', reaction: 'Syalnya hangat banget!',
-      items: [
-        { id: 'scarf', icon: '🧣', label: 'Syal' },
-        { id: 'ice', icon: '🧊', label: 'Es Batu' },
-        { id: 'fan', icon: '💨', label: 'Kipas' }
-      ]
+      items: [{ id: 'scarf', icon: '🧣', label: 'Syal' }, { id: 'ice', icon: '🧊', label: 'Es Batu' }, { id: 'fan', icon: '💨', label: 'Kipas' }]
     },
     {
       friend: '🦊', name: 'Rubah Riko', weather: 'dark',
-      story: 'Mati lampu! Riko takut gelap, antar Senter Terang 🔦 ke Riko!',
+      story: 'Mati lampu! Riko takut gelap, antar Senter 🔦 ke Riko!',
       correct: 'lamp', reaction: 'Terang sekali! Aku jadi berani!',
-      items: [
-        { id: 'lamp', icon: '🔦', label: 'Senter' },
-        { id: 'glasses', icon: '🕶️', label: 'Kacamata' },
-        { id: 'pillow', icon: '🛏️', label: 'Bantal' }
-      ]
+      items: [{ id: 'lamp', icon: '🔦', label: 'Senter' }, { id: 'glasses', icon: '🕶️', label: 'Kacamata' }, { id: 'pillow', icon: '🛏️', label: 'Bantal' }]
     },
     {
       friend: '🐶', name: 'Anjing Piko', weather: 'hungry',
-      story: 'Bekal Piko tertinggal & perutnya lapar! Antar Roti 🥪 ke Piko!',
+      story: 'Bekal Piko tertinggal & lapar! Antar Roti 🥪 ke Piko!',
       correct: 'share', reaction: 'Yummy! Makasih mau berbagi!',
-      items: [
-        { id: 'share', icon: '🥪', label: 'Roti' },
-        { id: 'rock', icon: '🪨', label: 'Batu' },
-        { id: 'shoe', icon: '👟', label: 'Sepatu' }
-      ]
+      items: [{ id: 'share', icon: '🥪', label: 'Roti' }, { id: 'rock', icon: '🪨', label: 'Batu' }, { id: 'shoe', icon: '👟', label: 'Sepatu' }]
     },
     {
       friend: '🌱', name: 'Tunas Pohon', weather: 'hot',
       story: 'Tunas pohon layu kepanasan! Ambil Air Segar 🚿 & siram!',
       correct: 'water', reaction: 'Segar sekali! Aku tumbuh tinggi!',
-      items: [
-        { id: 'water', icon: '🚿', label: 'Air Segar' },
-        { id: 'scissors', icon: '✂️', label: 'Gunting' },
-        { id: 'hammer', icon: '🔨', label: 'Palu' }
-      ]
+      items: [{ id: 'water', icon: '🚿', label: 'Air Segar' }, { id: 'scissors', icon: '✂️', label: 'Gunting' }, { id: 'hammer', icon: '🔨', label: 'Palu' }]
+    },
+    {
+      friend: '🐼', name: 'Panda Pao', weather: 'ouch',
+      story: 'Boneka Pao sobek kecil! Ambil Benang Jahit 🧵 untuk bantu!',
+      correct: 'sew', reaction: 'Hore bonekaku rapi lagi!',
+      items: [{ id: 'sew', icon: '🧵', label: 'Jahit' }, { id: 'trash', icon: '🗑️', label: 'Buang' }, { id: 'kick', icon: '👟', label: 'Tendang' }]
     }
   ];
 
   function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
-    const deck = [...SCENES].sort(() => Math.random() - 0.5).slice(0, 3);
+    const deck = [SCENES[0], ...SCENES.slice(1).sort(() => Math.random() - 0.5).slice(0, 4)];
     let idx = 0;
     let helped = 0;
+    let coins = 0;
+    let wrongCount = 0;
+    let isTrial = true;
     let startTime = Date.now();
-    let px = 180, py = 270;
-    let targetX = 180, targetY = 270;
+    let px = 180, py = 278;
+    let targetX = 180, targetY = 278;
     let keys = {};
     let carried = null;
     let rescuedAnim = 0;
     let worldItems = [];
+    let roadCoins = [];
+    let puddles = [];
     let particles = [];
     let popups = [];
     let tick = 0;
     let wrongCooldown = 0;
 
-    const friendPos = { x: 180, y: 72 };
-    const itemSpots = [
-      { x: 66, y: 205 },
-      { x: 180, y: 185 },
-      { x: 294, y: 205 }
-    ];
+    const friendPos = { x: 180, y: 68 };
+    const itemSpots = [{ x: 66, y: 205 }, { x: 180, y: 185 }, { x: 294, y: 205 }];
 
     container.innerHTML = `
       <div class="space-y-3 animate-pop">
         <div class="flex items-center justify-between text-xs px-1">
-          <div class="glass-pill px-3 py-1 font-bold text-pink-300">💖 Terbantu: <span id="etCount">0</span> / ${deck.length}</div>
+          <div class="glass-pill px-3 py-1 font-bold text-pink-300">💖 <span id="etCount">Latihan</span></div>
           <div class="glass-pill px-3 py-1 text-amber-300 font-bold" id="etCarry">🎒 Kosong</div>
         </div>
 
         <div id="etBanner" class="glass-card px-3.5 py-2 text-xs font-bold text-center text-amber-200 leading-snug">
-          Siap berpetualang menolong sahabat di Desa!
+          Siap berpetualang menolong 5 sahabat di Desa!
         </div>
 
         <div class="game-canvas-wrap">
           <canvas id="etCanvas" width="360" height="330" class="w-full block touch-none cursor-pointer"></canvas>
+          <button id="etSkipTrial" class="hidden absolute top-2.5 right-2.5 bg-slate-900/85 border border-white/25 text-[11px] font-bold text-amber-300 px-3 py-1 rounded-full cursor-pointer">Lewati Latihan »</button>
           <div id="etOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-slate-950/88 space-y-3">
             <div class="text-5xl animate-float">🐉💖🐰</div>
             <h3 class="text-lg font-bold text-pink-300">Petualangan Penyelamat Desa</h3>
             <p class="text-xs text-slate-300 leading-relaxed max-w-xs">
-              Gerakkan <strong>Naga Cio</strong> menjelajahi desa, <strong>ambil barang bantuan yang tepat</strong>, lalu <strong>antarkan langsung ke sahabat</strong> yang membutuhkan!
+              Kita <strong>Latihan 1× dulu</strong>! Jalankan <strong>Naga Cio</strong> keliling desa, ambil bantuan yang tepat, kumpulkan koin bintang, &amp; tolong <strong>5 Sahabat</strong>!
             </p>
-            <button id="etStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Menolong!</button>
+            <button id="etStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Latihan 1×!</button>
           </div>
         </div>
 
@@ -2529,6 +2786,7 @@ window.EmpathyTownGame = (() => {
     const ctx = canvas.getContext('2d');
     const overlay = container.querySelector('#etOverlay');
     const startBtn = container.querySelector('#etStartBtn');
+    const skipBtn = container.querySelector('#etSkipTrial');
     const countEl = container.querySelector('#etCount');
     const carryEl = container.querySelector('#etCarry');
     const bannerEl = container.querySelector('#etBanner');
@@ -2550,35 +2808,44 @@ window.EmpathyTownGame = (() => {
     function burst(x, y, color, emoji = null) {
       for (let i = 0; i < 14; i++) {
         const a = (Math.PI * 2 * i) / 14;
-        particles.push({ x, y, vx: Math.cos(a) * (1.8 + Math.random() * 2.5), vy: Math.sin(a) * (1.8 + Math.random() * 2.5), life: 28, color, emoji });
+        particles.push({ x, y, vx: Math.cos(a) * (1.7 + Math.random() * 2.4), vy: Math.sin(a) * (1.7 + Math.random() * 2.4), life: 28, color, emoji });
       }
     }
-    function addPopup(x, y, text, color) {
-      popups.push({ x, y, text, color, life: 42 });
-    }
+    function addPopup(x, y, text, color) { popups.push({ x, y, text, color, life: 42 }); }
 
     function loadMissionScene() {
       const s = deck[idx];
       carried = null;
       rescuedAnim = 0;
       startTime = Date.now();
-      px = 180; py = 278;
-      targetX = 180; targetY = 278;
-      const shuffled = [...s.items].sort(() => Math.random() - 0.5);
+      px = 180; py = 278; targetX = 180; targetY = 278;
+      const shuffled = isTrial ? s.items : [...s.items].sort(() => Math.random() - 0.5);
       worldItems = shuffled.map((it, i) => ({ ...it, x: itemSpots[i].x, y: itemSpots[i].y, dimmed: false }));
+      roadCoins = isTrial ? [] : [{ x: 112, y: 126 }, { x: 248, y: 126 }];
+      puddles = isTrial || idx < 1 ? [] : [{ x: idx % 2 === 0 ? 128 : 232, y: 244, r: 22 }];
+      countEl.textContent = isTrial ? '🎯 Latihan 1×' : `${helped} / ${deck.length}`;
       carryEl.textContent = '🎒 Cari Bantuan';
-      bannerEl.textContent = `${s.friend} ${s.story}`;
+      bannerEl.textContent = isTrial
+        ? `🎯 LATIHAN: Sentuh Payung ☂️ dulu, lalu antar ke ${s.friend} ${s.name}!`
+        : `${s.friend} ${s.story}`;
+      if (isTrial) skipBtn.classList.remove('hidden');
+      else skipBtn.classList.add('hidden');
       if (ageProfile.voiceAuto) SoundFX.speak(s.story);
     }
 
-    function start() {
+    skipBtn.addEventListener('click', () => {
       SoundFX.click();
+      isTrial = false;
       idx = 0;
       helped = 0;
-      particles = [];
-      popups = [];
+      loadMissionScene();
+    });
+
+    function start() {
+      SoundFX.click();
+      idx = 0; helped = 0; coins = 0; wrongCount = 0; isTrial = true;
+      particles = []; popups = [];
       running = true;
-      countEl.textContent = '0';
       overlay.classList.add('hidden');
       loadMissionScene();
       loop();
@@ -2589,7 +2856,10 @@ window.EmpathyTownGame = (() => {
       tick++;
       if (wrongCooldown > 0) wrongCooldown--;
 
-      // Keyboard override or smooth pointer walk
+      // Mud puddle slows gently if stepped in!
+      const inPuddle = puddles.some((pd) => Math.hypot(px - pd.x, py - pd.y) < pd.r + 10);
+      const moveSpd = inPuddle ? 1.8 : 3.35;
+
       let kx = 0, ky = 0;
       if (keys['arrowleft'] || keys['a']) kx -= 1;
       if (keys['arrowright'] || keys['d']) kx += 1;
@@ -2597,15 +2867,13 @@ window.EmpathyTownGame = (() => {
       if (keys['arrowdown'] || keys['s']) ky += 1;
       if (kx !== 0 || ky !== 0) {
         const len = Math.hypot(kx, ky);
-        px = Math.max(24, Math.min(canvas.width - 24, px + (kx / len) * 4.4));
-        py = Math.max(36, Math.min(canvas.height - 24, py + (ky / len) * 4.4));
+        px = Math.max(24, Math.min(canvas.width - 24, px + (kx / len) * moveSpd));
+        py = Math.max(36, Math.min(canvas.height - 24, py + (ky / len) * moveSpd));
         targetX = px; targetY = py;
       } else {
-        const dx = targetX - px;
-        const dy = targetY - py;
-        const d = Math.hypot(dx, dy);
+        const dx = targetX - px, dy = targetY - py, d = Math.hypot(dx, dy);
         if (d > 3) {
-          const sp = Math.min(d, 4.6);
+          const sp = Math.min(d, moveSpd);
           px += (dx / d) * sp;
           py += (dy / d) * sp;
         }
@@ -2613,7 +2881,17 @@ window.EmpathyTownGame = (() => {
 
       const s = deck[idx];
 
-      // Check item pickups
+      // Bonus coins along village paths
+      for (let i = roadCoins.length - 1; i >= 0; i--) {
+        if (Math.hypot(px - roadCoins[i].x, py - roadCoins[i].y) < 28) {
+          coins++;
+          SoundFX.star();
+          burst(roadCoins[i].x, roadCoins[i].y, '#fde047');
+          addPopup(roadCoins[i].x, roadCoins[i].y - 16, '+1 ⭐ Koin!', '#fde047');
+          roadCoins.splice(i, 1);
+        }
+      }
+
       if (rescuedAnim === 0 && !carried) {
         for (const it of worldItems) {
           if (Math.hypot(px - it.x, py - it.y) < 32) {
@@ -2621,31 +2899,35 @@ window.EmpathyTownGame = (() => {
               carried = it;
               SoundFX.star();
               burst(it.x, it.y, '#fde047');
-              addPopup(px, py - 24, `✨ Bawa ${it.label} ke ${s.name}!`, '#fde047');
-              carryEl.textContent = `🎒 Bawa ${it.icon} ${it.label}`;
+              addPopup(px, py - 24, `✨ Antar ${it.label} ke ${s.name}!`, '#fde047');
+              carryEl.textContent = `🎒 Bawa ${it.icon}`;
               bannerEl.textContent = `🎉 Hebat! Sekarang antar ${it.icon} ${it.label} ke ${s.friend} ${s.name} di atas!`;
             } else if (wrongCooldown === 0) {
               wrongCooldown = 45;
               it.dimmed = true;
+              if (!isTrial) { wrongCount++; onTelemetry({ empathyRetries: 1 }); }
               SoundFX.bump();
-              onTelemetry({ empathyRetries: 1 });
               addPopup(it.x, it.y - 20, `🤔 Bukan ${it.label}, coba cari lain!`, '#fbbf24');
             }
           }
         }
       }
 
-      // Check delivery to friend!
       if (rescuedAnim === 0 && carried && Math.hypot(px - friendPos.x, py - friendPos.y) < 42) {
         const elapsed = Math.round((Date.now() - startTime) / 1000);
-        rescuedAnim = 62;
-        helped++;
-        countEl.textContent = helped;
+        rescuedAnim = 60;
         SoundFX.calmSuccess();
-        onTelemetry({ empathyHelps: 1, fastHelps: elapsed <= 10 ? 1 : 0 });
         burst(friendPos.x, friendPos.y, '#fb7185', '💖');
-        addPopup(friendPos.x, friendPos.y - 26, `💖 "${s.reaction}"`, '#6ee7b7');
-        bannerEl.textContent = `🌟 ${s.name}: "${s.reaction}"`;
+        if (isTrial) {
+          addPopup(friendPos.x, friendPos.y - 24, '🎉 PAHAM! MISI DIMULAI!', '#fde047');
+          bannerEl.textContent = '🎉 Latihan selesai! Sekarang ayo tolong 5 sahabat desa!';
+        } else {
+          helped++;
+          countEl.textContent = `${helped} / ${deck.length}`;
+          onTelemetry({ empathyHelps: 1, fastHelps: elapsed <= 12 ? 1 : 0 });
+          addPopup(friendPos.x, friendPos.y - 26, `💖 "${s.reaction}"`, '#6ee7b7');
+          bannerEl.textContent = `🌟 ${s.name}: "${s.reaction}"`;
+        }
         carried = null;
         carryEl.textContent = '💖 Berhasil!';
       }
@@ -2653,67 +2935,84 @@ window.EmpathyTownGame = (() => {
       if (rescuedAnim > 0) {
         rescuedAnim--;
         if (rescuedAnim === 0) {
-          idx++;
-          if (idx >= deck.length) {
-            running = false;
-            cancelAnimationFrame(rafId);
-            SoundFX.fanfare();
-            if (ageProfile.voiceAuto) SoundFX.speak('Hati emas! Kamu sudah menolong semua sahabat di desa!');
-            onComplete({
-              starsEarned: mission.reward,
-              summary: `Pahlawan Empati! Berhasil berlari menolong ${deck.length} sahabat di Desa!`
-            });
-            return;
-          } else {
+          if (isTrial) {
+            isTrial = false;
+            idx = 0;
+            helped = 0;
             loadMissionScene();
+          } else {
+            idx++;
+            if (idx >= deck.length) {
+              running = false;
+              cancelAnimationFrame(rafId);
+              SoundFX.fanfare();
+              if (ageProfile.voiceAuto) SoundFX.speak('Hati emas! Kamu sudah menolong semua lima sahabat di desa!');
+              onComplete({
+                starsEarned: mission.reward + Math.min(8, coins),
+                scoreValue: helped * 25 + coins * 5,
+                rating: wrongCount === 0 ? 3 : (wrongCount <= 2 ? 2 : 1),
+                summary: `Pahlawan Empati! Berhasil menolong ${deck.length} sahabat desa (+${coins} koin bintang)!`
+              });
+              return;
+            } else {
+              loadMissionScene();
+            }
           }
         }
       }
 
-      // ===== DRAW SUNLIT TOP-DOWN VILLAGE MAP =====
+      // Draw Village
       const grass = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grass.addColorStop(0, '#14532d');
-      grass.addColorStop(1, '#166534');
-      ctx.fillStyle = grass;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      grass.addColorStop(0, '#14532d'); grass.addColorStop(1, '#166534');
+      ctx.fillStyle = grass; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Cute cobblestone cross-paths
       ctx.fillStyle = 'rgba(254, 243, 199, 0.22)';
       ctx.beginPath(); ctx.roundRect(150, 56, 60, 248, 22); ctx.fill();
       ctx.beginPath(); ctx.roundRect(44, 178, 272, 50, 22); ctx.fill();
 
-      // Decorative village trees & flowers
+      // Puddles
+      puddles.forEach((pd) => {
+        ctx.fillStyle = 'rgba(120, 53, 15, 0.65)';
+        ctx.beginPath(); ctx.ellipse(pd.x, pd.y, pd.r, pd.r * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('💧 Lumpur', pd.x, pd.y + 3);
+      });
+
       const trees = [[28, 42], [332, 42], [28, 298], [332, 298], [34, 134], [326, 134]];
       ctx.fillStyle = '#ffffff';
       ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       trees.forEach(([tx, ty]) => ctx.fillText('🌳', tx, ty));
-      [[88, 92], [270, 92], [100, 286], [262, 286]].forEach(([fx, fy]) => {
-        ctx.font = '14px sans-serif';
-        ctx.fillText('🌼', fx, fy);
+      [[88, 92], [270, 92], [100, 286], [262, 286]].forEach(([fx, fy]) => { ctx.font = '14px sans-serif'; ctx.fillText('🌼', fx, fy); });
+
+      // Bonus road coins
+      roadCoins.forEach((rc) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '20px sans-serif';
+        ctx.fillText('⭐', rc.x, rc.y + Math.sin(tick * 0.14) * 3);
       });
 
-      // Guide arrow / glowing path line when carrying item!
+      // Guided dashed trail during trial (to correct item -> then to friend!) OR when carrying
       if (carried && rescuedAnim === 0) {
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.7)';
-        ctx.lineWidth = 4;
-        ctx.setLineDash([8, 8]);
-        ctx.lineDashOffset = -tick * 1.4;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(friendPos.x, friendPos.y + 12);
-        ctx.stroke();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.8)';
+        ctx.lineWidth = 4; ctx.setLineDash([8, 8]); ctx.lineDashOffset = -tick * 1.3;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(friendPos.x, friendPos.y + 12); ctx.stroke();
         ctx.setLineDash([]);
+      } else if (isTrial && rescuedAnim === 0) {
+        const rightItem = worldItems.find((w) => w.id === s.correct);
+        if (rightItem) {
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+          ctx.lineWidth = 3.5; ctx.setLineDash([7, 7]); ctx.lineDashOffset = -tick * 1.3;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(rightItem.x, rightItem.y); ctx.stroke();
+          ctx.setLineDash([]);
+        }
       }
 
-      // Target friend circle + animated weather mood
+      // Friend circle
       const pulse = Math.sin(tick * 0.14) * 4;
       ctx.fillStyle = rescuedAnim > 0 ? 'rgba(52, 211, 153, 0.35)' : (carried ? 'rgba(253, 224, 71, 0.32)' : 'rgba(251, 113, 133, 0.28)');
       ctx.beginPath(); ctx.arc(friendPos.x, friendPos.y, 34 + pulse * 0.4, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = rescuedAnim > 0 ? '#34d399' : '#fde047';
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      ctx.strokeStyle = rescuedAnim > 0 ? '#34d399' : '#fde047'; ctx.lineWidth = 3; ctx.stroke();
 
-      // Weather particles around friend before rescue
       ctx.fillStyle = '#ffffff';
       if (rescuedAnim === 0) {
         ctx.font = '16px sans-serif';
@@ -2722,21 +3021,19 @@ window.EmpathyTownGame = (() => {
         const wIcon = s.weather === 'rain' ? '💧' : (s.weather === 'snow' ? '❄️' : (s.weather === 'dark' ? '🌙' : (s.weather === 'hot' ? '☀️' : '💦')));
         ctx.fillText(wIcon, wx, wy);
       }
-
       ctx.font = '38px sans-serif';
       ctx.fillText(s.friend, friendPos.x, friendPos.y - (rescuedAnim > 0 ? Math.abs(Math.sin(tick * 0.35)) * 10 : 0));
       ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = '#fef08a';
       ctx.fillText(rescuedAnim > 0 ? '✨ TERIMA KASIH! ✨' : s.name, friendPos.x, friendPos.y + 44);
 
-      // Draw Helper Items on pedestals
       if (!carried && rescuedAnim === 0) {
         worldItems.forEach((it, i) => {
           const floatY = Math.sin(tick * 0.1 + i * 2) * 4;
           ctx.globalAlpha = it.dimmed ? 0.38 : 1;
           ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-          ctx.strokeStyle = it.dimmed ? '#64748b' : '#38bdf8';
-          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = (isTrial && it.id === s.correct) ? '#fde047' : (it.dimmed ? '#64748b' : '#38bdf8');
+          ctx.lineWidth = (isTrial && it.id === s.correct) ? 4 : 2.5;
           ctx.beginPath(); ctx.arc(it.x, it.y, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#ffffff';
           ctx.font = '26px sans-serif';
@@ -2748,15 +3045,13 @@ window.EmpathyTownGame = (() => {
         });
       }
 
-      // Tap target marker ring
       if (Math.hypot(targetX - px, targetY - py) > 8) {
         ctx.strokeStyle = 'rgba(253, 224, 71, 0.6)';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(targetX, targetY, 10 + (tick % 10), 0, Math.PI * 2); ctx.stroke();
       }
 
-      // Running Naga Cio + carried item floating overhead!
-      const stepBob = Math.hypot(targetX - px, targetY - py) > 5 ? Math.abs(Math.sin(tick * 0.3)) * 5 : Math.sin(tick * 0.1) * 2;
+      const stepBob = Math.hypot(targetX - px, targetY - py) > 5 ? Math.abs(Math.sin(tick * 0.25)) * 5 : Math.sin(tick * 0.1) * 2;
       ctx.fillStyle = 'rgba(0,0,0,0.28)';
       ctx.beginPath(); ctx.ellipse(px, py + 16, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
@@ -2767,19 +3062,12 @@ window.EmpathyTownGame = (() => {
         ctx.fillText(carried.icon, px, py - 32 - stepBob);
       }
 
-      // Particles & Popups
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx; p.y += p.vy; p.life--;
         ctx.globalAlpha = Math.max(0, p.life / 28);
-        if (p.emoji) {
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '16px sans-serif';
-          ctx.fillText(p.emoji, p.x, p.y);
-        } else {
-          ctx.fillStyle = p.color;
-          ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
-        }
+        if (p.emoji) { ctx.fillStyle = '#ffffff'; ctx.font = '16px sans-serif'; ctx.fillText(p.emoji, p.x, p.y); }
+        else { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill(); }
         ctx.globalAlpha = 1;
         if (p.life <= 0) particles.splice(i, 1);
       }
@@ -2813,10 +3101,10 @@ window.EmpathyTownGame = (() => {
 
 // === js/games/patienceGarden.js ===
 /* =========================================================
-   MINI-GAME 5: KEBUN BINTANG AJAIB v3.0 (Action Farming!)
-   Real-time 60fps interactive garden adventure! Move Naga Cio
-   to grab Bibit 🌰 -> catch floating Air 💧 -> catch Mentari ☀️
-   -> shoo cheeky Bugs 🐛 -> Harvest blooming Star Flowers 🌻⭐!
+   MINI-GAME 5: KEBUN BINTANG AJAIB v4.0 (Trial 1x + 5 Bunga)
+   Interactive 1x Guided Trial -> Grow & harvest 4-5 colorful
+   Star Flowers across 3 Garden Plots! Calmer drifting Water/Sun
+   + cheeky Bug shooing!
    Measures: Diligence, Patience, Sequence & Responsibility
    ========================================================= */
 window.PatienceGardenGame = (() => {
@@ -2824,19 +3112,23 @@ window.PatienceGardenGame = (() => {
   let running = false;
 
   const STAGES = [
-    { need: 'seed', icon: '🌰', label: 'Bibit', hint: '1️⃣ Ambil Bibit 🌰 lalu bawa ke petak tanah!' },
+    { need: 'seed', icon: '🌰', label: 'Bibit', hint: '1️⃣ Ambil Bibit 🌰 lalu bawa ke petak tanah bercahaya!' },
     { need: 'water', icon: '💧', label: 'Air', hint: '2️⃣ Tangkap Air Segar 💧 lalu siram tunasnya!' },
     { need: 'sun', icon: '☀️', label: 'Mentari', hint: '3️⃣ Tangkap Cahaya ☀️ biar bunganya mekar!' },
     { need: 'harvest', icon: '🌻', label: 'Panen', hint: '4️⃣ Bunganya mekar! Jalan ke bunga untuk PANEN! ⭐' }
   ];
+  const BLOOMS = ['🌻', '🌷', '🌺', '🌸', '🌼'];
 
   function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
-    const totalFlowers = ageProfile.starSpeed < 2.2 ? 2 : 3;
+    const totalFlowers = ageProfile.starSpeed < 1.5 ? 4 : 5;
     let harvested = 0;
+    let bugsShooed = 0;
+    let isTrial = true;
+    let activePlotIdx = 1;
     let stageIdx = 0;
     let carried = null;
-    let px = 180, py = 270;
-    let tx = 180, ty = 270;
+    let px = 180, py = 278;
+    let tx = 180, ty = 278;
     let keys = {};
     let collectibles = [];
     let bug = null;
@@ -2844,13 +3136,17 @@ window.PatienceGardenGame = (() => {
     let popups = [];
     let tick = 0;
 
-    const plot = { x: 180, y: 158 };
+    const plots = [
+      { x: 92, y: 158 },
+      { x: 180, y: 146 },
+      { x: 268, y: 158 }
+    ];
 
     container.innerHTML = `
       <div class="space-y-3 animate-pop">
         <div class="flex items-center justify-between text-xs px-1">
-          <div class="glass-pill px-3 py-1 font-bold text-emerald-300">🌻 Panen: <span id="pgCount">0</span> / ${totalFlowers}</div>
-          <div class="glass-pill px-3 py-1 text-amber-300 font-bold" id="pgStageBadge">Tahap 1/4</div>
+          <div class="glass-pill px-3 py-1 font-bold text-emerald-300">🌻 Panen: <span id="pgCount">Latihan</span></div>
+          <div class="glass-pill px-3 py-1 text-amber-300 font-bold" id="pgStageBadge">🎯 Latihan 1×</div>
         </div>
 
         <div id="pgHint" class="glass-card px-3.5 py-2 text-xs font-bold text-center text-amber-200">
@@ -2859,13 +3155,14 @@ window.PatienceGardenGame = (() => {
 
         <div class="game-canvas-wrap">
           <canvas id="pgCanvas" width="360" height="330" class="w-full block touch-none cursor-pointer"></canvas>
+          <button id="pgSkipTrial" class="hidden absolute top-2.5 right-2.5 bg-slate-900/85 border border-white/25 text-[11px] font-bold text-amber-300 px-3 py-1 rounded-full cursor-pointer">Lewati Latihan »</button>
           <div id="pgOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-slate-950/88 space-y-3">
-            <div class="text-5xl animate-float">🐉🌻✨</div>
+            <div class="text-5xl animate-float">🐉🌻🌷</div>
             <h3 class="text-lg font-bold text-emerald-300">Kebun Bintang Ajaib</h3>
             <p class="text-xs text-slate-300 leading-relaxed max-w-xs">
-              Gerakkan <strong>Naga Cio</strong> merawat kebun! Tangkap <strong>Bibit 🌰 → Air 💧 → Mentari ☀️</strong>, usir <strong>Kumbang 🐛</strong>, lalu panen <strong>${totalFlowers} Bunga Bintang!</strong>
+              Kita <strong>Latihan 1× dulu</strong>! Rawat 3 petak kebun: tangkap <strong>Bibit 🌰 → Air 💧 → Mentari ☀️</strong>, usir <strong>Kumbang 🐛</strong>, &amp; panen <strong>${totalFlowers} Bunga!</strong>
             </p>
-            <button id="pgStartBtn" class="btn-emerald px-6 py-3 text-sm">▶ Mulai Berkebun!</button>
+            <button id="pgStartBtn" class="btn-emerald px-6 py-3 text-sm">▶ Mulai Latihan 1×!</button>
           </div>
         </div>
 
@@ -2877,6 +3174,7 @@ window.PatienceGardenGame = (() => {
     const ctx = canvas.getContext('2d');
     const overlay = container.querySelector('#pgOverlay');
     const startBtn = container.querySelector('#pgStartBtn');
+    const skipBtn = container.querySelector('#pgSkipTrial');
     const countEl = container.querySelector('#pgCount');
     const badgeEl = container.querySelector('#pgStageBadge');
     const hintEl = container.querySelector('#pgHint');
@@ -2898,61 +3196,64 @@ window.PatienceGardenGame = (() => {
     function burst(x, y, color) {
       for (let i = 0; i < 14; i++) {
         const a = (Math.PI * 2 * i) / 14;
-        particles.push({ x, y, vx: Math.cos(a) * (1.8 + Math.random() * 2.5), vy: Math.sin(a) * (1.8 + Math.random() * 2.5), life: 24, color });
+        particles.push({ x, y, vx: Math.cos(a) * (1.7 + Math.random() * 2.4), vy: Math.sin(a) * (1.7 + Math.random() * 2.4), life: 24, color });
       }
     }
-    function addPopup(x, y, text, color) {
-      popups.push({ x, y, text, color, life: 40 });
-    }
+    function addPopup(x, y, text, color) { popups.push({ x, y, text, color, life: 42 }); }
 
     function spawnOrbForStage() {
       collectibles = [];
       const st = STAGES[stageIdx];
-      badgeEl.textContent = `Tahap ${stageIdx + 1}/4`;
-      hintEl.textContent = st.hint;
+      countEl.textContent = isTrial ? '🎯 Latihan' : `${harvested} / ${totalFlowers}`;
+      badgeEl.textContent = isTrial ? '🎯 Latihan 1×' : `Tahap ${stageIdx + 1}/4`;
+      hintEl.textContent = isTrial ? '🎯 LATIHAN: Ambil Bibit 🌰 di pojok, lalu bawa ke petak tengah!' : st.hint;
+      if (isTrial) skipBtn.classList.remove('hidden');
+      else skipBtn.classList.add('hidden');
       if (st.need === 'harvest') return;
 
-      // Spawn the needed floating resource orb + 1 gentle distractor orb
-      const corners = [
-        { x: 64, y: 68 }, { x: 296, y: 68 }, { x: 64, y: 264 }, { x: 296, y: 264 }
-      ].sort(() => Math.random() - 0.5);
-
-      const speed = st.need === 'seed' ? 0.5 : 1.15;
+      const corners = [{ x: 64, y: 66 }, { x: 296, y: 66 }, { x: 64, y: 268 }, { x: 296, y: 268 }].sort(() => Math.random() - 0.5);
+      const speed = isTrial ? 0 : (st.need === 'seed' ? 0.35 : 0.78);
       collectibles.push({
         type: st.need, icon: st.icon, label: st.label,
-        x: corners[0].x, y: corners[0].y,
+        x: isTrial ? 80 : corners[0].x,
+        y: isTrial ? 245 : corners[0].y,
         vx: (Math.random() > 0.5 ? 1 : -1) * speed,
         vy: (Math.random() > 0.5 ? 1 : -1) * speed * 0.8
       });
 
-      // Spawn cheeky bug during sprout/grow stage!
-      if (stageIdx >= 1 && !bug) {
-        bug = { x: corners[2].x, y: corners[2].y, speed: 0.72 };
+      if (!isTrial && stageIdx >= 1 && !bug) {
+        bug = { x: corners[2].x, y: corners[2].y, speed: 0.52 };
       }
     }
 
-    function start() {
+    skipBtn.addEventListener('click', () => {
       SoundFX.click();
+      isTrial = false;
       harvested = 0;
       stageIdx = 0;
       carried = null;
-      bug = null;
+      activePlotIdx = 1;
+      spawnOrbForStage();
+    });
+
+    function start() {
+      SoundFX.click();
+      harvested = 0; bugsShooed = 0; isTrial = true;
+      stageIdx = 0; activePlotIdx = 1; carried = null; bug = null;
       px = 180; py = 278; tx = 180; ty = 278;
-      particles = [];
-      popups = [];
+      particles = []; popups = [];
       running = true;
-      countEl.textContent = '0';
       overlay.classList.add('hidden');
       spawnOrbForStage();
-      if (ageProfile.voiceAuto) SoundFX.speak('Ambil bibit, tangkap air dan matahari, lalu panen bunga bintang!');
+      if (ageProfile.voiceAuto) SoundFX.speak('Latihan dulu ya! Ambil bibit lalu bawa ke petak tanah di tengah!');
       loop();
     }
 
     function loop() {
       if (!running) return;
       tick++;
+      const plot = plots[activePlotIdx];
 
-      // Move Naga Cio
       let kx = 0, ky = 0;
       if (keys['arrowleft'] || keys['a']) kx -= 1;
       if (keys['arrowright'] || keys['d']) kx += 1;
@@ -2960,52 +3261,43 @@ window.PatienceGardenGame = (() => {
       if (keys['arrowdown'] || keys['s']) ky += 1;
       if (kx !== 0 || ky !== 0) {
         const len = Math.hypot(kx, ky);
-        px = Math.max(24, Math.min(canvas.width - 24, px + (kx / len) * 4.6));
-        py = Math.max(30, Math.min(canvas.height - 24, py + (ky / len) * 4.6));
+        px = Math.max(24, Math.min(canvas.width - 24, px + (kx / len) * 3.6));
+        py = Math.max(30, Math.min(canvas.height - 24, py + (ky / len) * 3.6));
         tx = px; ty = py;
       } else {
         const dx = tx - px, dy = ty - py, d = Math.hypot(dx, dy);
         if (d > 3) {
-          const sp = Math.min(d, 4.8);
-          px += (dx / d) * sp;
-          py += (dy / d) * sp;
+          const sp = Math.min(d, 3.8);
+          px += (dx / d) * sp; py += (dy / d) * sp;
         }
       }
 
-      // Move bouncing resource orbs
       for (let i = collectibles.length - 1; i >= 0; i--) {
         const c = collectibles[i];
-        c.x += c.vx;
-        c.y += c.vy;
+        c.x += c.vx; c.y += c.vy;
         if (c.x < 34 || c.x > canvas.width - 34) c.vx *= -1;
         if (c.y < 38 || c.y > canvas.height - 34) c.vy *= -1;
-        // Keep clear of center plot so it stays fun to chase
-        if (Math.hypot(c.x - plot.x, c.y - plot.y) < 62) {
-          c.vx *= -1; c.vy *= -1;
-        }
+        if (!isTrial && Math.hypot(c.x - plot.x, c.y - plot.y) < 58) { c.vx *= -1; c.vy *= -1; }
         if (!carried && Math.hypot(px - c.x, py - c.y) < 32) {
           carried = c;
           collectibles.splice(i, 1);
           SoundFX.star();
           burst(px, py, '#fde047');
           addPopup(px, py - 24, `✨ Bawa ${c.label} ke tanah!`, '#fde047');
-          hintEl.textContent = `🏃 Cepat bawa ${c.icon} ${c.label} ke petak bunga di tengah!`;
+          hintEl.textContent = `🏃 Bawa ${c.icon} ${c.label} ke petak tanah bercahaya!`;
         }
       }
 
-      // Cheeky bug crawling toward sprout — bump to shoo away!
       if (bug) {
         const dx = plot.x - bug.x, dy = plot.y - bug.y, d = Math.hypot(dx, dy);
-        if (d > 2) {
-          bug.x += (dx / d) * bug.speed;
-          bug.y += (dy / d) * bug.speed;
-        }
+        if (d > 2) { bug.x += (dx / d) * bug.speed; bug.y += (dy / d) * bug.speed; }
         if (Math.hypot(px - bug.x, py - bug.y) < 34) {
+          bugsShooed++;
           SoundFX.click();
           burst(bug.x, bug.y, '#34d399');
           addPopup(bug.x, bug.y - 16, '💨 Hush Kumbang! Hebat!', '#6ee7b7');
           bug = null;
-        } else if (d < 26) {
+        } else if (d < 24) {
           SoundFX.bump();
           onTelemetry({ retries: 1 });
           addPopup(plot.x, plot.y - 26, '🐛 Kumbang lewat! Usir ya!', '#fb7185');
@@ -3013,111 +3305,122 @@ window.PatienceGardenGame = (() => {
         }
       }
 
-      // Deliver carried resource OR harvest blooming flower at center plot!
-      if (Math.hypot(px - plot.x, py - plot.y) < 42) {
-        if (carried && stageIdx < 3) {
+      if (Math.hypot(px - plot.x, py - plot.y) < 40) {
+        if (isTrial && carried) {
+          carried = null;
+          isTrial = false;
+          stageIdx = 1; // Keep sprout planted & move seamlessly into real Water stage!
+          SoundFX.calmSuccess();
+          burst(plot.x, plot.y, '#34d399');
+          addPopup(plot.x, plot.y - 26, '🎉 PAHAM! LANJUT SIRAM AIR!', '#fde047');
+          spawnOrbForStage();
+        } else if (carried && stageIdx < 3) {
           carried = null;
           stageIdx++;
           SoundFX.calmSuccess();
           burst(plot.x, plot.y, '#34d399');
-          addPopup(plot.x, plot.y - 26, stageIdx === 1 ? '🌱 Tertanam!' : (stageIdx === 2 ? '🌿 Tumbuh!' : '🌻 MEKAR!'), '#6ee7b7');
+          addPopup(plot.x, plot.y - 26, stageIdx === 1 ? '🌱 Tertanam!' : (stageIdx === 2 ? '🌿 Tumbuh!' : `${BLOOMS[harvested % BLOOMS.length]} MEKAR!`), '#6ee7b7');
           spawnOrbForStage();
         } else if (stageIdx === 3) {
           harvested++;
-          countEl.textContent = harvested;
           SoundFX.megaStar();
           onTelemetry({ gardenHarvests: 1 });
           burst(plot.x, plot.y, '#fde047');
-          addPopup(plot.x, plot.y - 28, '⭐ PANEN BUNGA BINTANG!', '#fde047');
+          addPopup(plot.x, plot.y - 28, '⭐ PANEN BUNGA!', '#fde047');
           bug = null;
           if (harvested >= totalFlowers) {
             running = false;
             cancelAnimationFrame(rafId);
             SoundFX.fanfare();
-            if (ageProfile.voiceAuto) SoundFX.speak('Keren! Kamu rajin dan sabar merawat semua bunga bintang!');
+            if (ageProfile.voiceAuto) SoundFX.speak('Keren! Kamu rajin dan sabar memanen semua bunga bintang!');
             onComplete({
               starsEarned: mission.reward,
-              summary: `Tekun & sabar! Berhasil menanam, merawat, & memanen ${totalFlowers} Bunga Bintang!`
+              scoreValue: harvested * 25 + bugsShooed * 10,
+              rating: 3,
+              summary: `Tekun & sabar! Berhasil merawat & memanen ${totalFlowers} Bunga warna-warni (Usir ${bugsShooed} kumbang)!`
             });
             return;
           } else {
             stageIdx = 0;
+            activePlotIdx = (activePlotIdx + 1) % plots.length;
             spawnOrbForStage();
           }
         }
       }
 
-      // ===== DRAW SUNNY MAGICAL GARDEN =====
+      // Draw Garden
       const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      bg.addColorStop(0, '#065f46');
-      bg.addColorStop(1, '#064e3b');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Garden border fence feel
-      ctx.strokeStyle = 'rgba(253, 224, 71, 0.25)';
-      ctx.lineWidth = 4;
+      bg.addColorStop(0, '#065f46'); bg.addColorStop(1, '#064e3b');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.25)'; ctx.lineWidth = 4;
       ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
-      // Soft decorative sparkles
       for (let i = 0; i < 12; i++) {
-        const sx = (i * 73 + 22) % 340;
-        const sy = (i * 97 + 20) % 310;
+        const sx = (i * 73 + 22) % 340, sy = (i * 97 + 20) % 310;
         ctx.fillStyle = `rgba(167, 243, 208, ${0.15 + 0.15 * Math.sin(tick * 0.06 + i)})`;
         ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Guide dashed beam when carrying or ready to harvest
+      // Guide dashed beam
       if (carried || stageIdx === 3) {
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.65)';
-        ctx.lineWidth = 3.5;
-        ctx.setLineDash([7, 7]);
-        ctx.lineDashOffset = -tick * 1.4;
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.72)';
+        ctx.lineWidth = 3.5; ctx.setLineDash([7, 7]); ctx.lineDashOffset = -tick * 1.3;
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(plot.x, plot.y); ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (isTrial && collectibles.length > 0) {
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.8)';
+        ctx.lineWidth = 3.5; ctx.setLineDash([7, 7]); ctx.lineDashOffset = -tick * 1.3;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(collectibles[0].x, collectibles[0].y); ctx.stroke();
         ctx.setLineDash([]);
       }
 
-      // Center Garden Bed Plot
-      const pulse = Math.sin(tick * 0.14) * 4;
-      ctx.fillStyle = '#78350f';
-      ctx.strokeStyle = (carried || stageIdx === 3) ? '#fde047' : '#a16207';
-      ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(plot.x, plot.y, 40 + (stageIdx === 3 ? pulse * 0.6 : 0), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Draw all 3 Garden Plots!
+      const pulse = Math.sin(tick * 0.14) * 3.5;
+      plots.forEach((pl, pi) => {
+        const isAct = pi === activePlotIdx;
+        ctx.fillStyle = isAct ? '#78350f' : '#451a03';
+        ctx.strokeStyle = isAct ? '#fde047' : 'rgba(161, 98, 7, 0.6)';
+        ctx.lineWidth = isAct ? 4 : 2;
+        ctx.beginPath(); ctx.arc(pl.x, pl.y, isAct ? 36 + (stageIdx === 3 ? pulse * 0.5 : 0) : 28, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
 
-      // Plant Visual by Stage
-      const plantIcons = ['🕳️', '🌱', '🌿', '🌻'];
-      ctx.fillStyle = '#ffffff';
-      ctx.font = stageIdx === 3 ? '46px sans-serif' : '38px sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(plantIcons[stageIdx], plot.x, plot.y - (stageIdx === 3 ? Math.abs(Math.sin(tick * 0.15)) * 5 : 0));
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        if (isAct) {
+          const curBloom = BLOOMS[harvested % BLOOMS.length];
+          const plantIcons = ['🕳️', '🌱', '🌿', curBloom];
+          ctx.font = stageIdx === 3 ? '42px sans-serif' : '34px sans-serif';
+          ctx.fillText(plantIcons[stageIdx], pl.x, pl.y - (stageIdx === 3 ? Math.abs(Math.sin(tick * 0.15)) * 5 : 0));
+        } else {
+          ctx.font = '24px sans-serif';
+          ctx.fillText(harvested > pi ? BLOOMS[pi] : '🌱', pl.x, pl.y);
+        }
+      });
+
       if (stageIdx === 3) {
         ctx.font = 'bold 12px sans-serif';
         ctx.fillStyle = '#fde047';
-        ctx.fillText('✨ SENTUH UNTUK PANEN! ✨', plot.x, plot.y + 54);
+        ctx.fillText('✨ SENTUH UNTUK PANEN! ✨', plot.x, plot.y + 50);
       }
 
-      // Collectibles
       collectibles.forEach((c) => {
         ctx.fillStyle = 'rgba(253, 224, 71, 0.22)';
-        ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(c.x, c.y, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#ffffff';
         ctx.font = '26px sans-serif';
         ctx.fillText(c.icon, c.x, c.y);
       });
 
-      // Cheeky Bug
       if (bug) {
         ctx.fillStyle = 'rgba(251, 113, 133, 0.25)';
         ctx.beginPath(); ctx.arc(bug.x, bug.y, 19, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.font = '24px sans-serif';
-        ctx.fillText('🐛', bug.x, bug.y + Math.sin(tick * 0.35) * 2);
+        ctx.fillText('🐛', bug.x, bug.y + Math.sin(tick * 0.3) * 2);
       }
 
-      // Naga Cio
-      const bob = Math.hypot(tx - px, ty - py) > 4 ? Math.abs(Math.sin(tick * 0.3)) * 5 : Math.sin(tick * 0.1) * 2;
+      const bob = Math.hypot(tx - px, ty - py) > 4 ? Math.abs(Math.sin(tick * 0.26)) * 5 : Math.sin(tick * 0.1) * 2;
       ctx.fillStyle = 'rgba(0,0,0,0.28)';
       ctx.beginPath(); ctx.ellipse(px, py + 16, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
@@ -3128,7 +3431,6 @@ window.PatienceGardenGame = (() => {
         ctx.fillText(carried.icon, px, py - 32 - bob);
       }
 
-      // Particles & Popups
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx; p.y += p.vy; p.life--;
@@ -3140,7 +3442,7 @@ window.PatienceGardenGame = (() => {
       }
       for (let i = popups.length - 1; i >= 0; i--) {
         const pp = popups[i];
-        pp.y -= 1.05; pp.life--;
+        pp.y -= 1.0; pp.life--;
         ctx.globalAlpha = Math.min(1, pp.life / 16);
         ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = pp.color;
@@ -3168,10 +3470,9 @@ window.PatienceGardenGame = (() => {
 
 // === js/games/emotionDetective.js ===
 /* =========================================================
-   MINI-GAME 6: PEMBURU BALON EMOSI v3.0 (Arcade Bubble Chase)
-   Real-time 60fps glowing arena! Colorful Emotion Bubbles
-   bounce playfully around the magic park — steer Naga Cio
-   to chase & catch the bubble matching the story's feeling!
+   MINI-GAME 6: PEMBURU BALON EMOSI v4.0 (Trial 1x + 6 Kasus EQ)
+   Interactive 1x Guided Trial -> Chase & catch 6 everyday
+   emotion stories with 40% calmer bubble drift!
    Measures: Emotional Intelligence (EQ), Empathy & Focus
    ========================================================= */
 window.EmotionDetectiveGame = (() => {
@@ -3189,14 +3490,19 @@ window.EmotionDetectiveGame = (() => {
   const CASES = [
     { scene: '🎂🎉', story: 'Temanmu dapat kejutan kue ulang tahun! Tangkap balon perasaannya!', answer: 'senang', praise: 'Benar! Dapat kejutan bikin hati senang!' },
     { scene: '🍦💧', story: 'Es krim adik baru dibeli lalu jatuh ke tanah... Perasaan apa itu?', answer: 'sedih', praise: 'Tepat! Wajar merasa sedih, yuk peluk adik!' },
-    { scene: '⚡🌩️', story: 'Malam hari lampu padam & petir menggelegar! Tangkap perasaannya!', answer: 'takut', praise: 'Hebat! Saat takut, kita bisa peluk Mama & nyalakan senter!' },
+    { scene: '⚡🌩️', story: 'Malam hari lampu padam & petir menggelegar! Tangkap perasaannya!', answer: 'takut', praise: 'Hebat! Saat takut, peluk Mama & nyalakan senter!' },
     { scene: '🏆⭐', story: 'Berhasil naik sepeda sendiri setelah terus latihan! Tangkap balonnya!', answer: 'bangga', praise: 'Keren! Usaha keras bikin hati bangga!' },
-    { scene: '🧩😤', story: 'Mainan yang sedang disusun tiba-tiba direbut teman! Tangkap perasaannya!', answer: 'kesal', praise: 'Tepat! Saat kesal, ingat tarik napas naga pelan ya!' }
+    { scene: '🧩😤', story: 'Mainan yang sedang disusun tiba-tiba direbut teman! Tangkap perasaannya!', answer: 'kesal', praise: 'Tepat! Saat kesal, ingat tarik napas naga pelan!' },
+    { scene: '🎨🌟', story: 'Gambarmu dipuji guru di depan kelas hari ini! Perasaan apa itu?', answer: 'bangga', praise: 'Wah keren banget, pasti bangga sekali!' },
+    { scene: '🐶💔', story: 'Mainan kesayanganmu hilang belum ketemu di rumah... Perasaan apa itu?', answer: 'sedih', praise: 'Benar! Pelan-pelan kita cari bareng ya!' },
+    { scene: '🎁🎈', story: 'Hari libur diajak Ayah & Bunda main ke taman bermain! Tangkap balonnya!', answer: 'senang', praise: 'Hore! Jalan-jalan bareng keluarga bikin senang!' }
   ];
 
   function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
-    const deck = [...CASES].sort(() => Math.random() - 0.5).slice(0, 4);
+    const deck = [...CASES].sort(() => Math.random() - 0.5).slice(0, 6);
     let idx = 0;
+    let isTrial = true;
+    let wrongCount = 0;
     let px = 180, py = 265;
     let tx = 180, ty = 265;
     let keys = {};
@@ -3207,33 +3513,34 @@ window.EmotionDetectiveGame = (() => {
     let roundPause = 0;
     let wrongCooldown = 0;
 
-    const bSpeed = ageProfile.starSpeed < 2.2 ? 1.15 : (ageProfile.starSpeed < 3.2 ? 1.55 : 1.95);
+    const bSpeed = ageProfile.starSpeed < 1.5 ? 0.65 : (ageProfile.starSpeed < 2.0 ? 0.92 : 1.2);
 
     container.innerHTML = `
       <div class="space-y-3 animate-pop">
         <div class="flex items-center justify-between text-xs px-1">
-          <div class="glass-pill px-3 py-1 font-bold text-violet-300">🕵️ Misi: <span id="edCount">1</span> / ${deck.length}</div>
+          <div class="glass-pill px-3 py-1 font-bold text-violet-300">🕵️ <span id="edCount">Latihan 1×</span></div>
           <div class="glass-pill px-3 py-1 text-amber-300 font-semibold">${mission.title}</div>
         </div>
 
         <div id="edStoryCard" class="glass-card px-3.5 py-2.5 text-center space-y-0.5">
-          <div id="edScene" class="text-2xl">🎂🎉</div>
+          <div id="edScene" class="text-2xl">🎯😄</div>
           <div id="edStory" class="text-xs font-bold text-white leading-snug">Siap berburu balon emosi?</div>
         </div>
 
         <div class="game-canvas-wrap">
           <canvas id="edCanvas" width="360" height="320" class="w-full block touch-none cursor-pointer"></canvas>
+          <button id="edSkipTrial" class="hidden absolute top-2.5 right-2.5 bg-slate-900/85 border border-white/25 text-[11px] font-bold text-amber-300 px-3 py-1 rounded-full cursor-pointer">Lewati Latihan »</button>
           <div id="edOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-slate-950/88 space-y-3">
             <div class="text-5xl animate-float">🐉💖😄</div>
             <h3 class="text-lg font-bold text-violet-300">Pemburu Balon Emosi</h3>
             <p class="text-xs text-slate-300 leading-relaxed max-w-xs">
-              Gerakkan <strong>Naga Cio</strong> mengejar &amp; menangkap <strong>Balon Ekspresi</strong> yang paling cocok dengan cerita di atas!
+              Kita <strong>Latihan 1× dulu</strong>! Gerakkan <strong>Naga Cio</strong> mengejar &amp; menangkap <strong>6 Balon Ekspresi</strong> sesuai cerita kehidupan sehari-hari!
             </p>
-            <button id="edStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Berburu!</button>
+            <button id="edStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Latihan 1×!</button>
           </div>
         </div>
 
-        <p class="text-[11px] text-center text-slate-400">Tips: Geser/sentuh balon yang mau dikejar, Naga Cio langsung meluncur!</p>
+        <p class="text-[11px] text-center text-slate-400">Tips: Sentuh balon yang mau dikejar, Naga Cio langsung meluncur!</p>
       </div>
     `;
 
@@ -3241,6 +3548,7 @@ window.EmotionDetectiveGame = (() => {
     const ctx = canvas.getContext('2d');
     const overlay = container.querySelector('#edOverlay');
     const startBtn = container.querySelector('#edStartBtn');
+    const skipBtn = container.querySelector('#edSkipTrial');
     const countEl = container.querySelector('#edCount');
     const sceneEl = container.querySelector('#edScene');
     const storyEl = container.querySelector('#edStory');
@@ -3262,44 +3570,57 @@ window.EmotionDetectiveGame = (() => {
     function burst(x, y, color) {
       for (let i = 0; i < 16; i++) {
         const a = (Math.PI * 2 * i) / 16;
-        particles.push({ x, y, vx: Math.cos(a) * (2 + Math.random() * 2.8), vy: Math.sin(a) * (2 + Math.random() * 2.8), life: 28, color });
+        particles.push({ x, y, vx: Math.cos(a) * (1.8 + Math.random() * 2.5), vy: Math.sin(a) * (1.8 + Math.random() * 2.5), life: 28, color });
       }
     }
-    function addPopup(x, y, text, color) {
-      popups.push({ x, y, text, color, life: 45 });
-    }
+    function addPopup(x, y, text, color) { popups.push({ x, y, text, color, life: 45 }); }
 
     function loadRound() {
+      px = 180; py = 272; tx = 180; ty = 272;
+      if (isTrial) {
+        countEl.textContent = '🎯 Latihan 1×';
+        sceneEl.textContent = '🎯😄';
+        storyEl.textContent = 'LATIHAN: Sentuh balon 😄 Senang di atas untuk menangkapnya!';
+        skipBtn.classList.remove('hidden');
+        bubbles = [{ ...EMOTIONS[0], x: 180, y: 112, vx: 0.3, vy: 0.2, r: 34, dim: false }];
+        if (ageProfile.voiceAuto) SoundFX.speak('Latihan dulu! Sentuh balon wajah senang untuk mengejar dan menangkapnya!');
+        return;
+      }
+
+      skipBtn.classList.add('hidden');
       const c = deck[idx];
-      countEl.textContent = idx + 1;
+      countEl.textContent = `Misi ${idx + 1} / ${deck.length}`;
       sceneEl.textContent = c.scene;
       storyEl.textContent = c.story;
-      px = 180; py = 272; tx = 180; ty = 272;
 
-      // Spawn the right emotion bubble + 3 bouncing decoy bubbles
       const rightEm = EMOTIONS.find((e) => e.id === c.answer);
       const decoys = EMOTIONS.filter((e) => e.id !== c.answer).sort(() => Math.random() - 0.5).slice(0, 3);
       const all = [rightEm, ...decoys].sort(() => Math.random() - 0.5);
 
       bubbles = all.map((em, i) => ({
         ...em,
-        x: 58 + (i % 2) * 244 + (Math.random() - 0.5) * 30,
-        y: 58 + Math.floor(i / 2) * 100 + (Math.random() - 0.5) * 20,
-        vx: (Math.random() > 0.5 ? 1 : -1) * (bSpeed * (0.75 + Math.random() * 0.45)),
-        vy: (Math.random() > 0.5 ? 1 : -1) * (bSpeed * (0.7 + Math.random() * 0.4)),
-        r: 30,
+        x: 62 + (i % 2) * 236 + (Math.random() - 0.5) * 26,
+        y: 58 + Math.floor(i / 2) * 102 + (Math.random() - 0.5) * 16,
+        vx: (Math.random() > 0.5 ? 1 : -1) * (bSpeed * (0.75 + Math.random() * 0.4)),
+        vy: (Math.random() > 0.5 ? 1 : -1) * (bSpeed * (0.7 + Math.random() * 0.35)),
+        r: 31,
         dim: false
       }));
 
       if (ageProfile.voiceAuto) SoundFX.speak(c.story);
     }
 
+    skipBtn.addEventListener('click', () => {
+      SoundFX.click();
+      isTrial = false;
+      idx = 0;
+      loadRound();
+    });
+
     function start() {
       SoundFX.click();
-      idx = 0;
-      particles = [];
-      popups = [];
-      roundPause = 0;
+      idx = 0; isTrial = true; wrongCount = 0;
+      particles = []; popups = []; roundPause = 0;
       running = true;
       overlay.classList.add('hidden');
       loadRound();
@@ -3311,7 +3632,6 @@ window.EmotionDetectiveGame = (() => {
       tick++;
       if (wrongCooldown > 0) wrongCooldown--;
 
-      // Move Naga Cio
       let kx = 0, ky = 0;
       if (keys['arrowleft'] || keys['a']) kx -= 1;
       if (keys['arrowright'] || keys['d']) kx += 1;
@@ -3319,48 +3639,61 @@ window.EmotionDetectiveGame = (() => {
       if (keys['arrowdown'] || keys['s']) ky += 1;
       if (kx !== 0 || ky !== 0) {
         const len = Math.hypot(kx, ky);
-        px = Math.max(24, Math.min(canvas.width - 24, px + (kx / len) * 5.0));
-        py = Math.max(28, Math.min(canvas.height - 24, py + (ky / len) * 5.0));
+        px = Math.max(24, Math.min(canvas.width - 24, px + (kx / len) * 3.9));
+        py = Math.max(28, Math.min(canvas.height - 24, py + (ky / len) * 3.9));
         tx = px; ty = py;
       } else {
         const dx = tx - px, dy = ty - py, d = Math.hypot(dx, dy);
         if (d > 3) {
-          const sp = Math.min(d, 5.4);
-          px += (dx / d) * sp;
-          py += (dy / d) * sp;
+          const sp = Math.min(d, 4.2);
+          px += (dx / d) * sp; py += (dy / d) * sp;
         }
       }
-
-      const c = deck[idx];
 
       if (roundPause > 0) {
         roundPause--;
         if (roundPause === 0) {
-          idx++;
-          if (idx >= deck.length) {
-            running = false;
-            cancelAnimationFrame(rafId);
-            SoundFX.fanfare();
-            if (ageProfile.voiceAuto) SoundFX.speak('Detektif Emosi hebat! Kamu peka banget membaca perasaan!');
-            onComplete({
-              starsEarned: mission.reward,
-              summary: `Detektif Emosi Juara! Berhasil mengejar & menangkap ${deck.length} Balon Perasaan!`
-            });
-            return;
-          } else {
+          if (isTrial) {
+            isTrial = false;
+            idx = 0;
             loadRound();
+          } else {
+            idx++;
+            if (idx >= deck.length) {
+              running = false;
+              cancelAnimationFrame(rafId);
+              SoundFX.fanfare();
+              if (ageProfile.voiceAuto) SoundFX.speak('Detektif Emosi juara! Kamu peka membaca semua enam perasaan!');
+              onComplete({
+                starsEarned: mission.reward,
+                scoreValue: Math.max(50, deck.length * 25 - wrongCount * 8),
+                rating: wrongCount === 0 ? 3 : (wrongCount <= 2 ? 2 : 1),
+                summary: `Detektif Emosi Juara! Berhasil mengejar & membaca ${deck.length} Balon Perasaan!`
+              });
+              return;
+            } else {
+              loadRound();
+            }
           }
         }
       } else {
-        // Bounce bubbles & check catch!
+        const c = deck[idx];
         for (let i = bubbles.length - 1; i >= 0; i--) {
           const b = bubbles[i];
-          b.x += b.vx;
-          b.y += b.vy;
+          b.x += b.vx; b.y += b.vy;
           if (b.x < b.r + 8 || b.x > canvas.width - b.r - 8) b.vx *= -1;
           if (b.y < b.r + 8 || b.y > canvas.height - b.r - 8) b.vy *= -1;
 
           if (Math.hypot(px - b.x, py - b.y) < b.r + 22) {
+            if (isTrial) {
+              SoundFX.calmSuccess();
+              burst(b.x, b.y, b.color);
+              addPopup(b.x, b.y - 18, '🎉 PAHAM! MISI DIMULAI!', '#fde047');
+              storyEl.textContent = '🎉 Mantap! Sekarang baca ceritanya & tangkap balon yang pas!';
+              bubbles = [];
+              roundPause = 52;
+              break;
+            }
             if (b.id === c.answer) {
               SoundFX.calmSuccess();
               onTelemetry({ empathyHelps: 1, emotionReads: 1 });
@@ -3368,15 +3701,15 @@ window.EmotionDetectiveGame = (() => {
               addPopup(b.x, b.y - 18, `💖 ${b.label.toUpperCase()} TEPAT!`, '#6ee7b7');
               storyEl.textContent = `🌟 ${c.praise}`;
               bubbles = [];
-              roundPause = 52;
+              roundPause = 58;
               break;
             } else if (wrongCooldown === 0) {
-              wrongCooldown = 36;
+              wrongCooldown = 40;
+              wrongCount++;
               b.dim = true;
-              // Gently bounce the wrong bubble away from Naga Cio
               const ang = Math.atan2(b.y - py, b.x - px);
-              b.vx = Math.cos(ang) * bSpeed * 1.4;
-              b.vy = Math.sin(ang) * bSpeed * 1.4;
+              b.vx = Math.cos(ang) * bSpeed * 1.25;
+              b.vy = Math.sin(ang) * bSpeed * 1.25;
               SoundFX.bump();
               onTelemetry({ empathyRetries: 1 });
               addPopup(b.x, b.y - 20, `🤔 Bukan ${b.label}, cari lagi!`, '#fbbf24');
@@ -3385,32 +3718,31 @@ window.EmotionDetectiveGame = (() => {
         }
       }
 
-      // ===== DRAW MAGICAL EXPRESSION PARK =====
       const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      bg.addColorStop(0, '#1e1b4b');
-      bg.addColorStop(1, '#312e81');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      bg.addColorStop(0, '#1e1b4b'); bg.addColorStop(1, '#312e81');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Ambient sparkles
       for (let i = 0; i < 18; i++) {
-        const sx = (i * 59 + 14) % 350;
-        const sy = (i * 71 + 16) % 300;
+        const sx = (i * 59 + 14) % 350, sy = (i * 71 + 16) % 300;
         ctx.fillStyle = `rgba(253, 224, 71, ${0.15 + 0.25 * Math.sin(tick * 0.07 + i)})`;
         ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Bouncing Emotion Bubbles
+      if (isTrial && bubbles.length > 0) {
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.8)';
+        ctx.lineWidth = 3.5; ctx.setLineDash([7, 7]); ctx.lineDashOffset = -tick * 1.3;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bubbles[0].x, bubbles[0].y); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
       bubbles.forEach((b, bi) => {
         ctx.globalAlpha = b.dim ? 0.35 : 1;
-        const wob = Math.sin(tick * 0.14 + bi) * 2;
+        const wob = Math.sin(tick * 0.12 + bi) * 2;
         const rg = ctx.createRadialGradient(b.x - 8, b.y - 8, 4, b.x, b.y, b.r);
-        rg.addColorStop(0, '#ffffff66');
-        rg.addColorStop(0.55, b.color + '44');
-        rg.addColorStop(1, b.color + 'aa');
+        rg.addColorStop(0, '#ffffff66'); rg.addColorStop(0.55, b.color + '44'); rg.addColorStop(1, b.color + 'aa');
         ctx.fillStyle = rg;
-        ctx.strokeStyle = b.color;
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = isTrial ? '#fde047' : b.color;
+        ctx.lineWidth = isTrial ? 4 : 2.5;
         ctx.beginPath(); ctx.arc(b.x, b.y + wob, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = '#ffffff';
@@ -3423,25 +3755,19 @@ window.EmotionDetectiveGame = (() => {
         ctx.globalAlpha = 1;
       });
 
-      // Target tap ring
       if (Math.hypot(tx - px, ty - py) > 10) {
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(tx, ty, 10 + (tick % 10), 0, Math.PI * 2); ctx.stroke();
       }
 
-      // Naga Cio with glowing heart-catcher aura!
-      ctx.strokeStyle = 'rgba(251, 113, 133, 0.75)';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(251, 113, 133, 0.75)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(px, py, 27 + Math.sin(tick * 0.2) * 2, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = 'rgba(167, 139, 250, 0.22)';
-      ctx.fill();
+      ctx.fillStyle = 'rgba(167, 139, 250, 0.22)'; ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '38px sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('🐉', px, py);
 
-      // Particles & Popups
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx; p.y += p.vy; p.life--;
@@ -3453,11 +3779,10 @@ window.EmotionDetectiveGame = (() => {
       }
       for (let i = popups.length - 1; i >= 0; i--) {
         const pp = popups[i];
-        pp.y -= 1.05; pp.life--;
+        pp.y -= 1.0; pp.life--;
         ctx.globalAlpha = Math.min(1, pp.life / 16);
         ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = pp.color;
-        ctx.textAlign = 'center';
         ctx.fillText(pp.text, pp.x, pp.y);
         ctx.globalAlpha = 1;
         if (pp.life <= 0) popups.splice(i, 1);
@@ -3722,13 +4047,14 @@ window.World3D = (() => {
     return { root, head, wingL, wingR, tail, footL, footR, haloRing };
   }
 
-  async function mount(container, { state, petStage, biomeKey, onStarCollect, onEnterZone, onBiomeChange, onOpenCampaign, onJumpTelemetry }) {
+  async function mount(container, { state, petStage, biomeKey, onStarCollect, onEnterZone, onBiomeChange, onOpenCampaign, onOpenGames, onJumpTelemetry }) {
     const THREE = await ensureThree();
     let activeBiome = BIOMES[biomeKey] || BIOMES.calm;
     let disposed = false;
     let rafId = null;
 
-    const ageProfile = AppData.ageProfiles[state.ageGroup] || AppData.ageProfiles['6-8'];
+    const totalMissions = AppData.islands.reduce((acc, isl) => acc + isl.days.length, 0);
+    const seen3dTip = localStorage.getItem('bc_seen_3d_tip_v4') === '1';
 
     container.innerHTML = `
       <div class="world3d-stage" id="world3dWrap">
@@ -3741,12 +4067,15 @@ window.World3D = (() => {
               <button data-biome="${k}" class="w3d-biome-btn ${k === biomeKey ? 'active' : ''}" title="${b.name}">${b.icon}</button>
             `).join('')}
           </div>
-          <button id="w3dMapBtn" class="w3d-pill-btn">🗺️ Peta 21 Hari (${state.completedDays.length}/21)</button>
+          <div class="w3d-right-pills">
+            <button id="w3dGamesBtn" class="w3d-pill-btn w3d-game-pill">🎮 6 Game</button>
+            <button id="w3dMapBtn" class="w3d-pill-btn">🗺️ ${state.completedDays.length}/${totalMissions}</button>
+          </div>
         </div>
 
         <!-- Objective Guidance Pill -->
         <div class="w3d-guide-pill" id="w3dGuidePill">
-          ✨ Geser Joystick / Tap Tanah untuk Jalan — Hampiri Zona Bercahaya!
+          👆 Geser Layar Putar Kamera 360° • 🕹️ Joystick / Tap untuk Jalan!
         </div>
 
         <!-- Floating Pop-up Feedback (+1 Star etc.) -->
@@ -3757,11 +4086,27 @@ window.World3D = (() => {
           <div id="w3dJoyKnob" class="w3d-joy-knob">🕹️</div>
         </div>
 
-        <!-- Bottom-Right Jump & Dynamic Zone Action Buttons -->
+        <!-- Bottom-Right Camera Reset, Dynamic Zone Action & Jump Buttons -->
         <div class="w3d-actions">
+          <button id="w3dCamResetBtn" class="w3d-cam-btn" title="Reset Sudut Kamera 3D">🎥</button>
           <button id="w3dActionBtn" class="w3d-action-btn hidden">✨ MAIN!</button>
           <button id="w3dJumpBtn" class="w3d-jump-btn">⬆️<span>LOMPAT</span></button>
         </div>
+
+        ${!seen3dTip ? `
+        <div id="w3dWelcomeOv" class="w3d-welcome-ov">
+          <div class="w3d-welcome-card space-y-3 animate-pop">
+            <div class="text-4xl animate-float">🌍🐉✨</div>
+            <h3 class="text-base font-bold text-amber-300">Selamat Datang di Pulau 3D!</h3>
+            <div class="text-left text-xs text-slate-200 space-y-2 bg-slate-900/60 p-3 rounded-2xl border border-white/10">
+              <div>👆 <strong>Geser Layar:</strong> Putar kamera 360° melihat pulau</div>
+              <div>🕹️ <strong>Joystick / Tap Tanah:</strong> Gerakkan Naga Cio</div>
+              <div>⬆️ <strong>Tombol Lompat:</strong> Naik ke platform bintang</div>
+              <div>🎮 <strong>Masuk Portal / Klik "🎮 6 Game":</strong> Main 6 game seru!</div>
+            </div>
+            <button id="w3dStartExplore" class="btn-gold w-full py-3 text-sm">🚀 Mulai Jelajah!</button>
+          </div>
+        </div>` : ''}
       </div>
     `;
 
@@ -3769,10 +4114,22 @@ window.World3D = (() => {
     const canvas = container.querySelector('#world3dCanvas');
     const actionBtn = container.querySelector('#w3dActionBtn');
     const jumpBtn = container.querySelector('#w3dJumpBtn');
+    const camResetBtn = container.querySelector('#w3dCamResetBtn');
     const guidePill = container.querySelector('#w3dGuidePill');
     const floatPop = container.querySelector('#w3dFloatPop');
     const joyBase = container.querySelector('#w3dJoyBase');
     const joyKnob = container.querySelector('#w3dJoyKnob');
+
+    const welcomeStartBtn = container.querySelector('#w3dStartExplore');
+    if (welcomeStartBtn) {
+      welcomeStartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundFX.star();
+        localStorage.setItem('bc_seen_3d_tip_v4', '1');
+        const ov = container.querySelector('#w3dWelcomeOv');
+        if (ov) ov.remove();
+      });
+    }
 
     // Three.js Scene Setup
     const scene = new THREE.Scene();
@@ -3780,7 +4137,7 @@ window.World3D = (() => {
     scene.fog = new THREE.FogExp2(activeBiome.fog, 0.017);
 
     const w = wrap.clientWidth || 440;
-    const h = wrap.clientHeight || 540;
+    const h = wrap.clientHeight || 640;
     const camera = new THREE.PerspectiveCamera(52, w / h, 0.1, 140);
     camera.position.set(0, 9.5, 13.5);
 
@@ -4117,25 +4474,73 @@ window.World3D = (() => {
     joyBase.addEventListener('pointerup', releaseJoy);
     joyBase.addEventListener('pointercancel', releaseJoy);
 
-    // Tap-to-Walk Raycaster on 3D Canvas (super intuitive for 3-5 yr olds!)
+    // 360° Free Orbit Camera Drag + Quick Tap-to-Walk Raycaster on 3D Canvas!
+    let camYaw = 0;         // horizontal orbit angle (radians)
+    let camPitch = 0.54;    // vertical tilt angle (0.25 .. 1.05)
+    let camDist = 13.5;
+    let dragActive = false;
+    let dragPid = null;
+    let dragMoved = 0;
+    let lastDragX = 0;
+    let lastDragY = 0;
+
     const raycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
     const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
     canvas.addEventListener('pointerdown', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(ndc, camera);
-      const hitPt = new THREE.Vector3();
-      if (raycaster.ray.intersectPlane(groundPlane, hitPt)) {
-        const len = Math.hypot(hitPt.x, hitPt.z);
-        if (len <= ISLAND_R - 1.2) {
-          tapTarget = hitPt;
-          tapRing.position.set(hitPt.x, 0.08, hitPt.z);
-          tapRing.visible = true;
-          SoundFX.click();
+      dragActive = true;
+      dragPid = e.pointerId;
+      dragMoved = 0;
+      lastDragX = e.clientX;
+      lastDragY = e.clientY;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragActive || e.pointerId !== dragPid) return;
+      const dx = e.clientX - lastDragX;
+      const dy = e.clientY - lastDragY;
+      lastDragX = e.clientX;
+      lastDragY = e.clientY;
+      dragMoved += Math.hypot(dx, dy);
+      if (dragMoved > 6) {
+        camYaw -= dx * 0.0085;
+        camPitch = Math.max(0.24, Math.min(1.08, camPitch + dy * 0.006));
+      }
+    });
+
+    function finishCanvasPointer(e) {
+      if (!dragActive || e.pointerId !== dragPid) return;
+      dragActive = false;
+      dragPid = null;
+      // Short clean tap (< 10px drag) = Tap-to-Walk!
+      if (dragMoved < 10) {
+        const rect = canvas.getBoundingClientRect();
+        ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(ndc, camera);
+        const hitPt = new THREE.Vector3();
+        if (raycaster.ray.intersectPlane(groundPlane, hitPt)) {
+          const len = Math.hypot(hitPt.x, hitPt.z);
+          if (len <= ISLAND_R - 1.2) {
+            tapTarget = hitPt;
+            tapRing.position.set(hitPt.x, 0.08, hitPt.z);
+            tapRing.visible = true;
+            SoundFX.click();
+          }
         }
       }
+    }
+    canvas.addEventListener('pointerup', finishCanvasPointer);
+    canvas.addEventListener('pointercancel', () => { dragActive = false; dragPid = null; });
+
+    camResetBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      SoundFX.click();
+      camYaw = 0;
+      camPitch = 0.54;
+      showPop('🎥 Kamera di-reset!');
     });
 
     jumpBtn.addEventListener('pointerdown', (e) => {
@@ -4151,7 +4556,14 @@ window.World3D = (() => {
       }
     });
 
-    container.querySelector('#w3dMapBtn').addEventListener('click', () => {
+    container.querySelector('#w3dGamesBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      SoundFX.click();
+      if (onOpenGames) onOpenGames();
+    });
+
+    container.querySelector('#w3dMapBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
       SoundFX.click();
       onOpenCampaign();
     });
@@ -4208,17 +4620,24 @@ window.World3D = (() => {
       lastTime = now;
       const t = now * 0.001;
 
-      // Compute movement input (Joystick + Keyboard + Tap-to-Walk)
-      let ix = joyVec.x;
-      let iz = joyVec.y;
-      if (keys.ArrowLeft || keys.KeyA) ix -= 1;
-      if (keys.ArrowRight || keys.KeyD) ix += 1;
-      if (keys.ArrowUp || keys.KeyW) iz -= 1;
-      if (keys.ArrowDown || keys.KeyS) iz += 1;
+      // Compute movement input (Camera-relative Joystick/Keyboard + Tap-to-Walk)
+      let rawX = joyVec.x;
+      let rawZ = joyVec.y;
+      if (keys.ArrowLeft || keys.KeyA) rawX -= 1;
+      if (keys.ArrowRight || keys.KeyD) rawX += 1;
+      if (keys.ArrowUp || keys.KeyW) rawZ -= 1;
+      if (keys.ArrowDown || keys.KeyS) rawZ += 1;
 
-      if (Math.hypot(ix, iz) > 0.05) {
+      let ix = 0;
+      let iz = 0;
+      if (Math.hypot(rawX, rawZ) > 0.05) {
         tapTarget = null;
         tapRing.visible = false;
+        // Rotate input vector by current 360° camera yaw so "Up" always moves forward!
+        const cosY = Math.cos(camYaw);
+        const sinY = Math.sin(camYaw);
+        ix = rawX * cosY + rawZ * sinY;
+        iz = -rawX * sinY + rawZ * cosY;
       } else if (tapTarget) {
         const dx = tapTarget.x - pos.x;
         const dz = tapTarget.z - pos.z;
@@ -4284,14 +4703,15 @@ window.World3D = (() => {
       dragon.head.rotation.x = Math.sin(t * 2.5) * 0.05;
       if (dragon.haloRing) dragon.haloRing.rotation.y = t * 1.8;
 
-      // Smooth Third-Person Follow Camera
-      const camTargetX = pos.x * 0.82;
-      const camTargetY = pos.y + 8.6;
-      const camTargetZ = pos.z + 11.4;
-      camera.position.x += (camTargetX - camera.position.x) * Math.min(1, dt * 4.5);
-      camera.position.y += (camTargetY - camera.position.y) * Math.min(1, dt * 4.5);
-      camera.position.z += (camTargetZ - camera.position.z) * Math.min(1, dt * 4.5);
-      camera.lookAt(pos.x, pos.y + 1.1, pos.z - 0.5);
+      // Smooth 360° Orbit Third-Person Follow Camera!
+      const horizR = Math.cos(camPitch) * camDist;
+      const camTargetX = pos.x + Math.sin(camYaw) * horizR;
+      const camTargetY = pos.y + 1.4 + Math.sin(camPitch) * camDist;
+      const camTargetZ = pos.z + Math.cos(camYaw) * horizR;
+      camera.position.x += (camTargetX - camera.position.x) * Math.min(1, dt * 8);
+      camera.position.y += (camTargetY - camera.position.y) * Math.min(1, dt * 8);
+      camera.position.z += (camTargetZ - camera.position.z) * Math.min(1, dt * 8);
+      camera.lookAt(pos.x, pos.y + 1.15, pos.z);
 
       // Animate Environment (Clouds, Bunny, Portals, Stars, Storm Cloud)
       clouds.forEach((c, i) => {
@@ -4873,6 +5293,8 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
     activeBiome: 'calm',
     completedDays: [],
     completedQuests: [],
+    highScores: {},
+    gameStars: {},
     pin: '1234',
     geminiApiKey: '',
     customVideoUrl: '',
@@ -4914,6 +5336,8 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
       return {
         ...structuredClone(DEFAULT_STATE),
         ...parsed,
+        highScores: { ...(parsed.highScores || {}) },
+        gameStars: { ...(parsed.gameStars || {}) },
         telemetry: { ...DEFAULT_STATE.telemetry, ...(parsed.telemetry || {}) }
       };
     } catch (_) {
@@ -5077,16 +5501,17 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
     saveState();
   }
 
-  /* ==================== TAB 1: DUNIA 3D INTERAKTIF ==================== */
+  /* ==================== TAB 1: DUNIA 3D FULL-SCREEN ==================== */
   function openCampaignModal() {
-    const nextDay = Math.min(21, state.completedDays.length + 1);
-    const pct = Math.round((state.completedDays.length / 21) * 100);
+    const totalMissions = AppData.islands.reduce((acc, i) => acc + i.days.length, 0);
+    const nextDay = Math.min(totalMissions, state.completedDays.length + 1);
+    const pct = Math.round((state.completedDays.length / totalMissions) * 100);
     openModal(`
       <div class="space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-bold text-white">🗺️ Peta Petualangan 21 Hari</h2>
-            <p class="text-[11px] text-slate-300">Progres: <strong class="text-amber-300">${state.completedDays.length}/21 Misi (${pct}%)</strong></p>
+            <h2 class="text-base font-bold text-white">🗺️ Peta Petualangan ${totalMissions} Hari</h2>
+            <p class="text-[11px] text-slate-300">Progres: <strong class="text-amber-300">${state.completedDays.length}/${totalMissions} Misi (${pct}%)</strong></p>
           </div>
           <button id="closeCampBtn" class="btn-ghost px-3 py-1.5 text-xs font-bold">✕</button>
         </div>
@@ -5101,7 +5526,7 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
             <div class="mission-grid">
               ${island.days.map((m) => {
                 const done = state.completedDays.includes(m.day);
-                const unlocked = done || m.day <= nextDay || m.day <= 6;
+                const unlocked = done || m.day <= nextDay || m.day <= 7;
                 const isCurrent = m.day === nextDay;
                 return `
                   <button data-mday="${m.day}" class="mission-node ${done ? 'completed' : ''} ${isCurrent ? 'current' : ''} ${!unlocked ? 'locked' : ''}">
@@ -5133,60 +5558,72 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
     });
   }
 
-  function renderMap() {
-    mainView.innerHTML = `
-      <!-- LIVE THREE.JS 3D OPEN-ISLAND WORLD -->
-      <section id="world3dMount" class="animate-pop">
-        <div class="glass-card p-6 text-center text-xs text-slate-300">⏳ Memuat Dunia Pulau 3D BintangCilik...</div>
-      </section>
+  function openGamesModal() {
+    const quickGames = [
+      { id: 'starCatcher', icon: '⭐', name: 'Tangkap Bintang', sub: '3 Gelombang + Magnet • Fokus & Tangguh' },
+      { id: 'calmBalloon', icon: '🏮', name: 'Terbang Lentera', sub: 'Glider 3 Langit • Regulasi Emosi' },
+      { id: 'memoryBridge', icon: '💎', name: 'Lari Kristal', sub: 'Runner 5 Babak • Memori & Logika' },
+      { id: 'empathyTown', icon: '🐰', name: 'Penyelamat Desa', sub: 'RPG 5 Sahabat • Empati & Sosial' },
+      { id: 'patienceGarden', icon: '🌻', name: 'Kebun Ajaib', sub: 'Farming 5 Bunga • Sabar & Tekun' },
+      { id: 'emotionDetective', icon: '🕵️', name: 'Pemburu Emosi', sub: 'Kejar 6 Balon EQ • Peka Perasaan' }
+    ];
+    openModal(`
+      <div class="space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-white">🎮 Pilih 6 Game Aksi</h2>
+            <p class="text-[11px] text-slate-300">Semua game punya Latihan 1× + 3 Babak seru!</p>
+          </div>
+          <button id="closeGamesBtn" class="btn-ghost px-3 py-1.5 text-xs font-bold">✕</button>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          ${quickGames.map((g) => {
+            const stars = state.gameStars[g.id] || 0;
+            const hi = state.highScores[g.id] || 0;
+            const starBadge = stars > 0 ? '⭐'.repeat(stars) + '☆'.repeat(3 - stars) : '☆☆☆';
+            return `
+              <button data-quick="${g.id}" class="btn-ghost p-3 text-left flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="text-2xl shrink-0">${g.icon}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-white truncate">${g.name}</div>
+                    <div class="text-[10px] text-slate-400 truncate">${g.sub}</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[11px] text-amber-300 font-bold">${starBadge}</div>
+                  <div class="text-[10px] text-emerald-300 font-bold">${hi > 0 ? `Rekor: ${hi}` : 'Main ▶'}</div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `, (root) => {
+      root.querySelector('#closeGamesBtn').addEventListener('click', closeModal);
+      root.querySelectorAll('[data-quick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          const gameType = btn.dataset.quick;
+          const sampleMission = AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType && !state.completedDays.includes(d.day))
+            || AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType);
+          closeModal();
+          launchMission(sampleMission, false);
+        });
+      });
+    });
+  }
 
-      <!-- 6 Zona Misi Cepat (Jalan di 3D atau Tap Langsung!) -->
-      <section class="glass-card p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">🎮 6 Zona Game (Jalan di 3D / Tap)</h2>
-          <button id="btnQuickVideo" class="btn-ghost px-2.5 py-1 text-[11px] font-bold text-amber-300 shrink-0">🎬 Panduan</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button data-quick="starCatcher" class="btn-ghost p-2.5 text-left flex items-center gap-2">
-            <span class="text-xl">⭐</span>
-            <div><div class="text-xs font-bold">Tangkap Bintang</div><div class="text-[10px] text-slate-400">Fokus &amp; Tangguh</div></div>
-          </button>
-          <button data-quick="calmBalloon" class="btn-ghost p-2.5 text-left flex items-center gap-2">
-            <span class="text-xl">🏮</span>
-            <div><div class="text-xs font-bold">Terbang Lentera</div><div class="text-[10px] text-slate-400">Glider &amp; Emosi</div></div>
-          </button>
-          <button data-quick="memoryBridge" class="btn-ghost p-2.5 text-left flex items-center gap-2">
-            <span class="text-xl">💎</span>
-            <div><div class="text-xs font-bold">Lari Kristal</div><div class="text-[10px] text-slate-400">Runner &amp; Memori</div></div>
-          </button>
-          <button data-quick="empathyTown" class="btn-ghost p-2.5 text-left flex items-center gap-2">
-            <span class="text-xl">🐰</span>
-            <div><div class="text-xs font-bold">Penyelamat Desa</div><div class="text-[10px] text-slate-400">RPG &amp; Empati</div></div>
-          </button>
-          <button data-quick="patienceGarden" class="btn-ghost p-2.5 text-left flex items-center gap-2">
-            <span class="text-xl">🌻</span>
-            <div><div class="text-xs font-bold">Kebun Ajaib</div><div class="text-[10px] text-slate-400">Farming &amp; Sabar</div></div>
-          </button>
-          <button data-quick="emotionDetective" class="btn-ghost p-2.5 text-left flex items-center gap-2">
-            <span class="text-xl">🕵️</span>
-            <div><div class="text-xs font-bold">Pemburu Emosi</div><div class="text-[10px] text-slate-400">Kejar Balon EQ</div></div>
-          </button>
-        </div>
+  function renderMap() {
+    mainView.classList.add('map-fullscreen');
+    mainView.innerHTML = `
+      <!-- TRUE FULL-SCREEN THREE.JS 3D OPEN-ISLAND WORLD -->
+      <section id="world3dMount" class="animate-pop">
+        <div class="glass-card p-6 m-4 text-center text-xs text-slate-300">⏳ Memuat Dunia Pulau 3D BintangCilik...</div>
       </section>
     `;
 
-    mainView.querySelector('#btnQuickVideo').addEventListener('click', () => switchTab('guide'));
-
-    mainView.querySelectorAll('[data-quick]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        SoundFX.click();
-        const gameType = btn.dataset.quick;
-        const sampleMission = AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType);
-        launchMission(sampleMission, false);
-      });
-    });
-
-    // Mount Real-Time Three.js 3D World!
+    // Mount Real-Time Full-Screen Three.js 3D World!
     const w3dMount = mainView.querySelector('#world3dMount');
     World3D.mount(w3dMount, {
       state,
@@ -5204,6 +5641,7 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
         saveState();
       },
       onOpenCampaign: openCampaignModal,
+      onOpenGames: openGamesModal,
       onEnterZone: (gameType) => {
         const mission = AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType && !state.completedDays.includes(d.day))
           || AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType);
@@ -5213,18 +5651,21 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
       if (activeTab === 'map') activeCleanup = cleanup;
       else if (typeof cleanup === 'function') cleanup();
     }).catch((err) => {
-      w3dMount.innerHTML = `<div class="glass-card p-5 text-center space-y-2"><div class="text-3xl">🏝️🐉</div><div class="text-sm font-bold text-amber-300">Mode 2D Fallback Aktif</div><p class="text-xs text-slate-300">Perangkat tidak mendukung WebGL 3D (${err.message}). Anda tetap bisa memainkan semua 6 game di bawah!</p></div>`;
+      w3dMount.innerHTML = `<div class="glass-card p-5 m-4 text-center space-y-3"><div class="text-3xl">🏝️🐉</div><div class="text-sm font-bold text-amber-300">Mode 2D Fallback Aktif</div><p class="text-xs text-slate-300">Perangkat tidak mendukung WebGL 3D (${err.message}). Klik tombol di bawah untuk memainkan semua 6 game!</p><button id="fbGamesBtn" class="btn-gold px-5 py-2.5 text-xs">🎮 Buka 6 Game Aksi</button></div>`;
+      const fb = w3dMount.querySelector('#fbGamesBtn');
+      if (fb) fb.addEventListener('click', openGamesModal);
     });
   }
 
   /* ==================== GAME LAUNCHER ==================== */
   function launchMission(mission, isFreePlay = false) {
     runCleanup();
+    mainView.classList.remove('map-fullscreen');
     const ageProfile = AppData.ageProfiles[state.ageGroup];
 
     mainView.innerHTML = `
       <div class="flex items-center justify-between">
-        <button id="btnBackMap" class="btn-ghost px-3.5 py-2 text-xs font-bold">← Kembali ke Peta</button>
+        <button id="btnBackMap" class="btn-ghost px-3.5 py-2 text-xs font-bold">← Dunia 3D</button>
         <span class="text-xs font-bold text-amber-300">${isFreePlay ? 'Mode Latihan Bebas' : 'Misi Hari ' + mission.day}</span>
       </div>
       <div id="gameStage"></div>
@@ -5251,31 +5692,37 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
       ageProfile,
       mission,
       onTelemetry: recordTelemetry,
-      onComplete: ({ starsEarned, summary }) => {
+      onComplete: ({ starsEarned, summary, scoreValue, rating }) => {
         if (!isFreePlay && !state.completedDays.includes(mission.day)) {
           state.completedDays.push(mission.day);
         }
-        const bonusChest = !isFreePlay && mission.chest ? 20 : 0;
-        addExpAndStars(starsEarned + bonusChest, 30);
+        const earnedRating = Math.max(1, Math.min(3, rating || 3));
+        state.gameStars[mission.game] = Math.max(state.gameStars[mission.game] || 0, earnedRating);
+        if (scoreValue) {
+          state.highScores[mission.game] = Math.max(state.highScores[mission.game] || 0, scoreValue);
+        }
+        const bonusChest = !isFreePlay && mission.chest ? 25 : 0;
+        addExpAndStars(starsEarned + bonusChest, 35);
         burstConfetti();
 
         openModal(`
           <div class="text-center space-y-4">
-            <div class="text-6xl animate-float">🏆✨</div>
+            <div class="text-5xl animate-float">${'⭐'.repeat(earnedRating)}</div>
             <h2 class="text-xl font-bold text-amber-300">Misi Berhasil!</h2>
             <p class="text-xs text-slate-200 leading-relaxed">${summary}</p>
             <div class="glass-card p-3.5 flex items-center justify-around text-sm font-extrabold">
               <div class="text-amber-300">+${starsEarned + bonusChest} ⭐ Bintang</div>
-              <div class="text-emerald-300">+30 EXP ${state.petName}</div>
+              <div class="text-emerald-300">+35 EXP ${state.petName}</div>
             </div>
-            ${bonusChest ? `<div class="text-xs text-pink-300 font-bold">🎁 Bonus Peti Harta Karun (+20 ⭐)!</div>` : ''}
+            ${scoreValue ? `<div class="text-xs text-sky-300 font-bold">🏆 Rekor Terbaik: ${state.highScores[mission.game]}</div>` : ''}
+            ${bonusChest ? `<div class="text-xs text-pink-300 font-bold">🎁 Bonus Peti Harta Karun (+25 ⭐)!</div>` : ''}
             <div class="grid grid-cols-2 gap-2.5 pt-2">
-              <button id="winPetBtn" class="btn-emerald py-3 text-xs">🐉 Rawat ${state.petName}</button>
-              <button id="winMapBtn" class="btn-gold py-3 text-xs">🏝️ Lanjut Peta</button>
+              <button id="winReplayBtn" class="btn-emerald py-3 text-xs">🔁 Main Lagi</button>
+              <button id="winMapBtn" class="btn-gold py-3 text-xs">🌍 Dunia 3D</button>
             </div>
           </div>
         `, (root) => {
-          root.querySelector('#winPetBtn').addEventListener('click', () => { closeModal(); switchTab('pet'); });
+          root.querySelector('#winReplayBtn').addEventListener('click', () => { closeModal(); launchMission(mission, true); });
           root.querySelector('#winMapBtn').addEventListener('click', () => { closeModal(); switchTab('map'); });
         });
       }
@@ -5864,6 +6311,7 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
   function switchTab(tab) {
     runCleanup();
     activeTab = tab;
+    if (tab !== 'map') mainView.classList.remove('map-fullscreen');
     document.querySelectorAll('.nav-item').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.tab === tab);
     });
