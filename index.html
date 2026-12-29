@@ -643,6 +643,46 @@ button, input, select, textarea {
   z-index: 80;
 }
 
+
+/* Official Subtle Non-Intrusive Brand Watermark */
+.brand-watermark-footer {
+  padding: 0 16px 88px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+.brand-watermark-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(11, 16, 38, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  opacity: 0.78;
+}
+.brand-watermark-pill .wm-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+}
+.brand-watermark-pill img.wm-icon {
+  height: 15px;
+  width: auto;
+  display: block;
+}
+.brand-watermark-pill img.wm-word {
+  height: 10px;
+  width: auto;
+  display: block;
+  opacity: 0.92;
+}
+.main-content {
+  padding-bottom: 18px;
+}
+
 </style>
 </head>
 <body>
@@ -674,6 +714,15 @@ button, input, select, textarea {
 
     <!-- Main Dynamic View Container -->
     <main id="mainView" class="main-content"></main>
+
+    <!-- Non-Intrusive Official Shaqila Library Watermark Footer -->
+    <footer class="brand-watermark-footer" aria-label="Powered by Shaqila Library">
+      <div class="brand-watermark-pill">
+        <img id="wmFooterIcon" class="wm-icon" alt="SL" />
+        <span class="wm-label">Powered by</span>
+        <img id="wmFooterWord" class="wm-word" alt="Shaqila Library" />
+      </div>
+    </footer>
 
     <!-- Bottom Navigation Dock -->
     <nav class="bottom-nav">
@@ -708,6 +757,13 @@ button, input, select, textarea {
   <div id="toastRoot" class="hidden"></div>
 
   <script>
+// === js/brandAssets.js ===
+window.BrandAssets = {
+  iconDark: "data:image/png;base64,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",
+  wordmarkWhite: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAAWCAYAAAAmYeIuAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAmoSURBVHhe7ZxlyHVLGYaP3d157O7Gwk6OXYhdqNiFiomBeYyjoiIGimLnD0VBRbGxwFYs7G7MW66PmY957/eembX23qA/9gU3e78zzzxr9nrXnvXMM7P2MZKO2WuvvfZChwqKLi7p3pKeIumpkp5c9KRSloQdOmXjB/sPSfqApA9Lekk4Vk+3kvRRSe8t7d8u6RTBrqeHS/pg6YPXrdHdy7G/J+kXkn5ZXn9WXr9f+ngfSScN7Vt9UtJvJP1E0t8kvbype4SkvxS/HOO3ki4YfGwj/jcc8+OSHhXqN9E1iy/O9+Ml3TrYzHQzSY8t54DXSzZ1d5D0OEkPk/TQ8vpISY8pog3lvGJ3X0nnD8dAdy429Je2vOf10UWU88rnoO4mwcdSXV7S6UJ50uUk3b6cu9sW3aYRf1PH+1tIOkvT9tqS7iXpLuVa5b37TzqjpPsV+7tKeqCk49yIf8y2cIFUfwk/Zk98KZxLB7ukxGmD3UifdQcL+aGk0wd/XByJWs9g4HABuJ9NdWJ3XnC7tUq4zUzOVwd1a7jQ5DhLeVXoc09Ps7afCDauTblqGSycv4djuBIntAaMFruATo4O6h3riTuyQ+Tidq4XeKMCXzi3TWLQ2QWM2K3fU7tBodb/2CvK3cD7t6kYqBJEUW67Rgm3mcn5wqBuLWcvfk7iFSv5Yui3i4gucY9g22obrlsiWOdZ4ThVf3LjErkenTKczGu34FqTD+qd6ykNCBcNdq3454+YfcHO7A22pD0XRCiJWs80wiFi8z5uIiKNEZcIbZYq4TYzOZ8Z1K2FqRl+TuQVG3DL0PfR52hx26XtltCL/i4SjvVKNyocqa9G5Ad2BfOh0Qf1Dvb0XW/Y+YCtluBt1rRnZP2zpL9K+ke52GZU37MpA7kD5+ahj5toCd5mqRJuM5OzywEBduVrFGX2ItMKOQJvs6t+vU3SWb2w0B7nyl5ZOPq9qoZfcYuSDGQORhh0AUnHllf+pvzC5RXh8GIhmZPwk9HTt73hJEJ4iBt3eG1oi67nhg2j4yIik596owKJVmxO5RWF6iMNCLuIEN7tTjs8MbRdooTbzOSMBoTnhfatSMY6Z+v4Oi60r7qhGxfcDp3TjTp4uyrn+cGm6mpuXKDuDV4o6euD4wBJ2qP+65t0N75p6MxaJdympx94w8kXcw1kWL09c8SE242U5mZA3SYDwrYRwqXc4YQ1qzhVCbeZyfnUoI6knbdv9U5vUELq5OuOoX0rokHHbZLfHrcLbVP744NNq895g4EvYHUlTcHbXM0R1TevcMsV/EfSm5pRuNWuIQrxY6AvuWHhxl5Q4B/tPhIsYbndSOdxBwXqWJJM1LYpqbhthNCDxG+Ci8Z9zJRwm5mcTw/qgBCZpV5EBPQOSW8dXAc9X3xRvC+jfoHbsOSZYGUi4e3TcV4abFr93hs0db3EZsL9Hh0QloY8M2p4XLVrUg6BddjEC0t9Lz/id99Eu967VIkakSRquzQgbBOlPd2dFeo+gd6c9wbB10gJt5nJYcm3V7eWKxQ/aZWhzuvZM8AgeY1yPTF9/JgbS/qO9fvkblBg70Sv79dZ8PlPKOVc7/QLXb30La0oQOvvmV4ZOHfox4GNSWzg2QVtGLZr0pShxy5s2k1WS5U406CutkvLgptujOktcX7N7Hq4v5ESbjOTM8ohrKX6SasMfDkZdJfSLqmjNM37UVPf+2LOPj+D+bm8cABbBmY+Wx4c7I/IC3qJlLUs6dQm+IDQW0LxqUUvlH/dpK+XMT8zjaYFozqUciabDggpJwRux/lMvDjY9pRwm5mcXQ4I7A7FT4oQGAzY27KEd1mfiS4Ss88GRCIjm+dIOo0Xdvh1OCbq5aw+H2yP6lBBERcvy4csU6ArNeLvq0i6bFmXTdRQO/Gi8oHJFiMyqoT3hLCUP7sowcpG7SNheIK5pH8exD80UXcVpp2C3zQfdyuh5BslvaUci/eswFBPqJigrnfXrr65szhrw3fUG9QfFGwRG5MSZwi2SQm3mckZ5RDYzk5If6OSI0KcJ8rYZ5IgOki+2LJLOZn2EWmATKSkIVugHZasR77qFn+mtSNmm8rYpu64zQEdKthA//YjlkGDuoS37+nL3tByCOkLDO6nVeIPpa6XHGJwqu0ZEHvwRcTGE1ssBVHOwJOovtOAUH2uUQ+3m7Uhp+F2SQm3mckZDQh8wbx9q+t7gzJoJF93atqRmEzUwaTV+91I0jeCXVWCa6lXX3MIqJcLIu/nx3Fxs3Xc5oDqm9kOv7UsmTPPxENDTt2bfk+vKMyScKw7J3oXTAsRActXvUQSsK8cP9zFKoRulM0ihJRUXArbV/HRy2wzH/Vz0Srth4fqd6QEd1Quau5QrGDxyt9kz3llqvfcgY/RgPCa8j8gv0NYzYYvXjnPRI0/9wblQbnky+/ov3KDQmvTm2b5eWnFA1sO+yV6n/Fl1r63l8SP4yIad9zmgOqbK3qrLal+E4c60dFoQEi0GzBG4gnFBHXcMWacY9AH4Kkx6lkPb58o7M0Ja/02AwLtWfZNtHebkX7nDQtu59oGtswnH+08dxfUAdFJuwcTs2crmEq6H1eiroA4aR8CkazTyx9UbTwgkDzbFe3aeeJQJzpKA0LNISS8fU/cWRLceajv5S9a6lOXPZ4QjrvJlGEJ5yvtN5lCtepFMO2UKWkbuNMnH7tMKkLPVxoQehFg3T3o/DH4SOIxY+d9HZ8pZ5HsgMjV7aoYWBy3OaD6hpFqF/jFkzjUiY7SHYuwMGVPHxDaj9Sbl9UIZPYwENSLqcer7ZizZxm4sNbC9nLa8lsMiXaeukTPcAcF35Leahvqsq7TPlm4LfW3FdIqgz+RWkWbBDc7kuktDKTevqcE5USVLX7tVPUGbX6Lwm0RA4vjNgdU32ybQyDJUu9UrVLC0W16eo+1+0gp9/0S3wptl4gHlJyaAKy6f2c5sMKzHdj1tiy/ufGVnkirX2jEnBr+Kelf5dy1YkcoUAc8HVnbcg6c14fPvETpdyhGe+tJpm1K9eHwYzq9uqXwP2k336R9CKOnX8kvJFiBq9NOfqjF242UVoDqI/0trLh526reswy+lInSjc9tDuhQwV4bq/csRLsvf68skoEMrnyBWcKtuQXEEjbbcSnnpsOeEl75GxG9UIbOO8m+U8dxsK25oJFYemVPC5EjxyE6INKo/XL7Jap9oK8kKKs/Il+OUZewR+JReuzwRX6EKWx6PgfVc8K5nf5I0KGCvbZSb+mKu357ke+11/+lDhXstbX4fUnyH0w1WDmoS1mzH9fYa6//uf4Lo9aPYo+aWf0AAAAASUVORK5CYII="
+};
+
+
 // === js/audio.js ===
 /* =========================================================
    BintangCilik Audio & Indonesian Narration Engine
@@ -1856,6 +1912,11 @@ window.VideoGuidePlayer = (() => {
     const restartBtn = container.querySelector('#vgRestartBtn');
     const timeEl = container.querySelector('#vgTime');
 
+    const wmImg = new Image();
+    if (window.BrandAssets && window.BrandAssets.iconDark) {
+      wmImg.src = window.BrandAssets.iconDark;
+    }
+
     function getChapter(t) {
       const idx = CHAPTERS.findIndex((c) => t >= c.start && t < c.end);
       return idx === -1 ? CHAPTERS.length - 1 : idx;
@@ -1910,6 +1971,19 @@ window.VideoGuidePlayer = (() => {
       ctx.fillRect(60, 194, 280, 6);
       ctx.fillStyle = '#fde047';
       ctx.fillRect(60, 194, 280 * localProgress, 6);
+
+      // Subtle Official Shaqila Library Watermark (bottom-right corner)
+      ctx.save();
+      ctx.globalAlpha = 0.65;
+      if (wmImg.complete && wmImg.naturalWidth > 0) {
+        ctx.drawImage(wmImg, 250, 207, 20, 14);
+      }
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 9px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Powered by Shaqila Library', 274, 214);
+      ctx.restore();
 
       subEl.textContent = ch.subtitle;
       timeEl.textContent = `${fmt(t)} / 00:${DURATION}`;
@@ -3021,8 +3095,14 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
       });
     } else if (parentSubTab === 'ebook') {
       sub.innerHTML = `
-        <section class="glass-card p-4 space-y-2">
-          <span class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300">GRATIS BONUS PEMBELIAN</span>
+        <section class="glass-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300">GRATIS BONUS PEMBELIAN</span>
+            <div class="flex items-center gap-1.5 opacity-90">
+              <img src="${window.BrandAssets ? BrandAssets.iconDark : ''}" alt="SL" style="height:16px;width:auto;" />
+              <img src="${window.BrandAssets ? BrandAssets.wordmarkWhite : ''}" alt="Shaqila Library" style="height:10px;width:auto;" />
+            </div>
+          </div>
           <h2 class="text-base font-bold text-white">📖 ${AppData.bonusEbook.title}</h2>
           <p class="text-xs text-slate-400">Oleh ${AppData.bonusEbook.author} • Bisa dibaca langsung di aplikasi</p>
         </section>
@@ -3113,11 +3193,12 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
   function showOnboarding() {
     openModal(`
       <div class="space-y-4">
-        <div class="text-center space-y-1.5">
-          <div class="text-5xl animate-float">🐉✨</div>
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
-            Edisi Eksklusif Shaqila Library
-          </span>
+        <div class="text-center space-y-2">
+          <div class="flex items-center justify-center gap-2 py-1">
+            <img src="${window.BrandAssets ? BrandAssets.iconDark : ''}" alt="SL" style="height:26px;width:auto;" />
+            <img src="${window.BrandAssets ? BrandAssets.wordmarkWhite : ''}" alt="Shaqila Library" style="height:14px;width:auto;" />
+          </div>
+          <div class="text-4xl animate-float">🐉✨</div>
           <h2 class="text-xl font-bold text-white">Selamat Datang di BintangCilik!</h2>
           <p class="text-xs text-slate-300">Game petualangan karakter 21 hari untuk anak + Dashboard Analisa 360° &amp; Gemini AI untuk Orang Tua.</p>
         </div>
@@ -3190,6 +3271,14 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
     SoundFX.setMuted(next);
     muteBtn.textContent = next ? '🔇' : '🔊';
   });
+
+  // Bind Official Brand Watermark Footer
+  if (window.BrandAssets) {
+    const fi = document.getElementById('wmFooterIcon');
+    const fw = document.getElementById('wmFooterWord');
+    if (fi) fi.src = BrandAssets.iconDark;
+    if (fw) fw.src = BrandAssets.wordmarkWhite;
+  }
 
   // Initialize App
   updateHeader();
