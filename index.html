@@ -1095,6 +1095,13 @@ window.SoundFX = (() => {
       const notes = [392.0, 493.88, 587.33, 783.99];
       playTone(notes[idx % notes.length], 0.28, 'sine', 0.2, 0);
     },
+    guideNote(step) {
+      // Soft upbeat kalimba/marimba melody for in-app animated gameplay guide
+      const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99, 523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 587.33];
+      const f = melody[step % melody.length];
+      playTone(f, 0.22, 'sine', 0.09, 0);
+      if (step % 4 === 0) playTone(f * 0.5, 0.35, 'triangle', 0.06, 0);
+    },
     fanfare() {
       [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
         playTone(n, 0.24, 'triangle', 0.18, i * 0.11);
@@ -4829,57 +4836,59 @@ window.World3D = (() => {
 
 // === js/videoGuide.js ===
 /* =========================================================
-   BUILT-IN ANIMATED NARRATED VIDEO GUIDE PLAYER
-   Playable interactive explainer video (Canvas + Voiceover)
-   + Optional custom MP4/YouTube URL support for seller!
+   BUILT-IN ANIMATED LIVE GAMEPLAY VIDEO GUIDE PLAYER v4.1
+   60fps Canvas Interactive Visual Demo showing REAL gameplay
+   (Dunia 3D + 6 Game Aksi + Naga Cio + Radar/WA + Gemini AI)
+   with pleasant musical kalimba soundtrack (zero robotic TTS!)
    ========================================================= */
 window.VideoGuidePlayer = (() => {
   const CHAPTERS = [
     {
-      start: 0, end: 9,
-      title: '1. Selamat Datang di BintangCilik',
-      icon: '✨🐉✨',
-      subtitle: 'Aplikasi petualangan karakter 21 hari untuk anak usia 3–12 tahun dengan Analisa AI untuk Orang Tua.',
-      accent: '#6366f1'
+      start: 0, end: 10,
+      badge: 'BAB 1 • DUNIA 3D',
+      title: '1. Dunia 3D Full-Screen & Kamera 360°',
+      subtitle: 'Geser layar untuk putar kamera 360°, gerakkan Naga Cio pakai Joystick/Tap tanah, & lompat ke platform bintang!',
+      accent: '#0284c7'
     },
     {
-      start: 9, end: 18,
-      title: '2. Jelajahi Dunia 3D & 6 Game Aksi Seru',
-      icon: '🌍🎮⭐',
-      subtitle: 'Gerakkan Naga Cio di Pulau 3D pakai Joystick & taklukkan 6 game aksi petualangan seru setiap hari!',
-      accent: '#0ea5e9'
+      start: 10, end: 20,
+      badge: 'BAB 2 • 6 GAME AKSI',
+      title: '2. Mainkan 6 Game Aksi (Ada Latihan 1×!)',
+      subtitle: 'Tangkap Bintang, Terbang Lentera, Lari Kristal, Penyelamat Desa, Kebun Ajaib, & Pemburu Emosi — semua diawali Latihan 1×!',
+      accent: '#7c3aed'
     },
     {
-      start: 18, end: 27,
-      title: '3. Kumpulkan Bintang & Rawat Naga Cio',
-      icon: '🍎👑🐉',
-      subtitle: 'Bintang dari game dan Misi Dunia Nyata dipakai memberi makan Naga Cio hingga berevolusi menjadi Naga Legenda!',
-      accent: '#10b981'
+      start: 20, end: 30,
+      badge: 'BAB 3 • NAGA CIO & RUMAH',
+      title: '3. Misi Dunia Nyata & Kostum 3D Naga Cio',
+      subtitle: 'Bereskan mainan di rumah → Orang Tua klik Setujui → dapat ⭐ untuk beli Mahkota, Jubah & Kacamata di Naga Cio 3D!',
+      accent: '#059669'
     },
     {
-      start: 27, end: 36,
-      title: '4. Buka Dashboard Orang Tua (PIN 1234)',
-      icon: '📊🔐🧠',
-      subtitle: 'Lihat Peta Radar 6 Karakter Anak yang terekam otomatis dari cara bermainnya—tanpa terasa seperti ujian!',
-      accent: '#f59e0b'
+      start: 30, end: 40,
+      badge: 'BAB 4 • RADAR 360° & WA',
+      title: '4. Dashboard Orang Tua (PIN 1234) & Kirim WA',
+      subtitle: 'Buka PIN 1234 untuk lihat Peta Radar 6 Karakter, Gaya Belajar & Rekomendasi Les, lalu 1 klik Salin & Kirim ke WhatsApp!',
+      accent: '#d97706'
     },
     {
-      start: 36, end: 45,
-      title: '5. Konsultasi Gemini AI & Bonus Ebook',
-      icon: '🤖📖💖',
-      subtitle: 'Tanyakan apa saja tentang anak Anda ke Gemini AI berdasarkan data mainnya, plus baca Ebook Bonus gratis di dalam aplikasi!',
-      accent: '#ec4899'
+      start: 40, end: 50,
+      badge: 'BAB 5 • GEMINI AI & EBOOK',
+      title: '5. Copy-Paste ke Aplikasi Gemini & Ebook Gratis',
+      subtitle: 'Klik tombol kuning untuk salin data anak ke aplikasi Gemini pribadi Anda — tinggal Tempel & Kirim, plus baca Ebook Gratis!',
+      accent: '#db2777'
     }
   ];
 
-  const DURATION = 45;
+  const DURATION = 50;
   let rafId = null;
 
   function mount(container, customVideoUrl = '') {
     let playing = false;
     let currentTime = 0;
     let lastTs = null;
-    let lastSpokenIdx = -1;
+    let lastChapterIdx = -1;
+    let lastBeatIdx = -1;
 
     if (customVideoUrl && customVideoUrl.trim()) {
       container.innerHTML = `
@@ -4895,10 +4904,10 @@ window.VideoGuidePlayer = (() => {
 
     container.innerHTML = `
       <div class="space-y-3">
-        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-slate-950">
-          <canvas id="vgCanvas" width="400" height="230" class="w-full block"></canvas>
-          <div id="vgSubtitle" class="px-3.5 py-2.5 bg-slate-950/90 border-t border-white/10 text-xs text-slate-100 leading-relaxed min-h-[54px] flex items-center justify-center text-center">
-            Tekan tombol Play untuk menonton Video Panduan Interaktif (45 detik) beserta narasi suara!
+        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-xl">
+          <canvas id="vgCanvas" width="400" height="275" class="w-full block cursor-pointer"></canvas>
+          <div id="vgSubtitle" class="px-3.5 py-2.5 bg-slate-950/95 border-t border-white/10 text-xs text-slate-100 leading-relaxed min-h-[62px] text-center font-medium">
+            Tekan ▶ Putar Demo untuk melihat simulasi animasi gameplay BintangCilik 3D &amp; Fitur Orang Tua!
           </div>
         </div>
 
@@ -4907,10 +4916,10 @@ window.VideoGuidePlayer = (() => {
           <input id="vgSeek" type="range" min="0" max="${DURATION}" step="0.1" value="0" class="w-full accent-amber-400 cursor-pointer" />
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <button id="vgPlayBtn" class="btn-gold px-4 py-2 text-xs">▶ Putar Video</button>
+              <button id="vgPlayBtn" class="btn-gold px-4 py-2 text-xs">▶ Putar Demo</button>
               <button id="vgRestartBtn" class="btn-ghost px-3 py-2 text-xs">↺ Ulang</button>
             </div>
-            <span id="vgTime" class="text-xs font-mono text-slate-300">00:00 / 00:45</span>
+            <span id="vgTime" class="text-xs font-mono text-slate-300">00:00 / 00:50</span>
           </div>
         </div>
 
@@ -4930,6 +4939,7 @@ window.VideoGuidePlayer = (() => {
     const playBtn = container.querySelector('#vgPlayBtn');
     const restartBtn = container.querySelector('#vgRestartBtn');
     const timeEl = container.querySelector('#vgTime');
+    const chBtns = Array.from(container.querySelectorAll('.vg-ch'));
 
     const wmImg = new Image();
     if (window.BrandAssets && window.BrandAssets.iconDark) {
@@ -4946,71 +4956,340 @@ window.VideoGuidePlayer = (() => {
       return `00:${s < 10 ? '0' : ''}${s}`;
     }
 
+    function drawEmoji(glyph, x, y, size) {
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `${size}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(glyph, x, y);
+    }
+
+    function drawScene1_World3D(lt) {
+      // Bright sky + ocean + green 3D island rotating slightly!
+      const sky = ctx.createLinearGradient(0, 0, 0, 275);
+      sky.addColorStop(0, '#0284c7'); sky.addColorStop(0.55, '#38bdf8'); sky.addColorStop(1, '#0369a1');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, 400, 275);
+
+      const orbit = Math.sin(lt * 0.9) * 28;
+      // Floating Island
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath(); ctx.ellipse(200 + orbit * 0.3, 194, 155, 48, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.ellipse(200 + orbit * 0.3, 182, 155, 44, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Glowing Obby Platforms & Portal Ring
+      ctx.fillStyle = '#10b981';
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+      [[125 + orbit * 0.6, 146], [268 + orbit * 0.6, 134]].forEach(([px, py]) => {
+        ctx.beginPath(); ctx.ellipse(px, py, 28, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+      drawEmoji('⭐', 268 + orbit * 0.6, 114 + Math.sin(lt * 5) * 4, 22);
+      drawEmoji('🌲', 100 + orbit * 0.4, 152, 28);
+      drawEmoji('🏰', 302 + orbit * 0.4, 154, 28);
+
+      // Jumping & walking Naga Cio
+      const walkX = 165 + Math.sin(lt * 1.4) * 52;
+      const jumpY = lt > 4.2 && lt < 6.0 ? Math.sin(((lt - 4.2) / 1.8) * Math.PI) * 44 : Math.abs(Math.sin(lt * 7)) * 6;
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath(); ctx.ellipse(walkX, 184, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+      drawEmoji('🐉', walkX, 166 - jumpY, 38);
+      if (lt > 5.0 && lt < 6.8) {
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('+1 ⭐ Bintang 3D!', walkX, 120 - (lt - 5.0) * 14);
+      }
+
+      // Animated 360° Camera Swipe Indicator
+      const swipeX = 170 + Math.sin(lt * 1.8) * 50;
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(120, 84); ctx.lineTo(280, 84); ctx.stroke(); ctx.setLineDash([]);
+      drawEmoji('👆', swipeX, 86, 22);
+      ctx.fillStyle = 'rgba(11,16,38,0.82)';
+      ctx.beginPath(); ctx.roundRect(120, 50, 160, 22, 11); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('↔️ Geser Putar Kamera 360°', 200, 64);
+
+      // Mini HUD Joystick & Jump
+      ctx.fillStyle = 'rgba(15,23,42,0.55)'; ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(44, 222, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(44 + Math.cos(lt * 2.5) * 9, 222 + Math.sin(lt * 2.5) * 6, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath(); ctx.arc(356, 222, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#022c22'; ctx.font = 'bold 9px sans-serif'; ctx.fillText('LOMPAT', 356, 224);
+    }
+
+    function drawScene2_SixGames(lt) {
+      // Live rotating showcase of 4 real mini-game actions (2.5s each)!
+      const sub = Math.min(3, Math.floor(lt / 2.5));
+      const slt = lt - sub * 2.5;
+      const g = ctx.createLinearGradient(0, 0, 0, 275);
+      g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#312e81');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 400, 275);
+
+      // Active mini-game stage box
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(30, 52, 340, 184, 18); ctx.fill(); ctx.stroke();
+
+      const labels = ['⭐ 1. TANGKAP BINTANG + MAGNET', '🏮 2. TERBANG LENTERA (GLIDER)', '💎 3. LARI JEMBATAN KRISTAL', '🐰 4. PENYELAMAT DESA (+KEBUN & EMOSI)'];
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(labels[sub], 200, 72);
+
+      if (sub === 0) {
+        const dx = 120 + Math.sin(slt * 2.5) * 90;
+        drawEmoji('⭐', 130, 90 + ((slt * 55) % 115), 24);
+        drawEmoji('🌈', 250, 95 + (((slt + 0.8) * 52) % 115), 26);
+        drawEmoji('⛈️', 195, 92 + (((slt + 1.4) * 45) % 105), 24);
+        drawEmoji('🧲', 310, 130, 22);
+        drawEmoji('🐉', dx, 206, 36);
+      } else if (sub === 1) {
+        const dy = 148 + Math.sin(slt * 3) * 32;
+        const rx = 340 - ((slt * 95) % 290);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(rx, 145, 24, 0, Math.PI * 2); ctx.stroke();
+        drawEmoji('🏮', rx, 145, 24);
+        drawEmoji('🐉', 105, dy, 36);
+      } else if (sub === 2) {
+        ctx.fillStyle = 'rgba(30, 58, 138, 0.7)'; ctx.fillRect(95, 86, 210, 142);
+        ctx.strokeStyle = 'rgba(125,211,252,0.4)'; ctx.lineWidth = 2;
+        [165, 235].forEach((x) => { ctx.beginPath(); ctx.moveTo(x, 86); ctx.lineTo(x, 228); ctx.stroke(); });
+        const gy = 95 + ((slt * 62) % 110);
+        drawEmoji('💧', 130, gy, 24); drawEmoji('☀️', 200, gy, 24); drawEmoji('🔮', 270, gy, 24);
+        const laneX = slt < 1.2 ? 130 : 200;
+        drawEmoji('🐉', laneX, 206, 34);
+      } else {
+        ctx.fillStyle = '#14532d'; ctx.beginPath(); ctx.roundRect(44, 86, 312, 140, 12); ctx.fill();
+        drawEmoji('🐰', 285, 130, 32);
+        const prog = Math.min(1, slt / 1.8);
+        const dx = 95 + prog * 155;
+        drawEmoji('🐉', dx, 175 - prog * 30, 34);
+        drawEmoji('☂️', dx, 145 - prog * 30, 22);
+        if (prog > 0.85) drawEmoji('💖', 285, 102, 22);
+      }
+
+      // Trial badge (positioned cleanly on the left, away from watermark!)
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath(); ctx.roundRect(22, 245, 160, 22, 11); ctx.fill();
+      ctx.fillStyle = '#022c22'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🎯 Semua Ada Latihan 1×!', 102, 259);
+    }
+
+    function drawScene3_PetAndQuests(lt) {
+      const g = ctx.createLinearGradient(0, 0, 400, 275);
+      g.addColorStop(0, '#064e3b'); g.addColorStop(1, '#0f172a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 400, 275);
+
+      const approved = lt >= 3.2;
+      // Left Card: Real-Life Quest
+      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.strokeStyle = approved ? '#34d399' : '#fbbf24'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(22, 62, 172, 168, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🏠 MISI RUMAH', 108, 86);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '10px sans-serif';
+      ctx.fillText('Bereskan Mainan Sendiri', 108, 112);
+      ctx.fillStyle = approved ? '#059669' : '#f59e0b';
+      ctx.beginPath(); ctx.roundRect(38, 152, 140, 34, 10); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(approved ? '✅ DISETUJUI +20⭐' : '🔒 Setujui Misi', 108, 173);
+      if (!approved) drawEmoji('👆', 108, 196 - Math.sin(lt * 6) * 5, 24);
+
+      // Right Card: Naga Cio Level Up + Costumes!
+      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(208, 62, 170, 168, 16); ctx.fill(); ctx.stroke();
+      const bob = Math.sin(lt * 4) * 4;
+      drawEmoji('🐉', 293, 144 + bob, 50);
+      if (lt >= 5.0) {
+        drawEmoji('👑', 293, 106 + bob, 26);
+        drawEmoji('🕶️', 293, 134 + bob, 20);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('✨ KOSTUM 3D AKTIF!', 293, 212);
+      } else {
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('EXP Naga Cio', 293, 208);
+      }
+
+      // Flying Star arc from Quest -> Naga Cio
+      if (lt >= 3.2 && lt < 5.0) {
+        const p = (lt - 3.2) / 1.8;
+        const sx = 108 + p * 185;
+        const sy = 152 - Math.sin(p * Math.PI) * 65;
+        drawEmoji('⭐', sx, sy, 28);
+      }
+    }
+
+    function drawScene4_RadarAndWA(lt) {
+      const g = ctx.createLinearGradient(0, 0, 400, 275);
+      g.addColorStop(0, '#1e1b4b'); g.addColorStop(1, '#0f172a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 400, 275);
+
+      if (lt < 3.0) {
+        // PIN 1-2-3-4 Unlock
+        const digits = Math.min(4, Math.floor(lt / 0.6) + 1);
+        ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(70, 68, 260, 152, 18); ctx.fill(); ctx.stroke();
+        drawEmoji(digits === 4 ? '🔓' : '🔐', 200, 102, 32);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('PIN ORANG TUA: 1 2 3 4', 200, 134);
+        for (let i = 0; i < 4; i++) {
+          ctx.fillStyle = i < digits ? 'rgba(16,185,129,0.3)' : '#1e293b';
+          ctx.strokeStyle = i < digits ? '#34d399' : '#475569'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(104 + i * 48, 154, 40, 40, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px sans-serif';
+          ctx.fillText(i < digits ? String(i + 1) : '•', 124 + i * 48, 180);
+        }
+      } else if (lt < 6.6) {
+        // Growing 6-Axis Radar Chart!
+        const grow = Math.min(1, (lt - 3.0) / 1.4);
+        const cx = 135, cy = 152, rad = 64;
+        const vals = [0.92, 0.85, 0.94, 0.88, 0.96, 0.86];
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+        [0.5, 1].forEach((r) => {
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+            const x = cx + Math.cos(a) * rad * r, y = cy + Math.sin(a) * rad * r;
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.closePath(); ctx.stroke();
+        });
+        ctx.fillStyle = 'rgba(99,102,241,0.45)'; ctx.strokeStyle = '#818cf8'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        vals.forEach((v, i) => {
+          const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+          const x = cx + Math.cos(a) * rad * v * grow, y = cy + Math.sin(a) * rad * v * grow;
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        });
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Right insight badges
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('📊 Peta Radar 360°', 225, 108);
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('✓ Gaya Belajar Anak', 225, 134);
+        ctx.fillText('✓ Rekomendasi Les', 225, 156);
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath(); ctx.roundRect(222, 174, 156, 30, 10); ctx.fill();
+        ctx.fillStyle = '#022c22'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('📋 Salin Rapor ke WA', 300, 193);
+      } else {
+        // Mini WhatsApp Chat Screen Delivery Animation!
+        ctx.fillStyle = '#0b141a'; ctx.strokeStyle = '#25d366'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(54, 54, 292, 186, 16); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#075e54';
+        ctx.beginPath(); ctx.roundRect(56, 56, 288, 34, [14, 14, 0, 0]); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('💬 WhatsApp • Ayah ❤️', 70, 77);
+        // Sent green bubble
+        ctx.fillStyle = '#005c4b';
+        ctx.beginPath(); ctx.roundRect(102, 104, 230, 96, 12); ctx.fill();
+        ctx.fillStyle = '#e9edef'; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('📊 Rapor BintangCilik — Bimo', 114, 124);
+        ctx.font = '10px sans-serif';
+        ctx.fillText('• Emosi: 92% • Mandiri: 86%', 114, 144);
+        ctx.fillText('• Gaya Belajar: Kinestetik', 114, 162);
+        ctx.fillStyle = '#53bdeb'; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('Terkirim otomatis ✓✓', 225, 188);
+      }
+    }
+
+    function drawScene5_GeminiAndEbook(lt) {
+      const g = ctx.createLinearGradient(0, 0, 400, 275);
+      g.addColorStop(0, '#3b0764'); g.addColorStop(1, '#0f172a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 400, 275);
+
+      // Left-to-right Gemini App Demo!
+      ctx.fillStyle = '#131314'; ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(26, 56, 232, 178, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('✨ Aplikasi Gemini Pribadi', 40, 78);
+
+      // Pasted user prompt bubble
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.roundRect(42, 92, 200, 44, 10); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 9.5px sans-serif';
+      ctx.fillText('📋 Data Anak Ditempel (Paste):', 50, 109);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '9px sans-serif';
+      ctx.fillText('Profil Bimo + Skor 6 Karakter...', 50, 125);
+
+      // Streaming AI reply
+      if (lt >= 2.2) {
+        const lines = Math.min(3, Math.floor((lt - 2.2) / 0.8) + 1);
+        ctx.fillStyle = 'rgba(56,189,248,0.16)';
+        ctx.beginPath(); ctx.roundRect(42, 146, 200, 74, 10); ctx.fill();
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 9.5px sans-serif';
+        ctx.fillText('🤖 Saran Psikolog Gemini AI:', 50, 163);
+        ctx.fillStyle = '#f8fafc'; ctx.font = '9px sans-serif';
+        if (lines >= 1) ctx.fillText('1. Puji usahanya bukan hasil', 50, 180);
+        if (lines >= 2) ctx.fillText('2. Ajak latihan napas 3 detik', 50, 195);
+        if (lines >= 3) ctx.fillText('3. Kalimat ajaib siap ucap ✨', 50, 210);
+      }
+
+      // Right Card: Bonus Ebook Gratis!
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.16)'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(270, 56, 106, 178, 16); ctx.fill(); ctx.stroke();
+      drawEmoji('📖', 323, 114 + Math.sin(lt * 4) * 4, 38);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('BONUS', 323, 158);
+      ctx.fillText('EBOOK', 323, 174);
+      ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 10px sans-serif';
+      ctx.fillText('🎁 GRATIS!', 323, 198);
+    }
+
     function drawFrame(t) {
       const chIdx = getChapter(t);
       const ch = CHAPTERS[chIdx];
-      const localProgress = Math.min(1, (t - ch.start) / (ch.end - ch.start));
+      const lt = t - ch.start;
 
-      // Animated gradient backdrop
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#0f172a');
-      grad.addColorStop(1, ch.accent);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (chIdx === 0) drawScene1_World3D(lt);
+      else if (chIdx === 1) drawScene2_SixGames(lt);
+      else if (chIdx === 2) drawScene3_PetAndQuests(lt);
+      else if (chIdx === 3) drawScene4_RadarAndWA(lt);
+      else drawScene5_GeminiAndEbook(lt);
 
-      // Decorative orbiting rings
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(200, 115, 65 + Math.sin(t * 2.5) * 6, 0, Math.PI * 2);
-      ctx.stroke();
+      // Sleek Top Chapter Badge & Progress Bar
+      ctx.fillStyle = 'rgba(11, 16, 38, 0.82)';
+      ctx.beginPath(); ctx.roundRect(12, 12, 168, 24, 12); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('🎬 ' + ch.badge, 22, 27);
 
-      // Badge
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
-      ctx.fillRect(16, 14, 175, 24);
-      ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 11px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('🎬 VIDEO PANDUAN RESMI', 24, 30);
-
-      // Center animated icon
-      const bob = Math.sin(t * 4) * 6;
-      ctx.font = '46px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(ch.icon, 200, 102 + bob);
-
-      // Chapter Title
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 16px sans-serif';
-      ctx.fillText(ch.title, 200, 168);
-
-      // Chapter progress bar inside video
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.fillRect(60, 194, 280, 6);
-      ctx.fillStyle = '#fde047';
-      ctx.fillRect(60, 194, 280 * localProgress, 6);
+      // Play overlay hint when paused at start
+      if (!playing && t === 0) {
+        ctx.fillStyle = 'rgba(7, 11, 26, 0.45)';
+        ctx.fillRect(0, 0, 400, 275);
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.95)';
+        ctx.beginPath(); ctx.arc(200, 138, 30, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath(); ctx.moveTo(192, 124); ctx.lineTo(218, 138); ctx.lineTo(192, 152); ctx.closePath(); ctx.fill();
+      }
 
       // Subtle Official Shaqila Library Watermark (bottom-right corner)
       ctx.save();
-      ctx.globalAlpha = 0.65;
+      ctx.globalAlpha = 0.78;
       if (wmImg.complete && wmImg.naturalWidth > 0) {
-        ctx.drawImage(wmImg, 250, 207, 20, 14);
+        ctx.drawImage(wmImg, 250, 251, 20, 14);
       }
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 9px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Powered by Shaqila Library', 274, 214);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '600 9px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('Powered by Shaqila Library', 274, 258);
       ctx.restore();
 
-      subEl.textContent = ch.subtitle;
+      subEl.innerHTML = `<div style="color:#fde047;font-weight:800;margin-bottom:2px;">${ch.title}</div><div>${ch.subtitle}</div>`;
       timeEl.textContent = `${fmt(t)} / 00:${DURATION}`;
       seekEl.value = t.toFixed(1);
+      chBtns.forEach((b, i) => {
+        b.style.borderColor = i === chIdx ? '#fde047' : '';
+        b.style.color = i === chIdx ? '#fde047' : '';
+      });
 
-      if (playing && chIdx !== lastSpokenIdx) {
-        lastSpokenIdx = chIdx;
-        SoundFX.speak(ch.title + '. ' + ch.subtitle);
+      // Soft upbeat musical melody pulse & gentle chapter chime (ZERO robotic browser TTS!)
+      if (playing) {
+        if (chIdx !== lastChapterIdx) {
+          lastChapterIdx = chIdx;
+          SoundFX.star();
+        }
+        const beatIdx = Math.floor(t / 0.62);
+        if (beatIdx !== lastBeatIdx) {
+          lastBeatIdx = beatIdx;
+          if (typeof SoundFX.guideNote === 'function') SoundFX.guideNote(beatIdx);
+        }
       }
     }
 
@@ -5024,6 +5303,7 @@ window.VideoGuidePlayer = (() => {
         currentTime = DURATION;
         playing = false;
         playBtn.textContent = '▶ Putar Ulang';
+        SoundFX.fanfare();
         drawFrame(currentTime);
         return;
       }
@@ -5035,23 +5315,26 @@ window.VideoGuidePlayer = (() => {
       SoundFX.click();
       if (currentTime >= DURATION) {
         currentTime = 0;
-        lastSpokenIdx = -1;
+        lastChapterIdx = -1;
+        lastBeatIdx = -1;
       }
       playing = !playing;
-      playBtn.textContent = playing ? '⏸ Jeda' : '▶ Putar Video';
+      playBtn.textContent = playing ? '⏸ Jeda' : '▶ Putar Demo';
       if (playing) {
         lastTs = null;
         rafId = requestAnimationFrame(tick);
       } else {
         cancelAnimationFrame(rafId);
-        SoundFX.stopSpeak();
       }
     }
 
+    canvas.addEventListener('click', togglePlay);
     playBtn.addEventListener('click', togglePlay);
     restartBtn.addEventListener('click', () => {
+      SoundFX.click();
       currentTime = 0;
-      lastSpokenIdx = -1;
+      lastChapterIdx = -1;
+      lastBeatIdx = -1;
       playing = true;
       lastTs = null;
       playBtn.textContent = '⏸ Jeda';
@@ -5061,15 +5344,18 @@ window.VideoGuidePlayer = (() => {
 
     seekEl.addEventListener('input', () => {
       currentTime = Number(seekEl.value);
-      lastSpokenIdx = -1;
+      lastChapterIdx = -1;
+      lastBeatIdx = -1;
       drawFrame(currentTime);
     });
 
-    container.querySelectorAll('.vg-ch').forEach((btn) => {
+    chBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
+        SoundFX.click();
         const ch = CHAPTERS[Number(btn.dataset.ch)];
         currentTime = ch.start + 0.05;
-        lastSpokenIdx = -1;
+        lastChapterIdx = -1;
+        lastBeatIdx = -1;
         drawFrame(currentTime);
         if (!playing) togglePlay();
       });
@@ -5080,7 +5366,6 @@ window.VideoGuidePlayer = (() => {
     return () => {
       playing = false;
       cancelAnimationFrame(rafId);
-      SoundFX.stopSpeak();
     };
   }
 
@@ -5907,24 +6192,24 @@ Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
     mainView.innerHTML = `
       <section class="glass-card p-4 space-y-3">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Video Panduan Interaktif</span>
-          <h1 class="text-base font-bold text-white">🎬 Cara Menggunakan BintangCilik</h1>
-          <p class="text-xs text-slate-300 mt-0.5">Tonton panduan singkat 45 detik ini agar Orang Tua & Anak mendapatkan hasil maksimal dalam 21 hari.</p>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Demo Animasi Gameplay Live</span>
+          <h1 class="text-base font-bold text-white">🎬 Cara Menggunakan BintangCilik 3D</h1>
+          <p class="text-xs text-slate-300 mt-0.5">Tonton demo animasi 50 detik ini (dengan musik lembut, tanpa suara robot) untuk melihat langsung cara main 3D &amp; fitur Orang Tua!</p>
         </div>
         <div id="videoPlayerMount"></div>
       </section>
 
       <section class="glass-card p-4 space-y-2.5 text-xs text-slate-300">
-        <h2 class="text-sm font-bold text-white">📌 Ringkasan Rutinitas 10 Menit/Hari</h2>
+        <h2 class="text-sm font-bold text-white">📌 Ringkasan Rutinitas 10 Menit/Hari (30 Hari)</h2>
         <div class="space-y-2">
           <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/10">
-            <strong>Menit 1–6 (Anak Bermain):</strong> Selesaikan 1 misi di Peta Pulau bersama Naga Cio.
+            <strong>Menit 1–6 (Dunia 3D &amp; 6 Game Aksi):</strong> Geser layar putar kamera 360°, jalan pakai joystick, lalu pilih game di tombol <strong>🎮 6 Game</strong> (tiap game ada Latihan 1× dulu!).
           </div>
           <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/10">
-            <strong>Menit 7–8 (Misi Rumah):</strong> Pilih 1 Misi Dunia Nyata yang disepakati bersama hari ini.
+            <strong>Menit 7–8 (Misi Rumah &amp; Naga Cio):</strong> Setujui 1 Misi Dunia Nyata agar anak dapat bintang untuk mendandani Naga Cio 3D.
           </div>
           <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/10">
-            <strong>Menit 9–10 (Orang Tua):</strong> Cek Dashboard 360° & konsultasi ke Gemini AI bila butuh kalimat pengasuhan spesifik.
+            <strong>Menit 9–10 (Dashboard Orang Tua • PIN 1234):</strong> Cek Radar 360°, kirim rapor ke <strong>WhatsApp</strong>, atau klik tombol kuning untuk copy-paste langsung ke <strong>Aplikasi Gemini</strong>!
           </div>
         </div>
       </section>
