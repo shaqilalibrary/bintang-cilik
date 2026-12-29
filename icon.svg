@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="50%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="dragon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Sparkles -->
+  <circle cx="110" cy="120" r="8" fill="#fef08a" opacity="0.85"/>
+  <circle cx="408" cy="105" r="10" fill="#fef08a" opacity="0.9"/>
+  <circle cx="425" cy="210" r="6" fill="#bae6fd" opacity="0.8"/>
+  <circle cx="95" cy="255" r="6" fill="#bae6fd" opacity="0.7"/>
+  <!-- Star Crown -->
+  <polygon points="256,64 274,114 328,114 284,146 300,196 256,166 212,196 228,146 184,114 238,114" fill="url(#gold)"/>
+  <!-- Dragon Ears/Horns -->
+  <polygon points="168,238 124,162 204,205" fill="#fbbf24"/>
+  <polygon points="344,238 388,162 308,205" fill="#fbbf24"/>
+  <!-- Dragon Body/Head -->
+  <ellipse cx="256" cy="316" rx="122" ry="110" fill="url(#dragon)"/>
+  <ellipse cx="256" cy="348" rx="74" ry="58" fill="#ecfdf5"/>
+  <!-- Cheeks -->
+  <ellipse cx="176" cy="318" rx="18" ry="11" fill="#fb7185" opacity="0.45"/>
+  <ellipse cx="336" cy="318" rx="18" ry="11" fill="#fb7185" opacity="0.45"/>
+  <!-- Eyes -->
+  <circle cx="208" cy="285" r="20" fill="#0f172a"/>
+  <circle cx="304" cy="285" r="20" fill="#0f172a"/>
+  <circle cx="214" cy="278" r="7" fill="#ffffff"/>
+  <circle cx="310" cy="278" r="7" fill="#ffffff"/>
+  <!-- Happy Smile -->
+  <path d="M 222 332 Q 256 364 290 332" stroke="#064e3b" stroke-width="11" fill="none" stroke-linecap="round"/>
+</svg>

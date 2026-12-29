@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>BintangCilik by Shaqila Library — Game Karakter Anak & AI Orang Tua</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+/* =========================================================
+   BintangCilik — Luxury Storybook Game & Parent AI Styles
+   ========================================================= */
+:root {
+  --bg-deep: #0b1026;
+  --bg-mid: #161d42;
+  --bg-card: rgba(26, 34, 72, 0.88);
+  --bg-glass: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.14);
+  --gold: #fbbf24;
+  --gold-bright: #fef08a;
+  --emerald: #10b981;
+  --sky: #38bdf8;
+  --violet: #8b5cf6;
+  --rose: #fb7185;
+  --text-main: #f8fafc;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --shadow-glow: 0 12px 35px rgba(79, 70, 229, 0.28);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 20% 0%, #242362 0%, #0e1430 55%, #070b1a 100%);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Twinkling Background Stars */
+.starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, rgba(254, 240, 138, 0.7), transparent),
+    radial-gradient(2px 2px at 80% 14%, rgba(186, 230, 253, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 45% 32%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(2px 2px at 72% 65%, rgba(254, 240, 138, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 22% 78%, rgba(167, 243, 208, 0.5), transparent),
+    radial-gradient(2px 2px at 90% 85%, rgba(196, 181, 253, 0.6), transparent);
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+.animate-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* App Container: centered mobile-app showcase on desktop, full width on phone */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(22, 29, 66, 0.72) 0%, rgba(11, 16, 38, 0.92) 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Luxury Glass Cards */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+/* Tactile 3D Game Buttons */
+.btn-gold {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: #1e1b4b;
+  font-weight: 800;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 5px 0 #b45309, 0 10px 22px rgba(245, 158, 11, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+.btn-gold:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b45309, 0 4px 10px rgba(245, 158, 11, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 60%, #7c3aed 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 #312e81, 0 10px 22px rgba(79, 70, 229, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #312e81;
+}
+
+.btn-emerald {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  color: #022c22;
+  font-weight: 800;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 5px 0 #047857, 0 8px 20px rgba(16, 185, 129, 0.3);
+  transition: transform 0.12s ease;
+  cursor: pointer;
+}
+.btn-emerald:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #047857;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Header */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(13, 19, 44, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Main Scroll Area */
+.main-content {
+  flex: 1;
+  padding: 16px 16px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Bottom Dock Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 30;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(11, 16, 38, 0.94);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border-radius: 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.nav-item .nav-icon {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(14, 165, 233, 0.2));
+  color: #ffffff;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+}
+
+.nav-item.active .nav-icon {
+  transform: translateY(-2px) scale(1.08);
+}
+
+/* Island Campaign Path */
+.island-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.island-calm { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
+.island-indep { background: linear-gradient(135deg, #10b981 0%, #047857 100%); }
+.island-grit { background: linear-gradient(135deg, #f59e0b 0%, #dc2626 100%); }
+.island-master { background: linear-gradient(135deg, #8b5cf6 0%, #db2777 100%); }
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.mission-node {
+  position: relative;
+  padding: 12px 8px;
+  border-radius: 18px;
+  text-align: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.72);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mission-node:hover:not(.locked) {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.mission-node.current {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.22), rgba(79, 70, 229, 0.35));
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+}
+
+.mission-node.completed {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(6, 78, 59, 0.38);
+}
+
+.mission-node.locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Game Canvas Frame */
+.game-canvas-wrap {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: #090e24;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Memory Bridge Stones */
+.crystal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.crystal-btn {
+  height: 96px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  font-size: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  color: #fff;
+  font-weight: 700;
+}
+
+.crystal-btn.lit {
+  transform: scale(1.06);
+  filter: brightness(1.45);
+  box-shadow: 0 0 30px currentColor;
+  border-color: #ffffff;
+}
+
+/* Empathy Town Cards */
+.villager-stage {
+  background: linear-gradient(180deg, #172554 0%, #1e1b4b 100%);
+  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tool-tile {
+  padding: 14px 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: rgba(251, 191, 36, 0.14);
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 8, 22, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #131b3d;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+  animation: popIn 0.25s ease;
+}
+
+/* Form Controls */
+.input-dark {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+.input-dark:focus {
+  border-color: var(--gold);
+}
+
+.hidden { display: none !important; }
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 99px; }
+
+</style>
+</head>
+<body>
+  <div class="starfield"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="./icon.svg" alt="BintangCilik" class="w-9 h-9 rounded-xl shadow-md shrink-0" />
+        <div class="min-w-0">
+          <div class="font-display font-bold text-sm leading-tight truncate text-white">
+            BintangCilik <span class="text-[10px] font-sans font-semibold text-amber-300">by Shaqila Library</span>
+          </div>
+          <div id="hdrChildInfo" class="text-[11px] text-slate-300 truncate">Bimo • 6–8 Tahun</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="glass-pill px-2.5 py-1 text-xs font-extrabold text-amber-300 flex items-center gap-1">
+          <span>⭐</span><span id="hdrStars">40</span>
+        </div>
+        <button id="btnMute" title="Suara" class="btn-ghost w-8 h-8 flex items-center justify-center text-sm">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="mainView" class="main-content"></main>
+
+    <!-- Bottom Navigation Dock -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="map">
+        <span class="nav-icon">🏝️</span>
+        <span>Peta</span>
+      </button>
+      <button class="nav-item" data-tab="pet">
+        <span class="nav-icon">🐉</span>
+        <span>Naga Cio</span>
+      </button>
+      <button class="nav-item" data-tab="quests">
+        <span class="nav-icon">🏠</span>
+        <span>Misi Rumah</span>
+      </button>
+      <button class="nav-item" data-tab="guide">
+        <span class="nav-icon">🎬</span>
+        <span>Panduan</span>
+      </button>
+      <button class="nav-item" data-tab="parent">
+        <span class="nav-icon">📊</span>
+        <span>Orang Tua</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Global Modal Root -->
+  <div id="modalRoot" class="hidden"></div>
+  <!-- Toast Root -->
+  <div id="toastRoot" class="hidden"></div>
+
+  <script>
+// === js/audio.js ===
+/* =========================================================
+   BintangCilik Audio & Indonesian Narration Engine
+   Zero external audio files needed — 100% Web Audio API
+   ========================================================= */
+window.SoundFX = (() => {
+  let ctx = null;
+  let muted = false;
+  let voiceEnabled = true;
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function playTone(freq, duration = 0.14, type = 'sine', volume = 0.18, delay = 0) {
+    if (muted) return;
+    const c = ensureCtx();
+    if (!c) return;
+    const now = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  return {
+    isMuted: () => muted,
+    setMuted: (val) => {
+      muted = !!val;
+      if (muted && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    },
+    setVoice: (val) => { voiceEnabled = !!val; },
+    isVoiceEnabled: () => voiceEnabled,
+
+    click() {
+      playTone(520, 0.07, 'triangle', 0.12);
+    },
+    star() {
+      playTone(659.25, 0.12, 'sine', 0.16, 0);
+      playTone(880, 0.16, 'triangle', 0.16, 0.07);
+    },
+    megaStar() {
+      playTone(587.33, 0.1, 'sine', 0.16, 0);
+      playTone(783.99, 0.12, 'sine', 0.16, 0.06);
+      playTone(1046.5, 0.22, 'triangle', 0.18, 0.12);
+    },
+    bump() {
+      playTone(170, 0.22, 'sawtooth', 0.12, 0);
+      playTone(130, 0.25, 'triangle', 0.12, 0.08);
+    },
+    calmSuccess() {
+      playTone(523.25, 0.22, 'sine', 0.15, 0);
+      playTone(659.25, 0.25, 'sine', 0.15, 0.12);
+      playTone(783.99, 0.35, 'sine', 0.16, 0.24);
+    },
+    crystal(idx) {
+      const notes = [392.0, 493.88, 587.33, 783.99];
+      playTone(notes[idx % notes.length], 0.28, 'sine', 0.2, 0);
+    },
+    fanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+        playTone(n, 0.24, 'triangle', 0.18, i * 0.11);
+      });
+    },
+    speak(text) {
+      if (muted || !voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'id-ID';
+        u.rate = 0.98;
+        u.pitch = 1.12;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    },
+    stopSpeak() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+  };
+})();
+
+
+// === js/data.js ===
+/* =========================================================
+   BintangCilik by Shaqila Library — Game Campaign, Pet Shop,
+   Age Profiles, Real-Life Quests & Bonus Ebook Content
+   ========================================================= */
+window.AppData = {
+  brand: {
+    appName: 'BintangCilik',
+    publisher: 'Shaqila Library',
+    tagline: 'Dunia Petualangan Karakter Anak & Analisa AI Orang Tua'
+  },
+
+  ageProfiles: {
+    '3-5': {
+      label: '3–5 Tahun (PAUD / TK)',
+      badge: 'Mode Balita Pintar',
+      voiceAuto: true,
+      starSpeed: 1.9,
+      cloudRatio: 0.22,
+      balloonSpeed: 1.6,
+      memoryLen: 2,
+      empathyTime: 40
+    },
+    '6-8': {
+      label: '6–8 Tahun (SD Kelas 1–3)',
+      badge: 'Mode Penjelajah',
+      voiceAuto: false,
+      starSpeed: 2.8,
+      cloudRatio: 0.34,
+      balloonSpeed: 2.3,
+      memoryLen: 3,
+      empathyTime: 32
+    },
+    '9-12': {
+      label: '9–12 Tahun (SD Kelas 4–6)',
+      badge: 'Mode Master Pahlawan',
+      voiceAuto: false,
+      starSpeed: 3.9,
+      cloudRatio: 0.42,
+      balloonSpeed: 3.1,
+      memoryLen: 5,
+      empathyTime: 25
+    }
+  },
+
+  islands: [
+    {
+      id: 'calm',
+      name: 'Pulau Tenang',
+      subtitle: 'Melatih kesabaran, fokus & kontrol emosi',
+      themeClass: 'island-calm',
+      icon: '🏝️',
+      days: [
+        { day: 1, title: 'Langit Bintang Pertama', game: 'starCatcher', icon: '⭐', reward: 15, trait: 'Fokus' },
+        { day: 2, title: 'Lentera Napas Naga', game: 'calmBalloon', icon: '🎈', reward: 15, trait: 'Emosi' },
+        { day: 3, title: 'Batu Kristal Ajaib', game: 'memoryBridge', icon: '💎', reward: 20, trait: 'Memori', chest: true },
+        { day: 4, title: 'Bantu Kelinci Hujan', game: 'empathyTown', icon: '🐰', reward: 20, trait: 'Empati' },
+        { day: 5, title: 'Badai Bintang Emas', game: 'starCatcher', icon: '🌟', reward: 25, trait: 'Tangguh' }
+      ]
+    },
+    {
+      id: 'indep',
+      name: 'Hutan Mandiri',
+      subtitle: 'Membangun inisiatif, keberanian & kepedulian',
+      themeClass: 'island-indep',
+      icon: '🌲',
+      days: [
+        { day: 6, title: 'Jembatan Sungai Pelangi', game: 'memoryBridge', icon: '🌈', reward: 20, trait: 'Logika', chest: true },
+        { day: 7, title: 'Desa Sahabat Rimba', game: 'empathyTown', icon: '🐻', reward: 20, trait: 'Sosial' },
+        { day: 8, title: 'Balon Angin Hutan', game: 'calmBalloon', icon: '🍃', reward: 25, trait: 'Sabar' },
+        { day: 9, title: 'Hujan Meteor Ceria', game: 'starCatcher', icon: '☄️', reward: 25, trait: 'Refleks', chest: true },
+        { day: 10, title: 'Kunci Gerbang Hutan', game: 'memoryBridge', icon: '🗝️', reward: 30, trait: 'Fokus' }
+      ]
+    },
+    {
+      id: 'grit',
+      name: 'Gunung Tangguh',
+      subtitle: 'Pantang menyerah saat ketemu tantangan sulit',
+      themeClass: 'island-grit',
+      icon: '⛰️',
+      days: [
+        { day: 11, title: 'Puncak Awan Petir', game: 'starCatcher', icon: '⚡', reward: 30, trait: 'Tangguh' },
+        { day: 12, title: 'Napas Api Tenang', game: 'calmBalloon', icon: '🔥', reward: 30, trait: 'Kontrol', chest: true },
+        { day: 13, title: 'Misi Kura-Kura Hilang', game: 'empathyTown', icon: '🐢', reward: 30, trait: 'Empati' },
+        { day: 14, title: 'Teka-Teki Gua Kristal', game: 'memoryBridge', icon: '🔮', reward: 35, trait: 'Analitis' },
+        { day: 15, title: 'Ujian Pahlawan Awan', game: 'starCatcher', icon: '🏆', reward: 40, trait: 'Grit', chest: true }
+      ]
+    },
+    {
+      id: 'master',
+      name: 'Kastil Tuntas',
+      subtitle: 'Menuntaskan misi dengan penuh tanggung jawab',
+      themeClass: 'island-master',
+      icon: '🏰',
+      days: [
+        { day: 16, title: 'Lentera Malam Kastil', game: 'calmBalloon', icon: '🏮', reward: 35, trait: 'Emosi' },
+        { day: 17, title: 'Pesta Warga Kastil', game: 'empathyTown', icon: '🎉', reward: 35, trait: 'Sosial' },
+        { day: 18, title: 'Kode Rahasia Raja', game: 'memoryBridge', icon: '👑', reward: 40, trait: 'Logika', chest: true },
+        { day: 19, title: 'Galaksi Bintang Raja', game: 'starCatcher', icon: '🌌', reward: 45, trait: 'Tangguh' },
+        { day: 20, title: 'Ritual Napas Juara', game: 'calmBalloon', icon: '✨', reward: 45, trait: 'Sabar' },
+        { day: 21, title: 'Mahkota Pahlawan Cilik', game: 'empathyTown', icon: '🎖️', reward: 100, trait: 'Tuntas', chest: true }
+      ]
+    }
+  ],
+
+  petEvolutions: [
+    { level: 1, title: 'Naga Bintang Bayi', body: '#34d399', belly: '#ecfdf5', horn: '#fbbf24' },
+    { level: 3, title: 'Naga Penjelajah Awan', body: '#38bdf8', belly: '#f0f9ff', horn: '#facc15' },
+    { level: 5, title: 'Naga Penjaga Kristal', body: '#a78bfa', belly: '#f5f3ff', horn: '#fde047' },
+    { level: 8, title: 'Naga Emas Legenda', body: '#fbbf24', belly: '#fefce8', horn: '#f43f5e' }
+  ],
+
+  shopItems: [
+    { id: 'crown', name: 'Mahkota Emas', icon: '👑', price: 35, desc: 'Mahkota berkilau untuk pahlawan!' },
+    { id: 'glasses', name: 'Kacamata Keren', icon: '🕶️', price: 25, desc: 'Bikin Naga Cio makin pintar!' },
+    { id: 'cape', name: 'Jubah Super', icon: '🦸', price: 45, desc: 'Jubah merah pahlawan pantang menyerah!' },
+    { id: 'hat', name: 'Topi Penyihir', icon: '🧙', price: 40, desc: 'Topi ajaib penjelajah bintang!' },
+    { id: 'halo', name: 'Aura Bintang', icon: '✨', price: 60, desc: 'Cahaya galaksi di sekitar Naga Cio!' }
+  ],
+
+  realLifeQuests: [
+    { id: 'q1', title: 'Bereskan mainan sendiri setelah bermain', reward: 20, trait: 'Kemandirian', tip: 'Hindari memaksa. Katakan: "Yuk balapan 2 menit masukkan balok ke kotak!"' },
+    { id: 'q2', title: 'Taruh sepatu atau sandal di rak tanpa disuruh', reward: 15, trait: 'Tanggung Jawab', tip: 'Berikan pujian spesifik: "Mama bangga kamu ingat taruh sepatu rapi sendiri."' },
+    { id: 'q3', title: 'Tarik napas 3 kali saat merasa kesal hari ini', reward: 25, trait: 'Regulasi Emosi', tip: 'Ajak anak menirukan Game Balon Naga saat mulai merengek.' },
+    { id: 'q4', title: 'Coba lagi minimal 2 kali saat kesulitan mengerjakan sesuatu', reward: 25, trait: 'Ketangguhan', tip: 'Saat anak bilang "nggak bisa", tambahkan kata "BELUM bisa, yuk coba langkah pertama."' },
+    { id: 'q5', title: 'Ucapkan Terima Kasih & Tolong dengan lembut hari ini', reward: 20, trait: 'Empati', tip: 'Orang tua memberi contoh terlebih dulu saat meminta bantuan kecil.' },
+    { id: 'q6', title: 'Siapkan botol minum atau tas sendiri untuk besok', reward: 20, trait: 'Kemandirian', tip: 'Biarkan anak memilih warna botol atau posisi barangnya sendiri.' },
+    { id: 'q7', title: 'Berbagi camilan atau mainan dengan saudara/teman', reward: 25, trait: 'Sosial', tip: 'Apresiasi ekspresi senang teman yang dibantu agar empatinya tumbuh.' }
+  ],
+
+  bonusEbook: {
+    title: 'Ebook Bonus Eksklusif: 21 Hari Membentuk Anak Bermental Baja',
+    author: 'Tim Edukasi Shaqila Library',
+    chapters: [
+      {
+        id: 'bab1',
+        title: 'Bab 1: Kenapa Anak Gampang Menyerah & Manja?',
+        summary: 'Memahami bahwa sikap manja bukan sifat permanen, melainkan strategi anak mencari rasa aman.',
+        content: [
+          'Banyak orang tua mengira anak yang mudah menangis atau langsung bilang "aku nggak bisa" berarti kurang percaya diri sejak lahir. Padahal, menurut psikologi perkembangan, itu adalah respons alami otak anak saat menghadapi stres tanpa punya "peta langkah kecil".',
+          'Kesalahan paling umum ada di dua kutub: (1) Terlalu cepat membantu sehingga anak tidak pernah merasakan sensasi berhasil sendiri, atau (2) Langsung membentak sehingga otak emosional anak terkunci ketakutan.',
+          'Solusinya adalah Pendekatan Misi Kecil (Micro-Wins): pecah tantangan jadi langkah 2 menit, rayakan usahanya bukan hanya hasilnya, dan gunakan game BintangCilik sebagai latihan simulasi yang aman.'
+        ]
+      },
+      {
+        id: 'bab2',
+        title: 'Bab 2: 4 Pilar Sirkuit Mental Pahlawan',
+        summary: 'Panduan 21 hari menyelaraskan Pulau Tenang, Hutan Mandiri, Gunung Tangguh, dan Kastil Tuntas.',
+        content: [
+          '1. Sirkuit Tenang (Hari 1–5): Anak belajar mengenali tanda marah/kecewa sebelum meledak. Game "Lentera Napas Naga" melatih jeda 3–5 detik antara emosi dan reaksi.',
+          '2. Sirkuit Mandiri (Hari 6–10): Anak mulai mengambil alih tugas kecil sesuai usia tanpa menunggu diteriaki. Padukan dengan Misi Dunia Nyata di aplikasi.',
+          '3. Sirkuit Tangguh (Hari 11–15): Mengubah kalimat "aku gagal" menjadi "otakku sedang latihan jadi lebih kuat". Saat kalah di game Tangkap Bintang, dorong anak menekan tombol Coba Lagi dengan tersenyum.',
+          '4. Sirkuit Tuntas (Hari 16–21): Melatih kebiasaan menyelesaikan apa yang sudah dimulai hingga akhir.'
+        ]
+      },
+      {
+        id: 'bab3',
+        title: 'Bab 3: 15 Kalimat Ajaib Pengganti Bentakan',
+        summary: 'Skrip siap ucap untuk situasi harian yang paling sering memicu emosi orang tua.',
+        content: [
+          '• Saat anak bilang "Susah, aku nggak bisa!": ❌ "Gitu aja nggak bisa!" → ✅ "Kelihatannya menantang ya. Bagian mana dulu yang mau kita coba bareng?"',
+          '• Saat anak marah kalah main: ❌ "Cuma game aja nangis!" → ✅ "Kesal ya tadi kena awan petir? Wajar kok. Yuk tarik napas naga dulu, kalau sudah lega kita coba lagi."',
+          '• Saat anak malas bereskan mainan: ❌ "Awas ya kalau nggak diberesin dibuang!" → ✅ "Naga Cio lagi nunggu bintang dari misi beres-beres nih. Mau mulai dari balok biru atau mobil dulu?"',
+          '• Saat anak menolak berhenti main HP: ❌ "Sini HP-nya! Main terus!" → ✅ "Misi Naga Cio hari ini sudah selesai dan dia mau tidur. Yuk kita ucapkan dadah ke Naga Cio sampai besok!"',
+          '• Saat anak iri pada adik/teman: ❌ "Kamu kan kakak, harus ngalah!" → ✅ "Kamu lagi pengen main itu juga ya? Yuk kita pakai timer 5 menit supaya gantian adil."'
+        ]
+      },
+      {
+        id: 'bab4',
+        title: 'Bab 4: Membaca Gaya Belajar & Potensi Bakat Anak',
+        summary: 'Cara mengartikan grafik 6 dimensi di Dashboard Orang Tua untuk memilih kegiatan yang tepat.',
+        content: [
+          '• Dominan Kinestetik-Aktif (Skor tinggi di Tangkap Bintang): Anak belajar paling cepat lewat gerak, eksperimen, olahraga, atau praktik langsung.',
+          '• Dominan Logis-Analitis (Skor tinggi di Jembatan Kristal): Anak menyukai pola, susunan, angka, lego, robotik, atau permainan strategi.',
+          '• Dominan Empati-Sosial (Skor tinggi di Kota Sahabat): Anak peka terhadap perasaan orang lain, berbakat dalam komunikasi, bercerita, leadership, dan kerja tim.',
+          '• Dominan Regulasi & Artistik (Skor tinggi di Balon Naga): Anak punya kepekaan ritme, kesabaran detail, cocok dengan musik, menggambar, dan kerajinan.'
+        ]
+      }
+    ]
+  }
+};
+
+
+// === js/games/starCatcher.js ===
+/* =========================================================
+   MINI-GAME 1: TANGKAP BINTANG LANGIT (60fps HTML5 Canvas)
+   Measures: Focus, Reaction Speed, Impulse Control & Grit
+   ========================================================= */
+window.StarCatcherGame = (() => {
+  let rafId = null;
+  let running = false;
+
+  function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
+    let score = 0;
+    let targetScore = ageProfile.starSpeed < 2.2 ? 8 : (ageProfile.starSpeed < 3.2 ? 12 : 16);
+    let lives = 3;
+    let combo = 0;
+    let retries = 0;
+    let caught = 0;
+    let cloudsHit = 0;
+    let moveDir = 0;
+    let playerX = 180;
+    let items = [];
+    let particles = [];
+    let spawnTick = 0;
+
+    container.innerHTML = `
+      <div class="space-y-3 animate-pop">
+        <div class="flex items-center justify-between text-xs px-1">
+          <div class="glass-pill px-3 py-1 font-bold">⭐ <span id="scScore">0</span> / ${targetScore}</div>
+          <div class="glass-pill px-3 py-1 font-bold" id="scLives">❤️❤️❤️</div>
+          <div class="glass-pill px-3 py-1 font-bold text-amber-300" id="scCombo">Combo x0</div>
+        </div>
+
+        <div class="game-canvas-wrap">
+          <canvas id="scCanvas" width="360" height="350" class="w-full block touch-none cursor-pointer"></canvas>
+          <div id="scOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-slate-950/88 space-y-3">
+            <div class="text-5xl animate-float">🐉⭐</div>
+            <h3 id="scOvTitle" class="text-lg font-bold text-amber-300">${mission.title}</h3>
+            <p id="scOvDesc" class="text-xs text-slate-300 leading-relaxed max-w-xs">
+              Geser Naga Cio untuk menangkap <strong>${targetScore} Bintang ⭐</strong> dan hindari <strong>Awan Petir ⛈️</strong>!
+            </p>
+            <button id="scStartBtn" class="btn-gold px-6 py-3 text-sm">▶ Mulai Petualangan!</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button id="scLeft" class="btn-ghost py-3.5 text-sm font-bold select-none">◀ Geser Kiri</button>
+          <button id="scRight" class="btn-ghost py-3.5 text-sm font-bold select-none">Geser Kanan ▶</button>
+        </div>
+        <p class="text-[11px] text-center text-slate-400">Tips: Bisa geser langsung pakai jari/mouse di layar langit!</p>
+      </div>
+    `;
+
+    const canvas = container.querySelector('#scCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = container.querySelector('#scOverlay');
+    const startBtn = container.querySelector('#scStartBtn');
+    const leftBtn = container.querySelector('#scLeft');
+    const rightBtn = container.querySelector('#scRight');
+
+    function setDir(d) { moveDir = d; }
+    leftBtn.addEventListener('pointerdown', () => setDir(-1));
+    leftBtn.addEventListener('pointerup', () => setDir(0));
+    leftBtn.addEventListener('pointerleave', () => setDir(0));
+    rightBtn.addEventListener('pointerdown', () => setDir(1));
+    rightBtn.addEventListener('pointerup', () => setDir(0));
+    rightBtn.addEventListener('pointerleave', () => setDir(0));
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!running) return;
+      const r = canvas.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width) * canvas.width;
+      playerX = Math.max(28, Math.min(canvas.width - 28, nx));
+    });
+
+    function keyHandler(e) {
+      if (!running) return;
+      if (e.key === 'ArrowLeft') moveDir = -1;
+      if (e.key === 'ArrowRight') moveDir = 1;
+    }
+    function keyUpHandler(e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') moveDir = 0;
+    }
+    window.addEventListener('keydown', keyHandler);
+    window.addEventListener('keyup', keyUpHandler);
+
+    function burst(x, y, color) {
+      for (let i = 0; i < 10; i++) {
+        const ang = (Math.PI * 2 * i) / 10;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * (1.8 + Math.random() * 2.4),
+          vy: Math.sin(ang) * (1.8 + Math.random() * 2.4),
+          life: 24,
+          color
+        });
+      }
+    }
+
+    function start() {
+      SoundFX.click();
+      if (lives <= 0) {
+        retries++;
+        onTelemetry({ retries: 1 });
+      }
+      score = 0;
+      lives = 3;
+      combo = 0;
+      items = [];
+      particles = [];
+      playerX = 180;
+      running = true;
+      updateHud();
+      overlay.classList.add('hidden');
+      if (ageProfile.voiceAuto) {
+        SoundFX.speak('Ayo tangkap bintang emas dan hindari awan petir!');
+      }
+      loop();
+    }
+
+    function updateHud() {
+      const scEl = container.querySelector('#scScore');
+      const lvEl = container.querySelector('#scLives');
+      const cbEl = container.querySelector('#scCombo');
+      if (scEl) scEl.textContent = score;
+      if (lvEl) lvEl.textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
+      if (cbEl) cbEl.textContent = `Combo x${combo}`;
+    }
+
+    function finish(won) {
+      running = false;
+      cancelAnimationFrame(rafId);
+      onTelemetry({
+        starsCaught: caught,
+        cloudsHit,
+        maxCombo: combo
+      });
+      caught = 0;
+      cloudsHit = 0;
+
+      if (won) {
+        SoundFX.fanfare();
+        if (ageProfile.voiceAuto) SoundFX.speak('Hore! Kamu berhasil menyelesaikan misi bintang!');
+        onComplete({
+          starsEarned: mission.reward,
+          summary: `Berhasil menangkap ${targetScore} bintang (Combo terbaik x${combo})!`
+        });
+      } else {
+        SoundFX.bump();
+        container.querySelector('#scOvTitle').textContent = 'Hebat Sudah Berusaha!';
+        container.querySelector('#scOvDesc').innerHTML =
+          `Kamu sudah dapat <strong>${score} bintang</strong>! Pahlawan tangguh selalu berani mencoba lagi. Yuk coba sekali lagi!`;
+        startBtn.textContent = '💪 Coba Lagi!';
+        overlay.classList.remove('hidden');
+      }
+    }
+
+    function loop() {
+      if (!running) return;
+      playerX += moveDir * 6.5;
+      playerX = Math.max(28, Math.min(canvas.width - 28, playerX));
+
+      spawnTick++;
+      const spawnInterval = ageProfile.starSpeed > 3.2 ? 26 : 34;
+      if (spawnTick >= spawnInterval) {
+        spawnTick = 0;
+        const roll = Math.random();
+        const type = roll < ageProfile.cloudRatio ? 'cloud' : (roll > 0.88 ? 'mega' : 'star');
+        items.push({
+          x: 28 + Math.random() * (canvas.width - 56),
+          y: -18,
+          speed: ageProfile.starSpeed + Math.random() * 1.4,
+          type
+        });
+      }
+
+      // Draw Night Sky Gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle moon & ground glow
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.12)';
+      ctx.beginPath();
+      ctx.arc(305, 52, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Player aura & dragon
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.18)';
+      ctx.beginPath();
+      ctx.arc(playerX, canvas.height - 34, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '38px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🐉', playerX, canvas.height - 34);
+
+      // Items
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.speed;
+        ctx.font = it.type === 'mega' ? '30px sans-serif' : '26px sans-serif';
+        ctx.fillText(it.type === 'cloud' ? '⛈️' : (it.type === 'mega' ? '🌈' : '⭐'), it.x, it.y);
+
+        if (Math.abs(it.x - playerX) < 32 && Math.abs(it.y - (canvas.height - 34)) < 30) {
+          if (it.type === 'cloud') {
+            lives--;
+            combo = 0;
+            cloudsHit++;
+            SoundFX.bump();
+            burst(it.x, it.y, '#fb7185');
+          } else {
+            const pts = it.type === 'mega' ? 2 : 1;
+            score += pts;
+            caught += pts;
+            combo++;
+            if (it.type === 'mega') SoundFX.megaStar();
+            else SoundFX.star();
+            burst(it.x, it.y, '#fde047');
+          }
+          items.splice(i, 1);
+          updateHud();
+          if (score >= targetScore) { finish(true); return; }
+          if (lives <= 0) { finish(false); return; }
+          continue;
+        }
+        if (it.y > canvas.height + 24) items.splice(i, 1);
+      }
+
+      // Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / 24);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      rafId = requestAnimationFrame(loop);
+    }
+
+    startBtn.addEventListener('click', start);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', keyHandler);
+      window.removeEventListener('keyup', keyUpHandler);
+    };
+  }
+
+  return { mount };
+})();
+
+
+// === js/games/calmBalloon.js ===
+/* =========================================================
+   MINI-GAME 2: LENTERA NAPAS NAGA (Emotion & Impulse Control)
+   Hold calmly until dragon lantern hits the glowing emerald ring!
+   ========================================================= */
+window.CalmBalloonGame = (() => {
+  let rafId = null;
+
+  function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
+    let roundsDone = 0;
+    const targetRounds = 3;
+    let holding = false;
+    let radius = 26;
+    let floatingLanterns = [];
+    let feedback = 'Tahan tombol di bawah pelan-pelan sampai masuk cincin hijau!';
+    let feedbackColor = '#cbd5e1';
+
+    container.innerHTML = `
+      <div class="space-y-3 animate-pop">
+        <div class="flex items-center justify-between text-xs px-1">
+          <div class="glass-pill px-3 py-1 font-bold">🏮 Lentera Terbang: <span id="cbCount">0</span> / ${targetRounds}</div>
+          <div class="glass-pill px-3 py-1 text-emerald-300 font-semibold">${mission.title}</div>
+        </div>
+
+        <div class="game-canvas-wrap">
+          <canvas id="cbCanvas" width="360" height="310" class="w-full block"></canvas>
+        </div>
+
+        <div id="cbMsg" class="text-xs font-semibold text-center min-h-[34px] px-2 flex items-center justify-center" style="color:${feedbackColor}">
+          ${feedback}
+        </div>
+
+        <button id="cbHoldBtn" class="btn-emerald w-full py-4 text-base select-none touch-none">
+          🌬️ TAHAN PELAN — TIUP LENTERA
+        </button>
+      </div>
+    `;
+
+    const canvas = container.querySelector('#cbCanvas');
+    const ctx = canvas.getContext('2d');
+    const holdBtn = container.querySelector('#cbHoldBtn');
+    const msgEl = container.querySelector('#cbMsg');
+    const countEl = container.querySelector('#cbCount');
+
+    const minZone = 62;
+    const maxZone = 82;
+    const burstLimit = 98;
+
+    function setMsg(text, color) {
+      feedback = text;
+      feedbackColor = color;
+      if (msgEl) {
+        msgEl.textContent = text;
+        msgEl.style.color = color;
+      }
+    }
+
+    function startHold(e) {
+      if (e) e.preventDefault();
+      if (holding || roundsDone >= targetRounds) return;
+      holding = true;
+      radius = 26;
+      SoundFX.click();
+      setMsg('Tarik napas pelan... tunggu masuk cincin hijau lalu lepas!', '#fde047');
+    }
+
+    function releaseHold(burst = false) {
+      if (!holding) return;
+      holding = false;
+
+      if (burst) {
+        SoundFX.bump();
+        onTelemetry({ breathBurst: 1 });
+        setMsg('💥 Wah kebesaran sampai meletus! Yuk lebih santai lepas di cincin hijau!', '#fb7185');
+      } else if (radius >= minZone && radius <= maxZone) {
+        roundsDone++;
+        SoundFX.calmSuccess();
+        onTelemetry({ breathPerfect: 1 });
+        floatingLanterns.push({ x: 180, y: 165, r: radius * 0.45 });
+        countEl.textContent = roundsDone;
+        setMsg('🌟 PAS & TENANG SEKALI! Lentera terbang ke langit!', '#34d399');
+        if (roundsDone >= targetRounds) {
+          setTimeout(() => {
+            SoundFX.fanfare();
+            onComplete({
+              starsEarned: mission.reward,
+              summary: 'Berhasil menerbangkan 3 Lentera Tenang dengan kontrol napas yang hebat!'
+            });
+          }, 950);
+        }
+      } else {
+        SoundFX.bump();
+        onTelemetry({ breathRush: 1 });
+        setMsg('⚡ Masih terlalu cepat dilepas! Tahan sedikit lebih sabar ya!', '#fbbf24');
+      }
+      radius = 26;
+    }
+
+    holdBtn.addEventListener('pointerdown', startHold);
+    holdBtn.addEventListener('pointerup', () => releaseHold(false));
+    holdBtn.addEventListener('pointerleave', () => { if (holding) releaseHold(false); });
+    holdBtn.addEventListener('pointercancel', () => { if (holding) releaseHold(false); });
+
+    if (ageProfile.voiceAuto) {
+      SoundFX.speak('Tahan tombol pelan-pelan sampai balon pas di cincin hijau, lalu lepas!');
+    }
+
+    function draw() {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#0c1445');
+      grad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Floating lanterns
+      floatingLanterns.forEach((l) => {
+        l.y -= 1.3;
+        l.x += Math.sin(l.y * 0.04) * 0.7;
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.25)';
+        ctx.beginPath();
+        ctx.arc(l.x, l.y, l.r + 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🏮', l.x, l.y);
+      });
+
+      const cx = 180;
+      const cy = 165;
+
+      // Danger Burst Ring
+      ctx.strokeStyle = 'rgba(251, 113, 133, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, burstLimit, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Target Emerald Ring Band
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
+      ctx.lineWidth = maxZone - minZone;
+      ctx.beginPath();
+      ctx.arc(cx, cy, (minZone + maxZone) / 2, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Label inside ring
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ZONA HIJAU TENANG', cx, cy - maxZone - 12);
+
+      // Update radius while holding
+      if (holding) {
+        radius += ageProfile.balloonSpeed * 0.48;
+        if (radius >= burstLimit) {
+          releaseHold(true);
+        }
+      }
+
+      // Glowing Dragon Lantern Orb
+      const inZone = radius >= minZone && radius <= maxZone;
+      const orbGrad = ctx.createRadialGradient(cx, cy, 6, cx, cy, radius);
+      orbGrad.addColorStop(0, inZone ? '#fef08a' : '#bae6fd');
+      orbGrad.addColorStop(1, inZone ? '#10b981' : '#6366f1');
+      ctx.fillStyle = orbGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = `${Math.round(24 + radius * 0.25)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🐉', cx, cy);
+
+      rafId = requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    return () => cancelAnimationFrame(rafId);
+  }
+
+  return { mount };
+})();
+
+
+// === js/games/memoryBridge.js ===
+/* =========================================================
+   MINI-GAME 3: JEMBATAN KRISTAL AJAIB (Memory, Focus & Logic)
+   Watch the glowing musical crystals, then tap them in order
+   to build the bridge across the river for Naga Cio!
+   ========================================================= */
+window.MemoryBridgeGame = (() => {
+  const CRYSTALS = [
+    { id: 0, label: 'Safir', icon: '💧', bg: 'linear-gradient(135deg,#0284c7,#2563eb)', glow: '#38bdf8' },
+    { id: 1, label: 'Zamrud', icon: '🍀', bg: 'linear-gradient(135deg,#059669,#10b981)', glow: '#34d399' },
+    { id: 2, label: 'Mentari', icon: '☀️', bg: 'linear-gradient(135deg,#d97706,#f59e0b)', glow: '#fbbf24' },
+    { id: 3, label: 'Ametis', icon: '🔮', bg: 'linear-gradient(135deg,#7c3aed,#db2777)', glow: '#c084fc' }
+  ];
+
+  function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
+    let round = 1;
+    const totalRounds = 3;
+    let sequence = [];
+    let playerStep = 0;
+    let phase = 'idle'; // 'showing' | 'input' | 'done'
+    let timeouts = [];
+    let mistakes = 0;
+
+    container.innerHTML = `
+      <div class="space-y-4 animate-pop">
+        <div class="flex items-center justify-between text-xs px-1">
+          <div class="glass-pill px-3 py-1 font-bold">🌉 Jembatan: <span id="mbRound">1</span> / ${totalRounds}</div>
+          <div class="glass-pill px-3 py-1 text-sky-300 font-semibold">${mission.title}</div>
+        </div>
+
+        <!-- Visual River Progress -->
+        <div class="glass-card p-3 flex items-center justify-between text-xl relative overflow-hidden">
+          <span id="mbDragon" class="transition-all duration-500">🐉</span>
+          <div class="flex-1 mx-3 flex gap-1.5" id="mbSteps">
+            <div class="h-3 flex-1 rounded-full bg-slate-700" id="mbBar1"></div>
+            <div class="h-3 flex-1 rounded-full bg-slate-700" id="mbBar2"></div>
+            <div class="h-3 flex-1 rounded-full bg-slate-700" id="mbBar3"></div>
+          </div>
+          <span>🎁</span>
+        </div>
+
+        <div id="mbStatus" class="text-center text-xs font-bold text-amber-300 min-h-[22px]">
+          Tekan tombol di bawah untuk melihat urutan cahaya kristal!
+        </div>
+
+        <div class="crystal-grid">
+          ${CRYSTALS.map((c) => `
+            <button data-cid="${c.id}" class="crystal-btn" style="background:${c.bg}; color:${c.glow}">
+              <span>${c.icon}</span>
+              <span class="text-xs text-white/90">${c.label}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <button id="mbPlayBtn" class="btn-gold w-full py-3.5 text-sm">✨ Lihat Cahaya Kristal</button>
+      </div>
+    `;
+
+    const statusEl = container.querySelector('#mbStatus');
+    const roundEl = container.querySelector('#mbRound');
+    const playBtn = container.querySelector('#mbPlayBtn');
+    const btns = Array.from(container.querySelectorAll('.crystal-btn'));
+
+    function clearTimers() {
+      timeouts.forEach(clearTimeout);
+      timeouts = [];
+    }
+
+    function flashCrystal(idx, duration = 420) {
+      const btn = btns[idx];
+      if (!btn) return;
+      btn.classList.add('lit');
+      SoundFX.crystal(idx);
+      const t = setTimeout(() => btn.classList.remove('lit'), duration);
+      timeouts.push(t);
+    }
+
+    function startRound() {
+      clearTimers();
+      phase = 'showing';
+      playerStep = 0;
+      playBtn.classList.add('hidden');
+      const len = Math.min(6, ageProfile.memoryLen + round - 1);
+      sequence = Array.from({ length: len }, () => Math.floor(Math.random() * 4));
+      statusEl.textContent = `👀 Perhatikan baik-baik ${len} kristal yang menyala...`;
+      statusEl.style.color = '#fde047';
+
+      if (ageProfile.voiceAuto && round === 1) {
+        SoundFX.speak('Perhatikan urutan kristal yang menyala, lalu tekan yang sama ya!');
+      }
+
+      sequence.forEach((cid, i) => {
+        const t = setTimeout(() => flashCrystal(cid, 440), 550 + i * 700);
+        timeouts.push(t);
+      });
+
+      const readyT = setTimeout(() => {
+        phase = 'input';
+        statusEl.textContent = '👆 Giliranmu! Tekan kristal sesuai urutan tadi!';
+        statusEl.style.color = '#34d399';
+      }, 650 + sequence.length * 700);
+      timeouts.push(readyT);
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (phase !== 'input') return;
+        const cid = Number(btn.dataset.cid);
+        flashCrystal(cid, 250);
+
+        if (cid === sequence[playerStep]) {
+          playerStep++;
+          if (playerStep >= sequence.length) {
+            phase = 'idle';
+            onTelemetry({ memoryWins: 1 });
+            const bar = container.querySelector(`#mbBar${round}`);
+            if (bar) bar.style.background = 'linear-gradient(90deg,#34d399,#fbbf24)';
+
+            if (round >= totalRounds) {
+              phase = 'done';
+              statusEl.textContent = '🎉 Jembatan selesai! Naga Cio sampai ke peti harta!';
+              SoundFX.fanfare();
+              setTimeout(() => {
+                onComplete({
+                  starsEarned: mission.reward,
+                  summary: `Berhasil membangun 3 jembatan kristal (Kesalahan: ${mistakes}x)!`
+                });
+              }, 850);
+            } else {
+              round++;
+              roundEl.textContent = round;
+              statusEl.textContent = '🌟 Keren! Bagian jembatan tersambung! Siap lanjut...';
+              const nextT = setTimeout(startRound, 1000);
+              timeouts.push(nextT);
+            }
+          }
+        } else {
+          mistakes++;
+          phase = 'idle';
+          SoundFX.bump();
+          onTelemetry({ memoryMistakes: 1, retries: 1 });
+          statusEl.textContent = '😊 Hampir tepat! Yuk kita lihat ulang cahayanya pelan-pelan!';
+          statusEl.style.color = '#fb7185';
+          playBtn.textContent = '🔁 Lihat Ulang Urutan';
+          playBtn.classList.remove('hidden');
+        }
+      });
+    });
+
+    playBtn.addEventListener('click', () => {
+      SoundFX.click();
+      startRound();
+    });
+
+    return () => clearTimers();
+  }
+
+  return { mount };
+})();
+
+
+// === js/games/empathyTown.js ===
+/* =========================================================
+   MINI-GAME 4: KOTA SAHABAT & EMPATI (Visual Problem Solving)
+   Help adorable animal friends by picking the right helper tool!
+   Measures: Empathy, Social Awareness, Visual Pattern Matching
+   ========================================================= */
+window.EmpathyTownGame = (() => {
+  const SCENES = [
+    {
+      friend: '🐰',
+      mood: '🌧️🥶',
+      name: 'Kelinci Pipi',
+      situation: 'Kejebak hujan deras di taman dan bajunya basah kuyup!',
+      correct: 'umbrella',
+      reaction: 'Makasih banyak! Payungnya hangat dan melindungiku dari hujan!',
+      tools: [
+        { id: 'umbrella', icon: '☂️', label: 'Payung Hangat' },
+        { id: 'icecream', icon: '🍦', label: 'Es Krim' },
+        { id: 'ball', icon: '⚽', label: 'Bola Sepak' }
+      ]
+    },
+    {
+      friend: '🐻',
+      mood: '🩹😢',
+      name: 'Beruang Boni',
+      situation: 'Terjatuh saat main sepeda dan lututnya lecet kecil.',
+      correct: 'bandage',
+      reaction: 'Huhu terima kasih ya sudah bantu obati lututku dengan lembut!',
+      tools: [
+        { id: 'drum', icon: '🥁', label: 'Drum Berisik' },
+        { id: 'bandage', icon: '🩹', label: 'Plester & Peluk' },
+        { id: 'chili', icon: '🌶️', label: 'Cabai Pedas' }
+      ]
+    },
+    {
+      friend: '🌱',
+      mood: '☀️🥵',
+      name: 'Tunas Pohon Kecil',
+      situation: 'Daunnya mulai layu karena matahari sangat terik hari ini.',
+      correct: 'water',
+      reaction: 'Segar sekali! Aku bisa tumbuh tinggi lagi berkat kamu!',
+      tools: [
+        { id: 'water', icon: '🚿', label: 'Siram Air Segar' },
+        { id: 'scissors', icon: '✂️', label: 'Gunting Kertas' },
+        { id: 'hammer', icon: '🔨', label: 'Palu Besi' }
+      ]
+    },
+    {
+      friend: '🐱',
+      mood: '📚😵',
+      name: 'Kucing Mimi',
+      situation: 'Buku-bukunya jatuh berserakan saat berjalan ke kelas.',
+      correct: 'help',
+      reaction: 'Wah cepat sekali beresnya kalau dibantu bersama-sama!',
+      tools: [
+        { id: 'laugh', icon: '😝', label: 'Tertawakan' },
+        { id: 'help', icon: '🤝', label: 'Bantu Rapikan' },
+        { id: 'run', icon: '🏃', label: 'Lari Pergi' }
+      ]
+    }
+  ];
+
+  function mount(container, { ageProfile, mission, onComplete, onTelemetry }) {
+    let idx = 0;
+    let helped = 0;
+    let startTime = Date.now();
+    const deck = [...SCENES].sort(() => Math.random() - 0.5).slice(0, 3);
+
+    function renderScene() {
+      const s = deck[idx];
+      startTime = Date.now();
+      container.innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="flex items-center justify-between text-xs px-1">
+            <div class="glass-pill px-3 py-1 font-bold">💖 Sahabat Terbantu: ${helped} / ${deck.length}</div>
+            <div class="glass-pill px-3 py-1 text-pink-300 font-semibold">${mission.title}</div>
+          </div>
+
+          <div class="villager-stage text-center space-y-2.5">
+            <div class="flex items-center justify-center gap-3 text-5xl py-2">
+              <span class="animate-float">${s.friend}</span>
+              <span class="text-3xl">${s.mood}</span>
+            </div>
+            <div class="text-sm font-bold text-amber-300">${s.name} butuh bantuanmu!</div>
+            <p class="text-xs text-slate-200 leading-relaxed max-w-xs mx-auto">${s.situation}</p>
+          </div>
+
+          <div id="etFeedback" class="text-xs font-semibold text-center text-sky-300 min-h-[24px]">
+            Pilih bantuan yang paling tepat untuk ${s.name}:
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            ${s.tools.map((t) => `
+              <button data-tid="${t.id}" class="tool-tile">
+                <div class="text-3xl mb-1.5">${t.icon}</div>
+                <div class="text-[11px] font-bold text-slate-100 leading-tight">${t.label}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (ageProfile.voiceAuto) {
+        SoundFX.speak(`${s.name} butuh bantuanmu! ${s.situation}`);
+      }
+
+      container.querySelectorAll('.tool-tile').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tid = btn.dataset.tid;
+          const fb = container.querySelector('#etFeedback');
+          if (tid === s.correct) {
+            const elapsedSec = Math.round((Date.now() - startTime) / 1000);
+            helped++;
+            SoundFX.calmSuccess();
+            onTelemetry({ empathyHelps: 1, fastHelps: elapsedSec <= 8 ? 1 : 0 });
+            fb.style.color = '#34d399';
+            fb.textContent = `🌟 ${s.name}: "${s.reaction}"`;
+            btn.style.borderColor = '#34d399';
+            btn.style.background = 'rgba(16,185,129,0.28)';
+
+            setTimeout(() => {
+              idx++;
+              if (idx >= deck.length) {
+                SoundFX.fanfare();
+                onComplete({
+                  starsEarned: mission.reward,
+                  summary: `Hati emas! Berhasil membantu ${deck.length} sahabat di Kota Empati!`
+                });
+              } else {
+                renderScene();
+              }
+            }, 1150);
+          } else {
+            SoundFX.bump();
+            onTelemetry({ empathyRetries: 1 });
+            fb.style.color = '#fbbf24';
+            fb.textContent = `🤔 Hmm, sepertinya ${s.name} butuh hal lain. Yuk lihat perasaannya lagi!`;
+            btn.style.opacity = '0.45';
+          }
+        });
+      });
+    }
+
+    renderScene();
+    return () => {};
+  }
+
+  return { mount };
+})();
+
+
+// === js/videoGuide.js ===
+/* =========================================================
+   BUILT-IN ANIMATED NARRATED VIDEO GUIDE PLAYER
+   Playable interactive explainer video (Canvas + Voiceover)
+   + Optional custom MP4/YouTube URL support for seller!
+   ========================================================= */
+window.VideoGuidePlayer = (() => {
+  const CHAPTERS = [
+    {
+      start: 0, end: 9,
+      title: '1. Selamat Datang di BintangCilik',
+      icon: '✨🐉✨',
+      subtitle: 'Aplikasi petualangan karakter 21 hari untuk anak usia 3–12 tahun dengan Analisa AI untuk Orang Tua.',
+      accent: '#6366f1'
+    },
+    {
+      start: 9, end: 18,
+      title: '2. Pilih Usia & Main 10 Menit/Hari',
+      icon: '🏝️🎮⭐',
+      subtitle: 'Ajak anak menyelesaikan 1 misi pulau per hari. Tersedia 4 jenis game seru sehingga anak tidak bosan!',
+      accent: '#0ea5e9'
+    },
+    {
+      start: 18, end: 27,
+      title: '3. Kumpulkan Bintang & Rawat Naga Cio',
+      icon: '🍎👑🐉',
+      subtitle: 'Bintang dari game dan Misi Dunia Nyata dipakai memberi makan Naga Cio hingga berevolusi menjadi Naga Legenda!',
+      accent: '#10b981'
+    },
+    {
+      start: 27, end: 36,
+      title: '4. Buka Dashboard Orang Tua (PIN 1234)',
+      icon: '📊🔐🧠',
+      subtitle: 'Lihat Peta Radar 6 Karakter Anak yang terekam otomatis dari cara bermainnya—tanpa terasa seperti ujian!',
+      accent: '#f59e0b'
+    },
+    {
+      start: 36, end: 45,
+      title: '5. Konsultasi Gemini AI & Bonus Ebook',
+      icon: '🤖📖💖',
+      subtitle: 'Tanyakan apa saja tentang anak Anda ke Gemini AI berdasarkan data mainnya, plus baca Ebook Bonus gratis di dalam aplikasi!',
+      accent: '#ec4899'
+    }
+  ];
+
+  const DURATION = 45;
+  let rafId = null;
+
+  function mount(container, customVideoUrl = '') {
+    let playing = false;
+    let currentTime = 0;
+    let lastTs = null;
+    let lastSpokenIdx = -1;
+
+    if (customVideoUrl && customVideoUrl.trim()) {
+      container.innerHTML = `
+        <div class="space-y-3">
+          <div class="rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video">
+            <iframe src="${customVideoUrl}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <p class="text-xs text-slate-400 text-center">Video Panduan Resmi BintangCilik by Shaqila Library</p>
+        </div>
+      `;
+      return () => {};
+    }
+
+    container.innerHTML = `
+      <div class="space-y-3">
+        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-slate-950">
+          <canvas id="vgCanvas" width="400" height="230" class="w-full block"></canvas>
+          <div id="vgSubtitle" class="px-3.5 py-2.5 bg-slate-950/90 border-t border-white/10 text-xs text-slate-100 leading-relaxed min-h-[54px] flex items-center justify-center text-center">
+            Tekan tombol Play untuk menonton Video Panduan Interaktif (45 detik) beserta narasi suara!
+          </div>
+        </div>
+
+        <!-- Scrubber & Controls -->
+        <div class="space-y-2">
+          <input id="vgSeek" type="range" min="0" max="${DURATION}" step="0.1" value="0" class="w-full accent-amber-400 cursor-pointer" />
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="vgPlayBtn" class="btn-gold px-4 py-2 text-xs">▶ Putar Video</button>
+              <button id="vgRestartBtn" class="btn-ghost px-3 py-2 text-xs">↺ Ulang</button>
+            </div>
+            <span id="vgTime" class="text-xs font-mono text-slate-300">00:00 / 00:45</span>
+          </div>
+        </div>
+
+        <!-- Quick Chapter Jumps -->
+        <div class="grid grid-cols-5 gap-1.5">
+          ${CHAPTERS.map((c, i) => `
+            <button data-ch="${i}" class="vg-ch btn-ghost py-1.5 text-[11px] font-bold">Bab ${i + 1}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    const canvas = container.querySelector('#vgCanvas');
+    const ctx = canvas.getContext('2d');
+    const subEl = container.querySelector('#vgSubtitle');
+    const seekEl = container.querySelector('#vgSeek');
+    const playBtn = container.querySelector('#vgPlayBtn');
+    const restartBtn = container.querySelector('#vgRestartBtn');
+    const timeEl = container.querySelector('#vgTime');
+
+    function getChapter(t) {
+      const idx = CHAPTERS.findIndex((c) => t >= c.start && t < c.end);
+      return idx === -1 ? CHAPTERS.length - 1 : idx;
+    }
+
+    function fmt(sec) {
+      const s = Math.floor(sec);
+      return `00:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function drawFrame(t) {
+      const chIdx = getChapter(t);
+      const ch = CHAPTERS[chIdx];
+      const localProgress = Math.min(1, (t - ch.start) / (ch.end - ch.start));
+
+      // Animated gradient backdrop
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, ch.accent);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Decorative orbiting rings
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(200, 115, 65 + Math.sin(t * 2.5) * 6, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Badge
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+      ctx.fillRect(16, 14, 175, 24);
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('🎬 VIDEO PANDUAN RESMI', 24, 30);
+
+      // Center animated icon
+      const bob = Math.sin(t * 4) * 6;
+      ctx.font = '46px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ch.icon, 200, 102 + bob);
+
+      // Chapter Title
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(ch.title, 200, 168);
+
+      // Chapter progress bar inside video
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(60, 194, 280, 6);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(60, 194, 280 * localProgress, 6);
+
+      subEl.textContent = ch.subtitle;
+      timeEl.textContent = `${fmt(t)} / 00:${DURATION}`;
+      seekEl.value = t.toFixed(1);
+
+      if (playing && chIdx !== lastSpokenIdx) {
+        lastSpokenIdx = chIdx;
+        SoundFX.speak(ch.title + '. ' + ch.subtitle);
+      }
+    }
+
+    function tick(ts) {
+      if (!playing) return;
+      if (lastTs === null) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      currentTime += dt;
+      if (currentTime >= DURATION) {
+        currentTime = DURATION;
+        playing = false;
+        playBtn.textContent = '▶ Putar Ulang';
+        drawFrame(currentTime);
+        return;
+      }
+      drawFrame(currentTime);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function togglePlay() {
+      SoundFX.click();
+      if (currentTime >= DURATION) {
+        currentTime = 0;
+        lastSpokenIdx = -1;
+      }
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ Jeda' : '▶ Putar Video';
+      if (playing) {
+        lastTs = null;
+        rafId = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(rafId);
+        SoundFX.stopSpeak();
+      }
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+    restartBtn.addEventListener('click', () => {
+      currentTime = 0;
+      lastSpokenIdx = -1;
+      playing = true;
+      lastTs = null;
+      playBtn.textContent = '⏸ Jeda';
+      drawFrame(0);
+      rafId = requestAnimationFrame(tick);
+    });
+
+    seekEl.addEventListener('input', () => {
+      currentTime = Number(seekEl.value);
+      lastSpokenIdx = -1;
+      drawFrame(currentTime);
+    });
+
+    container.querySelectorAll('.vg-ch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ch = CHAPTERS[Number(btn.dataset.ch)];
+        currentTime = ch.start + 0.05;
+        lastSpokenIdx = -1;
+        drawFrame(currentTime);
+        if (!playing) togglePlay();
+      });
+    });
+
+    drawFrame(0);
+
+    return () => {
+      playing = false;
+      cancelAnimationFrame(rafId);
+      SoundFX.stopSpeak();
+    };
+  }
+
+  return { mount };
+})();
+
+
+// === js/analytics.js ===
+/* =========================================================
+   360° CHILD CHARACTER ANALYTICS + SVG RADAR CHART +
+   DUAL-MODE GEMINI AI CONSULTANT (API Key + 1-Click Account)
+   ========================================================= */
+window.ParentAnalytics = (() => {
+  function computeProfile(state) {
+    const t = state.telemetry;
+    const completedQuests = state.completedQuests.length;
+    const completedDays = state.completedDays.length;
+
+    const emosi = clamp(55 + t.breathPerfect * 9 - t.breathRush * 4 - t.breathBurst * 4 + completedQuests * 2);
+    const kemandirian = clamp(52 + completedQuests * 9 + completedDays * 3);
+    const ketangguhan = clamp(54 + t.retries * 8 + t.starsCaught * 1.2 + completedDays * 2);
+    const fokus = clamp(56 + t.memoryWins * 8 + t.starsCaught * 1.5 - t.cloudsHit * 3 - t.memoryMistakes * 3);
+    const empati = clamp(58 + t.empathyHelps * 9 + t.fastHelps * 4 - t.empathyRetries * 3);
+    const tanggungJawab = clamp(50 + completedDays * 4 + completedQuests * 7);
+
+    // Dominant Learning Style & Talent Inference
+    const styles = [
+      {
+        name: 'Kinestetik-Aktif',
+        score: t.starsCaught * 2 + t.retries * 5 + 40,
+        desc: 'Cepat menangkap pelajaran melalui gerak, permainan interaktif, dan praktik langsung.',
+        activities: 'Olahraga, eksperimen sains sederhana, berenang, atau belajar sambil bergerak.'
+      },
+      {
+        name: 'Logis-Analitis',
+        score: t.memoryWins * 14 - t.memoryMistakes * 2 + 38,
+        desc: 'Menyukai pola, urutan, pemecahan masalah, dan tantangan berpikir terstruktur.',
+        activities: 'Lego/balok konstruksi, catur anak, coding visual, puzzle, dan robotik dasar.'
+      },
+      {
+        name: 'Sosial-Empatis',
+        score: t.empathyHelps * 14 + t.fastHelps * 6 + 38,
+        desc: 'Peka terhadap perasaan orang lain, senang bekerja sama, dan mudah belajar lewat cerita.',
+        activities: 'Mendongeng, drama/roleplay, kegiatan kelompok, dan proyek sosial kecil.'
+      },
+      {
+        name: 'Reflektif-Artistik',
+        score: t.breathPerfect * 14 + 36,
+        desc: 'Memiliki kepekaan ritme, ketenangan detail, dan daya imajinasi yang halus.',
+        activities: 'Musik/instrumen, menggambar, mewarnai detail, origami, dan kerajinan tangan.'
+      }
+    ].sort((a, b) => b.score - a.score);
+
+    const dimensions = [
+      { key: 'emosi', label: 'Regulasi Emosi', score: Math.round(emosi), color: '#38bdf8' },
+      { key: 'kemandirian', label: 'Kemandirian', score: Math.round(kemandirian), color: '#34d399' },
+      { key: 'ketangguhan', label: 'Ketangguhan', score: Math.round(ketangguhan), color: '#fbbf24' },
+      { key: 'fokus', label: 'Fokus & Memori', score: Math.round(fokus), color: '#a78bfa' },
+      { key: 'empati', label: 'Empati & Sosial', score: Math.round(empati), color: '#fb7185' },
+      { key: 'tanggungJawab', label: 'Tanggung Jawab', score: Math.round(tanggungJawab), color: '#2dd4bf' }
+    ];
+
+    const sorted = [...dimensions].sort((a, b) => b.score - a.score);
+    return {
+      dimensions,
+      strongest: sorted[0],
+      growthArea: sorted[sorted.length - 1],
+      learningStyle: styles[0]
+    };
+  }
+
+  function clamp(v) {
+    return Math.max(30, Math.min(100, Math.round(v)));
+  }
+
+  function renderRadarSVG(dimensions) {
+    const cx = 145, cy = 125, r = 82;
+    const count = dimensions.length;
+
+    function pt(i, ratio) {
+      const ang = (Math.PI * 2 * i) / count - Math.PI / 2;
+      return [cx + Math.cos(ang) * r * ratio, cy + Math.sin(ang) * r * ratio];
+    }
+
+    const rings = [0.33, 0.66, 1].map((ratio) => {
+      const pts = dimensions.map((_, i) => pt(i, ratio).join(',')).join(' ');
+      return `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>`;
+    }).join('');
+
+    const axes = dimensions.map((d, i) => {
+      const [x2, y2] = pt(i, 1);
+      const [lx, ly] = pt(i, 1.24);
+      return `
+        <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <text x="${lx}" y="${ly}" fill="#cbd5e1" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="middle">${d.label.split(' ')[0]}</text>
+      `;
+    }).join('');
+
+    const polyPts = dimensions.map((d, i) => pt(i, d.score / 100).join(',')).join(' ');
+    const dots = dimensions.map((d, i) => {
+      const [x, y] = pt(i, d.score / 100);
+      return `<circle cx="${x}" cy="${y}" r="4" fill="${d.color}" stroke="#0f172a" stroke-width="1.5"/>`;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 290 250" class="w-full max-w-[290px] mx-auto block">
+        ${rings}
+        ${axes}
+        <polygon points="${polyPts}" fill="rgba(99, 102, 241, 0.35)" stroke="#818cf8" stroke-width="2.5"/>
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function buildGeminiPrompt(state, userQuestion) {
+    const p = computeProfile(state);
+    const t = state.telemetry;
+    const scoreLines = p.dimensions.map((d) => `- ${d.label}: ${d.score}/100`).join('\n');
+    return `Anda adalah psikolog perkembangan anak & konsultan parenting ramah dari BintangCilik (Shaqila Library).
+Berikut data karakter asli anak dari hasil bermain di aplikasi BintangCilik:
+- Nama Anak: ${state.childName}
+- Kelompok Usia: ${AppData.ageProfiles[state.ageGroup].label}
+- Progres Petualangan: ${state.completedDays.length} misi pulau selesai, ${state.completedQuests.length} misi dunia nyata selesai.
+- Skor 6 Dimensi Karakter:
+${scoreLines}
+- Data Perilaku Game: Menangkap ${t.starsCaught} bintang, ${t.cloudsHit}x kena awan, ${t.retries}x berani coba lagi saat gagal, ${t.breathPerfect}x napas tenang pas, ${t.breathRush}x terburu-buru, ${t.memoryWins}x menang jembatan memori, ${t.empathyHelps}x membantu sahabat.
+- Gaya Belajar Dominan: ${p.learningStyle.name} (${p.learningStyle.desc})
+
+Pertanyaan Orang Tua: "${userQuestion}"
+
+Berikan jawaban yang hangat, terstruktur, praktis dalam Bahasa Indonesia:
+1. Analisa singkat terkait kondisi ${state.childName} berdasarkan data di atas.
+2. 3 langkah aksi konkret hari ini di rumah.
+3. 2 contoh kalimat persis yang bisa diucapkan orang tua.`;
+  }
+
+  function offlineConsult(state, question) {
+    const p = computeProfile(state);
+    const q = question.toLowerCase();
+    const name = state.childName;
+
+    if (q.includes('bakat') || q.includes('les') || q.includes('belajar') || q.includes('minat')) {
+      return `<strong>🎯 Analisa Bakat & Gaya Belajar ${name}:</strong><br/>
+      Berdasarkan pola bermainnya, gaya belajar paling kuat ${name} adalah <strong>${p.learningStyle.name}</strong>.<br/>
+      • <em>Ciri utama:</em> ${p.learningStyle.desc}<br/>
+      • <em>Rekomendasi aktivitas/les:</em> ${p.learningStyle.activities}<br/>
+      • <em>Kekuatan terbesar saat ini:</em> <strong>${p.strongest.label} (${p.strongest.score}%)</strong>.`;
+    }
+    if (q.includes('tantrum') || q.includes('marah') || q.includes('nangis') || q.includes('emosi')) {
+      return `<strong>🌊 Strategi Emosi untuk ${name} (Skor Emosi: ${p.dimensions[0].score}%):</strong><br/>
+      ${state.telemetry.breathRush > state.telemetry.breathPerfect
+        ? `${name} masih cenderung <strong>bereaksi cepat/impulsif</strong> saat tidak sabar.`
+        : `${name} sudah mulai punya modal ketenangan yang baik saat diarahkan.`}
+      <br/><strong>Kalimat siap pakai saat mulai kesal:</strong><br/>
+      1. <em>"Mama lihat ${name} lagi kesal ya, boleh kok merasa marah."</em><br/>
+      2. <em>"Yuk kita pakai jurus Lentera Naga Cio: tarik napas pelan 3 detik bareng Mama."</em>`;
+    }
+    if (q.includes('menyerah') || q.includes('manja') || q.includes('kalah') || q.includes('pr')) {
+      return `<strong>💪 Strategi Mental Tangguh untuk ${name} (Ketangguhan: ${p.dimensions[2].score}%):</strong><br/>
+      Tercatat ${name} sudah berani mencoba ulang <strong>${state.telemetry.retries}x</strong> di dalam game.<br/>
+      • <em>Aksi di rumah:</em> Pecah tugas sulit jadi potongan 2 menit, lalu rayakan prosesnya.<br/>
+      • <em>Kalimat pengganti:</em> Saat ${name} bilang "nggak bisa", jawab: <em>"Belum bisa sekarang, yuk kita taklukkan langkah pertamanya dulu!"</em>`;
+    }
+    return `<strong>🧠 Ringkasan 360° ${name} (${AppData.ageProfiles[state.ageGroup].label}):</strong><br/>
+    • <strong>Kekuatan Utama:</strong> ${p.strongest.label} (${p.strongest.score}%)<br/>
+    • <strong>Fokus Latihan Minggu Ini:</strong> ${p.growthArea.label} (${p.growthArea.score}%)<br/>
+    • <strong>Gaya Belajar:</strong> ${p.learningStyle.name} — ${p.learningStyle.activities}<br/>
+    <em>Tip: Klik tombol <strong>"Buka di Akun Gemini Saya"</strong> di bawah untuk konsultasi mendalam tanpa batas dengan seluruh data ${name} otomatis tersalin!</em>`;
+  }
+
+  async function askGeminiAPI(apiKey, prompt) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }]
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) throw new Error('Empty response');
+    return text.replace(/\n/g, '<br/>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  }
+
+  return { computeProfile, renderRadarSVG, buildGeminiPrompt, offlineConsult, askGeminiAPI };
+})();
+
+
+// === js/app.js ===
+/* =========================================================
+   BintangCilik by Shaqila Library — Main App Controller
+   ========================================================= */
+(() => {
+  const STORAGE_KEY = 'bintang_cilik_state_v1';
+
+  const DEFAULT_STATE = {
+    onboarded: false,
+    childName: 'Bimo',
+    ageGroup: '6-8',
+    petName: 'Naga Cio',
+    stars: 40,
+    petLevel: 1,
+    petExp: 35,
+    ownedItems: [],
+    equippedItems: [],
+    completedDays: [],
+    completedQuests: [],
+    pin: '1234',
+    geminiApiKey: '',
+    customVideoUrl: '',
+    telemetry: {
+      starsCaught: 0,
+      cloudsHit: 0,
+      retries: 0,
+      maxCombo: 0,
+      breathPerfect: 0,
+      breathRush: 0,
+      breathBurst: 0,
+      memoryWins: 0,
+      memoryMistakes: 0,
+      empathyHelps: 0,
+      fastHelps: 0,
+      empathyRetries: 0
+    }
+  };
+
+  let state = loadState();
+  let activeTab = 'map';
+  let parentUnlocked = false;
+  let activeCleanup = null;
+  let parentSubTab = 'report'; // 'report' | 'gemini' | 'ebook' | 'settings'
+
+  const mainView = document.getElementById('mainView');
+  const modalRoot = document.getElementById('modalRoot');
+  const toastRoot = document.getElementById('toastRoot');
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        telemetry: { ...DEFAULT_STATE.telemetry, ...(parsed.telemetry || {}) }
+      };
+    } catch (_) {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+    updateHeader();
+  }
+
+  function showToast(msg) {
+    toastRoot.innerHTML = `<div class="toast">${msg}</div>`;
+    toastRoot.classList.remove('hidden');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastRoot.classList.add('hidden'), 2600);
+  }
+
+  function closeModal() {
+    if (closeModal._cleanup) {
+      closeModal._cleanup();
+      closeModal._cleanup = null;
+    }
+    modalRoot.innerHTML = '';
+    modalRoot.classList.add('hidden');
+  }
+
+  function openModal(html, onBind) {
+    closeModal();
+    modalRoot.innerHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal-card animate-pop">${html}</div></div>`;
+    modalRoot.classList.remove('hidden');
+    modalRoot.querySelector('#modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+    if (onBind) closeModal._cleanup = onBind(modalRoot);
+  }
+
+  function updateHeader() {
+    document.getElementById('hdrChildInfo').textContent =
+      `${state.childName} • ${AppData.ageProfiles[state.ageGroup].badge}`;
+    document.getElementById('hdrStars').textContent = state.stars;
+  }
+
+  function runCleanup() {
+    if (typeof activeCleanup === 'function') {
+      activeCleanup();
+      activeCleanup = null;
+    }
+  }
+
+  function getPetStage() {
+    const evos = AppData.petEvolutions;
+    let stage = evos[0];
+    for (const e of evos) {
+      if (state.petLevel >= e.level) stage = e;
+    }
+    return stage;
+  }
+
+  function renderDragonSVG(size = 148) {
+    const stage = getPetStage();
+    const eq = state.equippedItems;
+    return `
+      <svg width="${size}" height="${size}" viewBox="0 0 200 200" class="mx-auto drop-shadow-xl animate-float">
+        ${eq.includes('halo') ? `<circle cx="100" cy="108" r="80" fill="none" stroke="#fde047" stroke-width="4" stroke-dasharray="10 8" opacity="0.8"/>` : ''}
+        ${eq.includes('cape') ? `<path d="M 45 120 Q 100 188 155 120 L 145 178 Q 100 195 55 178 Z" fill="#ef4444" opacity="0.9"/>` : ''}
+        <circle cx="100" cy="110" r="64" fill="${stage.body}" opacity="0.18"/>
+        <!-- Horns -->
+        <polygon points="62,82 44,44 80,68" fill="${stage.horn}"/>
+        <polygon points="138,82 156,44 120,68" fill="${stage.horn}"/>
+        <!-- Body -->
+        <ellipse cx="100" cy="118" rx="54" ry="48" fill="${stage.body}"/>
+        <ellipse cx="100" cy="130" rx="34" ry="26" fill="${stage.belly}"/>
+        <!-- Cheeks -->
+        <ellipse cx="66" cy="118" rx="8" ry="5" fill="#fb7185" opacity="0.5"/>
+        <ellipse cx="134" cy="118" rx="8" ry="5" fill="#fb7185" opacity="0.5"/>
+        <!-- Eyes -->
+        <circle cx="80" cy="104" r="9" fill="#0f172a"/>
+        <circle cx="120" cy="104" r="9" fill="#0f172a"/>
+        <circle cx="83" cy="101" r="3" fill="#ffffff"/>
+        <circle cx="123" cy="101" r="3" fill="#ffffff"/>
+        <!-- Smile -->
+        <path d="M 86 124 Q 100 138 114 124" stroke="#064e3b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        ${eq.includes('glasses') ? `
+          <rect x="65" y="95" width="29" height="17" rx="5" fill="#0f172a" stroke="#fde047" stroke-width="2.5" opacity="0.9"/>
+          <rect x="106" y="95" width="29" height="17" rx="5" fill="#0f172a" stroke="#fde047" stroke-width="2.5" opacity="0.9"/>
+          <line x1="94" y1="103" x2="106" y2="103" stroke="#fde047" stroke-width="2.5"/>
+        ` : ''}
+        ${eq.includes('crown') ? `<polygon points="74,66 82,42 100,56 118,42 126,66" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>` : ''}
+        ${eq.includes('hat') ? `<polygon points="62,68 100,20 138,68" fill="#7c3aed" stroke="#fde047" stroke-width="2.5"/><ellipse cx="100" cy="68" rx="46" ry="8" fill="#6d28d9"/>` : ''}
+      </svg>
+    `;
+  }
+
+  function recordTelemetry(delta) {
+    Object.entries(delta).forEach(([k, v]) => {
+      if (k === 'maxCombo') {
+        state.telemetry.maxCombo = Math.max(state.telemetry.maxCombo, v);
+      } else {
+        state.telemetry[k] = (state.telemetry[k] || 0) + v;
+      }
+    });
+    saveState();
+  }
+
+  function addExpAndStars(starsEarned, expGain = 25) {
+    state.stars += starsEarned;
+    state.petExp += expGain;
+    while (state.petExp >= 100) {
+      state.petExp -= 100;
+      state.petLevel += 1;
+    }
+    saveState();
+  }
+
+  /* ==================== TAB 1: WORLD MAP ==================== */
+  function renderMap() {
+    const nextDay = Math.min(21, state.completedDays.length + 1);
+    const pct = Math.round((state.completedDays.length / 21) * 100);
+
+    mainView.innerHTML = `
+      <!-- Hero Welcome Banner -->
+      <section class="glass-card p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+              Petualangan Hari ke-${nextDay} / 21
+            </span>
+            <h1 class="text-lg font-bold text-white leading-snug">Halo, Pahlawan ${state.childName}! ✨</h1>
+            <p class="text-xs text-slate-300">Main 1 misi seru hari ini untuk melatih ${state.petName}!</p>
+          </div>
+          <div class="w-20 shrink-0">${renderDragonSVG(78)}</div>
+        </div>
+        <div class="mt-3 space-y-1">
+          <div class="flex justify-between text-[11px] text-slate-300">
+            <span>Progres 21 Hari</span>
+            <span class="font-bold text-amber-300">${pct}% (${state.completedDays.length}/21)</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 transition-all" style="width:${Math.max(5, pct)}%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Free-Play Arcade Bar (Biar Review / Anak Bisa Coba 4 Game Kapan Saja!) -->
+      <section class="glass-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">🎮 Arena 4 Game Utama (Bebas Pilih)</h2>
+          <button id="btnQuickVideo" class="text-[11px] font-bold text-amber-300 underline">🎬 Video Panduan</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-quick="starCatcher" class="btn-ghost p-2.5 text-left flex items-center gap-2.5">
+            <span class="text-2xl">⭐</span>
+            <div>
+              <div class="text-xs font-bold">Tangkap Bintang</div>
+              <div class="text-[10px] text-slate-400">Fokus &amp; Tangguh</div>
+            </div>
+          </button>
+          <button data-quick="calmBalloon" class="btn-ghost p-2.5 text-left flex items-center gap-2.5">
+            <span class="text-2xl">🎈</span>
+            <div>
+              <div class="text-xs font-bold">Lentera Napas</div>
+              <div class="text-[10px] text-slate-400">Sabar &amp; Emosi</div>
+            </div>
+          </button>
+          <button data-quick="memoryBridge" class="btn-ghost p-2.5 text-left flex items-center gap-2.5">
+            <span class="text-2xl">💎</span>
+            <div>
+              <div class="text-xs font-bold">Jembatan Kristal</div>
+              <div class="text-[10px] text-slate-400">Memori &amp; Logika</div>
+            </div>
+          </button>
+          <button data-quick="empathyTown" class="btn-ghost p-2.5 text-left flex items-center gap-2.5">
+            <span class="text-2xl">🐰</span>
+            <div>
+              <div class="text-xs font-bold">Kota Sahabat</div>
+              <div class="text-[10px] text-slate-400">Empati &amp; Sosial</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4 Islands 21-Day Campaign -->
+      ${AppData.islands.map((island) => `
+        <section class="space-y-2.5">
+          <div class="island-banner ${island.themeClass}">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-bold text-white">${island.icon} ${island.name}</h2>
+                <p class="text-xs text-white/85">${island.subtitle}</p>
+              </div>
+              <span class="text-xs font-extrabold bg-black/25 px-2.5 py-1 rounded-full">
+                Hari ${island.days[0].day}–${island.days[island.days.length - 1].day}
+              </span>
+            </div>
+          </div>
+
+          <div class="mission-grid">
+            ${island.days.map((m) => {
+              const done = state.completedDays.includes(m.day);
+              const unlocked = done || m.day <= nextDay || m.day <= 4; // First 4 days unlocked for immediate showcase!
+              const isCurrent = m.day === nextDay;
+              return `
+                <button data-day="${m.day}" class="mission-node ${done ? 'completed' : ''} ${isCurrent ? 'current' : ''} ${!unlocked ? 'locked' : ''}">
+                  <div class="text-[10px] font-bold text-slate-300 mb-1">Hari ${m.day} ${m.chest ? '🎁' : ''}</div>
+                  <div class="text-2xl mb-1">${done ? '✅' : (unlocked ? m.icon : '🔒')}</div>
+                  <div class="text-[11px] font-bold leading-tight text-white line-clamp-2">${m.title}</div>
+                  <div class="text-[10px] text-amber-300 font-semibold mt-1">+${m.reward} ⭐</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `).join('')}
+    `;
+
+    mainView.querySelector('#btnQuickVideo').addEventListener('click', () => switchTab('guide'));
+
+    mainView.querySelectorAll('[data-quick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SoundFX.click();
+        const gameType = btn.dataset.quick;
+        const sampleMission = AppData.islands.flatMap((i) => i.days).find((d) => d.game === gameType);
+        launchMission(sampleMission, true);
+      });
+    });
+
+    mainView.querySelectorAll('[data-day]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('locked')) {
+          SoundFX.bump();
+          showToast('Selesaikan misi sebelumnya untuk membuka level ini! 🔒');
+          return;
+        }
+        SoundFX.click();
+        const day = Number(btn.dataset.day);
+        const mission = AppData.islands.flatMap((i) => i.days).find((d) => d.day === day);
+        launchMission(mission, false);
+      });
+    });
+  }
+
+  /* ==================== GAME LAUNCHER ==================== */
+  function launchMission(mission, isFreePlay = false) {
+    runCleanup();
+    const ageProfile = AppData.ageProfiles[state.ageGroup];
+
+    mainView.innerHTML = `
+      <div class="flex items-center justify-between">
+        <button id="btnBackMap" class="btn-ghost px-3.5 py-2 text-xs font-bold">← Kembali ke Peta</button>
+        <span class="text-xs font-bold text-amber-300">${isFreePlay ? 'Mode Latihan Bebas' : 'Misi Hari ' + mission.day}</span>
+      </div>
+      <div id="gameStage"></div>
+    `;
+
+    mainView.querySelector('#btnBackMap').addEventListener('click', () => {
+      SoundFX.click();
+      SoundFX.stopSpeak();
+      switchTab('map');
+    });
+
+    const stage = mainView.querySelector('#gameStage');
+    const gameMap = {
+      starCatcher: StarCatcherGame,
+      calmBalloon: CalmBalloonGame,
+      memoryBridge: MemoryBridgeGame,
+      empathyTown: EmpathyTownGame
+    };
+
+    const engine = gameMap[mission.game];
+    activeCleanup = engine.mount(stage, {
+      ageProfile,
+      mission,
+      onTelemetry: recordTelemetry,
+      onComplete: ({ starsEarned, summary }) => {
+        if (!isFreePlay && !state.completedDays.includes(mission.day)) {
+          state.completedDays.push(mission.day);
+        }
+        const bonusChest = !isFreePlay && mission.chest ? 20 : 0;
+        addExpAndStars(starsEarned + bonusChest, 30);
+
+        openModal(`
+          <div class="text-center space-y-4">
+            <div class="text-6xl animate-float">🏆✨</div>
+            <h2 class="text-xl font-bold text-amber-300">Misi Berhasil!</h2>
+            <p class="text-xs text-slate-200 leading-relaxed">${summary}</p>
+            <div class="glass-card p-3.5 flex items-center justify-around text-sm font-extrabold">
+              <div class="text-amber-300">+${starsEarned + bonusChest} ⭐ Bintang</div>
+              <div class="text-emerald-300">+30 EXP ${state.petName}</div>
+            </div>
+            ${bonusChest ? `<div class="text-xs text-pink-300 font-bold">🎁 Bonus Peti Harta Karun (+20 ⭐)!</div>` : ''}
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+              <button id="winPetBtn" class="btn-emerald py-3 text-xs">🐉 Rawat ${state.petName}</button>
+              <button id="winMapBtn" class="btn-gold py-3 text-xs">🏝️ Lanjut Peta</button>
+            </div>
+          </div>
+        `, (root) => {
+          root.querySelector('#winPetBtn').addEventListener('click', () => { closeModal(); switchTab('pet'); });
+          root.querySelector('#winMapBtn').addEventListener('click', () => { closeModal(); switchTab('map'); });
+        });
+      }
+    });
+  }
+
+  /* ==================== TAB 2: VIRTUAL PET ROOM ==================== */
+  function renderPet() {
+    const stage = getPetStage();
+    mainView.innerHTML = `
+      <section class="glass-card p-5 text-center space-y-3 relative overflow-hidden">
+        <div class="flex items-center justify-between text-xs">
+          <span class="glass-pill px-3 py-1 font-bold text-emerald-300">${stage.title}</span>
+          <span class="glass-pill px-3 py-1 font-bold text-amber-300">Level ${state.petLevel}</span>
+        </div>
+
+        <div class="py-2">${renderDragonSVG(156)}</div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="font-bold text-white">${state.petName}</span>
+            <span class="text-slate-300">EXP: ${state.petExp} / 100</span>
+          </div>
+          <div class="h-3 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all" style="width:${state.petExp}%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">Naik ke Level 3, 5, dan 8 agar ${state.petName} berevolusi jadi lebih keren!</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="btnFeed" class="btn-gold py-3 text-xs">🍎 Beri Buah Bintang (10 ⭐)</button>
+          <button id="btnPlayPet" class="btn-primary py-3 text-xs">🎵 Elus &amp; Sapa ${state.petName}</button>
+        </div>
+      </section>
+
+      <!-- Costume Shop -->
+      <section class="glass-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">🛍️ Butik Kostum Pahlawan</h2>
+          <span class="text-xs text-amber-300 font-bold">Saldo: ${state.stars} ⭐</span>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          ${AppData.shopItems.map((item) => {
+            const owned = state.ownedItems.includes(item.id);
+            const equipped = state.equippedItems.includes(item.id);
+            return `
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-900/70 border border-white/10">
+                <div class="flex items-center gap-3">
+                  <span class="text-3xl">${item.icon}</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">${item.name}</div>
+                    <div class="text-[11px] text-slate-400">${item.desc}</div>
+                  </div>
+                </div>
+                <button data-shop="${item.id}" class="${equipped ? 'btn-emerald' : (owned ? 'btn-ghost' : 'btn-gold')} px-3.5 py-2 text-xs font-bold shrink-0">
+                  ${equipped ? 'Dipakai ✓' : (owned ? 'Pakai' : `${item.price} ⭐`)}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `;
+
+    mainView.querySelector('#btnFeed').addEventListener('click', () => {
+      if (state.stars < 10) {
+        SoundFX.bump();
+        showToast('Bintang belum cukup! Yuk main game atau misi rumah dulu ⭐');
+        return;
+      }
+      state.stars -= 10;
+      const oldLv = state.petLevel;
+      addExpAndStars(0, 35);
+      SoundFX.megaStar();
+      if (state.petLevel > oldLv) {
+        SoundFX.fanfare();
+        showToast(`🎉 YEAY! ${state.petName} naik ke Level ${state.petLevel}!`);
+      } else {
+        showToast(`😋 Nyam nyam! ${state.petName} senang sekali (+35 EXP)!`);
+      }
+      renderPet();
+    });
+
+    mainView.querySelector('#btnPlayPet').addEventListener('click', () => {
+      SoundFX.calmSuccess();
+      const lines = [
+        `Halo ${state.childName}! Aku bangga kamu rajin latihan hari ini!`,
+        `Kamu hebat banget! Kalau ketemu hal susah, ingat tarik napas pelan ya!`,
+        `Ayo kita kumpulkan bintang bersama di Pulau Petualangan!`
+      ];
+      const msg = lines[Math.floor(Math.random() * lines.length)];
+      SoundFX.speak(msg);
+      showToast(`🐉 "${msg}"`);
+    });
+
+    mainView.querySelectorAll('[data-shop]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.shop;
+        const item = AppData.shopItems.find((i) => i.id === id);
+        if (state.ownedItems.includes(id)) {
+          SoundFX.click();
+          if (state.equippedItems.includes(id)) {
+            state.equippedItems = state.equippedItems.filter((x) => x !== id);
+          } else {
+            state.equippedItems.push(id);
+          }
+          saveState();
+          renderPet();
+        } else {
+          if (state.stars < item.price) {
+            SoundFX.bump();
+            showToast(`Butuh ${item.price} ⭐ untuk membeli ${item.name}!`);
+            return;
+          }
+          state.stars -= item.price;
+          state.ownedItems.push(id);
+          state.equippedItems.push(id);
+          SoundFX.fanfare();
+          saveState();
+          showToast(`✨ ${item.name} berhasil dibeli & dipakai!`);
+          renderPet();
+        }
+      });
+    });
+  }
+
+  /* ==================== TAB 3: REAL-LIFE QUESTS ==================== */
+  function renderQuests() {
+    mainView.innerHTML = `
+      <section class="glass-card p-4 space-y-2">
+        <h1 class="text-base font-bold text-white">🏠 Misi Dunia Nyata (Kebiasaan Baik)</h1>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Gabungkan serunya game dengan kebiasaan baik di rumah! Saat ${state.childName} menyelesaikan misi nyata, Orang Tua klik <strong>Setujui</strong> untuk memberi hadiah Bintang ke ${state.petName}.
+        </p>
+      </section>
+
+      <div class="space-y-3">
+        ${AppData.realLifeQuests.map((q) => {
+          const done = state.completedQuests.includes(q.id);
+          return `
+            <div class="glass-card p-4 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 mb-1">${q.trait}</span>
+                  <h3 class="text-sm font-bold text-white">${q.title}</h3>
+                </div>
+                <span class="text-xs font-extrabold text-amber-300 shrink-0">+${q.reward} ⭐</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/70 border border-white/10 text-[11px] text-slate-300">
+                💡 <strong>Tips Orang Tua:</strong> ${q.tip}
+              </div>
+              <div class="flex justify-end">
+                <button data-quest="${q.id}" class="${done ? 'btn-ghost opacity-60' : 'btn-emerald'} px-4 py-2 text-xs font-bold" ${done ? 'disabled' : ''}>
+                  ${done ? '✅ Sudah Disetujui' : '🔒 Setujui Misi (Orang Tua)'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    mainView.querySelectorAll('[data-quest]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.quest;
+        const q = AppData.realLifeQuests.find((x) => x.id === qid);
+        requireParentPin(() => {
+          if (!state.completedQuests.includes(qid)) {
+            state.completedQuests.push(qid);
+            addExpAndStars(q.reward, 25);
+            SoundFX.fanfare();
+            showToast(`🌟 Hebat! +${q.reward} ⭐ diberikan untuk ${state.childName}!`);
+            renderQuests();
+          }
+        });
+      });
+    });
+  }
+
+  /* ==================== TAB 4: VIDEO PANDUAN ==================== */
+  function renderGuide() {
+    mainView.innerHTML = `
+      <section class="glass-card p-4 space-y-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Video Panduan Interaktif</span>
+          <h1 class="text-base font-bold text-white">🎬 Cara Menggunakan BintangCilik</h1>
+          <p class="text-xs text-slate-300 mt-0.5">Tonton panduan singkat 45 detik ini agar Orang Tua & Anak mendapatkan hasil maksimal dalam 21 hari.</p>
+        </div>
+        <div id="videoPlayerMount"></div>
+      </section>
+
+      <section class="glass-card p-4 space-y-2.5 text-xs text-slate-300">
+        <h2 class="text-sm font-bold text-white">📌 Ringkasan Rutinitas 10 Menit/Hari</h2>
+        <div class="space-y-2">
+          <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/10">
+            <strong>Menit 1–6 (Anak Bermain):</strong> Selesaikan 1 misi di Peta Pulau bersama Naga Cio.
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/10">
+            <strong>Menit 7–8 (Misi Rumah):</strong> Pilih 1 Misi Dunia Nyata yang disepakati bersama hari ini.
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/10">
+            <strong>Menit 9–10 (Orang Tua):</strong> Cek Dashboard 360° & konsultasi ke Gemini AI bila butuh kalimat pengasuhan spesifik.
+          </div>
+        </div>
+      </section>
+    `;
+
+    activeCleanup = VideoGuidePlayer.mount(
+      mainView.querySelector('#videoPlayerMount'),
+      state.customVideoUrl
+    );
+  }
+
+  /* ==================== TAB 5: PARENT DASHBOARD & AI ==================== */
+  function requireParentPin(onSuccess) {
+    if (parentUnlocked) {
+      onSuccess();
+      return;
+    }
+    openModal(`
+      <div class="space-y-4 text-center">
+        <div class="text-4xl">🔐</div>
+        <h2 class="text-lg font-bold text-white">Gerbang Khusus Orang Tua</h2>
+        <p class="text-xs text-slate-300">Masukkan 4 digit PIN Orang Tua agar anak tidak mengubah pengaturan. <br/><span class="text-amber-300">(PIN Default: <strong>${state.pin}</strong>)</span></p>
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="input-dark text-center text-xl tracking-[0.5em] font-bold" value="" />
+        <div id="pinErr" class="text-xs text-rose-400 hidden">PIN salah! Coba lagi (Default: ${state.pin}).</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="pinCancel" class="btn-ghost py-2.5 text-xs font-bold">Batal</button>
+          <button id="pinSubmit" class="btn-gold py-2.5 text-xs">Buka Dashboard</button>
+        </div>
+      </div>
+    `, (root) => {
+      const inp = root.querySelector('#pinInput');
+      const err = root.querySelector('#pinErr');
+      inp.focus();
+      function submit() {
+        if (inp.value === state.pin) {
+          parentUnlocked = true;
+          SoundFX.calmSuccess();
+          closeModal();
+          onSuccess();
+        } else {
+          SoundFX.bump();
+          err.classList.remove('hidden');
+        }
+      }
+      root.querySelector('#pinCancel').addEventListener('click', closeModal);
+      root.querySelector('#pinSubmit').addEventListener('click', submit);
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+    });
+  }
+
+  function renderParent() {
+    if (!parentUnlocked) {
+      mainView.innerHTML = `
+        <section class="glass-card p-6 text-center space-y-4 my-6">
+          <div class="text-5xl">🔐📊</div>
+          <h1 class="text-lg font-bold text-white">Dashboard 360° &amp; Gemini AI Orang Tua</h1>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Area ini berisi <strong>Peta Radar 6 Karakter ${state.childName}</strong>, <strong>Konsultan Gemini AI</strong>, dan <strong>Bonus Ebook Gratis Shaqila Library</strong>.
+          </p>
+          <button id="btnUnlockParent" class="btn-gold px-6 py-3 text-sm w-full">🔓 Masuk Dashboard Orang Tua (PIN: ${state.pin})</button>
+        </section>
+      `;
+      mainView.querySelector('#btnUnlockParent').addEventListener('click', () => {
+        requireParentPin(() => renderParent());
+      });
+      return;
+    }
+
+    const profile = ParentAnalytics.computeProfile(state);
+
+    mainView.innerHTML = `
+      <!-- Parent Sub-Navigation -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <button data-ptab="report" class="${parentSubTab === 'report' ? 'btn-primary' : 'btn-ghost'} py-2 text-[11px] font-bold">📊 Rapor</button>
+        <button data-ptab="gemini" class="${parentSubTab === 'gemini' ? 'btn-primary' : 'btn-ghost'} py-2 text-[11px] font-bold">🤖 Gemini AI</button>
+        <button data-ptab="ebook" class="${parentSubTab === 'ebook' ? 'btn-primary' : 'btn-ghost'} py-2 text-[11px] font-bold">📖 Ebook</button>
+        <button data-ptab="settings" class="${parentSubTab === 'settings' ? 'btn-primary' : 'btn-ghost'} py-2 text-[11px] font-bold">⚙️ Atur</button>
+      </div>
+      <div id="parentSubContent" class="space-y-4"></div>
+    `;
+
+    mainView.querySelectorAll('[data-ptab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SoundFX.click();
+        parentSubTab = btn.dataset.ptab;
+        renderParent();
+      });
+    });
+
+    const sub = mainView.querySelector('#parentSubContent');
+
+    if (parentSubTab === 'report') {
+      sub.innerHTML = `
+        <section class="glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-400">Analisa Karakter Real-Time</div>
+              <h2 class="text-base font-bold text-white">${state.childName} (${AppData.ageProfiles[state.ageGroup].label})</h2>
+            </div>
+            <span class="glass-pill px-2.5 py-1 text-[11px] font-bold text-emerald-300">Aktif 360°</span>
+          </div>
+
+          ${ParentAnalytics.renderRadarSVG(profile.dimensions)}
+
+          <div class="space-y-2.5">
+            ${profile.dimensions.map((d) => `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-200 font-medium">${d.label}</span>
+                  <span class="font-extrabold" style="color:${d.color}">${d.score}%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full" style="width:${d.score}%; background:${d.color}"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="glass-card p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-bold text-amber-300">🌟 Gaya Belajar &amp; Potensi Bakat Dominan</h3>
+          <div class="p-3 rounded-2xl bg-indigo-950/70 border border-indigo-400/25 space-y-1.5">
+            <div class="font-extrabold text-sm text-white">${profile.learningStyle.name}</div>
+            <p class="text-slate-300 leading-relaxed">${profile.learningStyle.desc}</p>
+            <p class="text-emerald-300"><strong>Saran Kegiatan/Les:</strong> ${profile.learningStyle.activities}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="p-2.5 rounded-xl bg-slate-900/70 border border-white/10">
+              <div class="text-[10px] text-slate-400">Kekuatan Terbesar</div>
+              <div class="font-bold text-emerald-300">${profile.strongest.label} (${profile.strongest.score}%)</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/70 border border-white/10">
+              <div class="text-[10px] text-slate-400">Fokus Latihan</div>
+              <div class="font-bold text-amber-300">${profile.growthArea.label} (${profile.growthArea.score}%)</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card p-4 space-y-2 text-xs">
+          <h3 class="text-sm font-bold text-white">📡 Log Perilaku Game yang Terekam</h3>
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+            <div class="p-2 rounded-xl bg-slate-900/60">⭐ Bintang Ditangkap: <strong>${state.telemetry.starsCaught}</strong></div>
+            <div class="p-2 rounded-xl bg-slate-900/60">💪 Berani Coba Lagi: <strong>${state.telemetry.retries}x</strong></div>
+            <div class="p-2 rounded-xl bg-slate-900/60">🎈 Napas Tenang Pas: <strong>${state.telemetry.breathPerfect}x</strong></div>
+            <div class="p-2 rounded-xl bg-slate-900/60">⚡ Lepas Terburu-buru: <strong>${state.telemetry.breathRush}x</strong></div>
+            <div class="p-2 rounded-xl bg-slate-900/60">💎 Jembatan Memori: <strong>${state.telemetry.memoryWins}x</strong></div>
+            <div class="p-2 rounded-xl bg-slate-900/60">💖 Bantu Sahabat: <strong>${state.telemetry.empathyHelps}x</strong></div>
+          </div>
+        </section>
+      `;
+    } else if (parentSubTab === 'gemini') {
+      sub.innerHTML = `
+        <section class="glass-card p-4 space-y-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Terhubung ke Akun Gemini Masing-Masing</span>
+            <h2 class="text-base font-bold text-white">🤖 Konsultan Parenting AI untuk ${state.childName}</h2>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Tanyakan apa saja tentang emosi, belajar, bakat, atau kebiasaan ${state.childName}. Seluruh data skor gamenya otomatis disertakan!
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button data-q="Apa gaya belajar & les/bakat yang paling cocok untuk anak saya?" class="btn-ghost px-2.5 py-1.5 text-[11px]">🎯 Bakat &amp; Les Cocok?</button>
+            <button data-q="Bagaimana cara menenangkan anak saya saat tantrum atau marah?" class="btn-ghost px-2.5 py-1.5 text-[11px]">🌊 Atasi Tantrum</button>
+            <button data-q="Kenapa anak saya gampang menyerah saat gagal atau ketemu hal susah?" class="btn-ghost px-2.5 py-1.5 text-[11px]">💪 Mental Menyerah</button>
+            <button data-q="Berikan evaluasi 360 derajat lengkap dan jadwal latihan 7 hari ke depan." class="btn-ghost px-2.5 py-1.5 text-[11px]">📋 Evaluasi 360°</button>
+          </div>
+
+          <textarea id="aiQuestion" rows="3" class="input-dark text-xs" placeholder="Tulis pertanyaan Anda tentang ${state.childName} di sini..."></textarea>
+
+          <div class="grid grid-cols-1 gap-2">
+            <button id="btnAskLocal" class="btn-primary py-3 text-xs">✨ Analisa Cepat di Aplikasi ${state.geminiApiKey ? '(Live Gemini API)' : '(Smart Engine)'}</button>
+            <button id="btnOpenPersonalGemini" class="btn-gold py-3 text-xs">🚀 Salin Data Anak &amp; Buka di Akun Gemini Saya</button>
+          </div>
+
+          <div id="aiResponseBox" class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/15 text-xs leading-relaxed text-slate-200 min-h-[90px]">
+            Pilih salah satu pertanyaan cepat di atas atau ketik pertanyaan Anda sendiri.
+          </div>
+        </section>
+      `;
+
+      const qInput = sub.querySelector('#aiQuestion');
+      const resBox = sub.querySelector('#aiResponseBox');
+
+      sub.querySelectorAll('[data-q]').forEach((b) => {
+        b.addEventListener('click', () => {
+          SoundFX.click();
+          qInput.value = b.dataset.q;
+        });
+      });
+
+      sub.querySelector('#btnAskLocal').addEventListener('click', async () => {
+        const q = qInput.value.trim() || 'Berikan evaluasi 360 derajat lengkap anak saya.';
+        SoundFX.click();
+        if (state.geminiApiKey.trim()) {
+          resBox.innerHTML = '⏳ Menghubungi Gemini AI dengan data karakter ' + state.childName + '...';
+          try {
+            const prompt = ParentAnalytics.buildGeminiPrompt(state, q);
+            const reply = await ParentAnalytics.askGeminiAPI(state.geminiApiKey.trim(), prompt);
+            resBox.innerHTML = reply;
+          } catch (err) {
+            resBox.innerHTML = `<span class="text-amber-300">⚠️ Koneksi API Key gagal (${err.message}). Menampilkan Smart Engine lokal:</span><br/><br/>` +
+              ParentAnalytics.offlineConsult(state, q);
+          }
+        } else {
+          resBox.innerHTML = ParentAnalytics.offlineConsult(state, q);
+        }
+      });
+
+      sub.querySelector('#btnOpenPersonalGemini').addEventListener('click', async () => {
+        const q = qInput.value.trim() || 'Berikan analisa lengkap karakter, gaya belajar, dan 3 kalimat parenting harian untuk anak saya.';
+        const fullPrompt = ParentAnalytics.buildGeminiPrompt(state, q);
+        try {
+          await navigator.clipboard.writeText(fullPrompt);
+          showToast('📋 Data profil anak & pertanyaan sudah disalin! Tinggal Paste di Gemini.');
+        } catch (_) {
+          showToast('Membuka Gemini... salin teks dari kotak jawaban bila perlu.');
+        }
+        resBox.innerHTML = `<div class="text-emerald-300 font-bold mb-1">✅ Prompt Personal Siap Paste di Akun Gemini Anda:</div><pre class="whitespace-pre-wrap text-[11px] text-slate-300 font-sans">${fullPrompt}</pre>`;
+        window.open('https://gemini.google.com/app', '_blank', 'noopener');
+      });
+    } else if (parentSubTab === 'ebook') {
+      sub.innerHTML = `
+        <section class="glass-card p-4 space-y-2">
+          <span class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300">GRATIS BONUS PEMBELIAN</span>
+          <h2 class="text-base font-bold text-white">📖 ${AppData.bonusEbook.title}</h2>
+          <p class="text-xs text-slate-400">Oleh ${AppData.bonusEbook.author} • Bisa dibaca langsung di aplikasi</p>
+        </section>
+
+        <div class="space-y-3">
+          ${AppData.bonusEbook.chapters.map((ch) => `
+            <details class="glass-card p-4 group" ${ch.id === 'bab1' ? 'open' : ''}>
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-amber-300">${ch.title}</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${ch.summary}</p>
+                </div>
+                <span class="text-slate-400 text-xs shrink-0">▼</span>
+              </summary>
+              <div class="mt-3 pt-3 border-t border-white/10 space-y-2.5 text-xs text-slate-200 leading-relaxed">
+                ${ch.content.map((para) => `<p>${para}</p>`).join('')}
+              </div>
+            </details>
+          `).join('')}
+        </div>
+      `;
+    } else if (parentSubTab === 'settings') {
+      sub.innerHTML = `
+        <section class="glass-card p-4 space-y-3.5 text-xs">
+          <h2 class="text-sm font-bold text-white">⚙️ Pengaturan Profil Anak &amp; Integrasi</h2>
+
+          <div class="space-y-1">
+            <label class="text-slate-300 font-semibold">Nama Anak</label>
+            <input id="setChildName" class="input-dark" value="${state.childName}" />
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-slate-300 font-semibold">Kelompok Usia (Otomatis Atur Kesulitan Game)</label>
+            <select id="setAgeGroup" class="input-dark">
+              ${Object.entries(AppData.ageProfiles).map(([k, v]) => `
+                <option value="${k}" ${state.ageGroup === k ? 'selected' : ''}>${v.label}</option>
+              `).join('')}
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-slate-300 font-semibold">PIN Orang Tua (4 Angka)</label>
+            <input id="setPin" class="input-dark" maxlength="4" value="${state.pin}" />
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-slate-300 font-semibold">Gemini API Key Pribadi (Opsional — untuk Chat Live di App)</label>
+            <input id="setApiKey" type="password" class="input-dark" placeholder="AIza..." value="${state.geminiApiKey}" />
+            <p class="text-[11px] text-slate-400">Kosongkan bila memakai tombol 1-klik "Buka di Akun Gemini Saya" (Gratis tanpa API Key).</p>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-slate-300 font-semibold">Link Embed Video Panduan Custom (Opsional YouTube Embed)</label>
+            <input id="setVideoUrl" class="input-dark" placeholder="Kosongkan untuk pakai Video Animasi Bawaan" value="${state.customVideoUrl}" />
+          </div>
+
+          <button id="btnSaveSettings" class="btn-emerald w-full py-3 text-xs">💾 Simpan Perubahan</button>
+          <button id="btnResetAll" class="btn-ghost w-full py-2.5 text-xs text-rose-300">🗑️ Reset Semua Progres Demo</button>
+        </section>
+      `;
+
+      sub.querySelector('#btnSaveSettings').addEventListener('click', () => {
+        state.childName = sub.querySelector('#setChildName').value.trim() || 'Bimo';
+        state.ageGroup = sub.querySelector('#setAgeGroup').value;
+        const newPin = sub.querySelector('#setPin').value.trim();
+        if (/^\d{4}$/.test(newPin)) state.pin = newPin;
+        state.geminiApiKey = sub.querySelector('#setApiKey').value.trim();
+        state.customVideoUrl = sub.querySelector('#setVideoUrl').value.trim();
+        saveState();
+        SoundFX.calmSuccess();
+        showToast('✅ Pengaturan berhasil disimpan!');
+      });
+
+      sub.querySelector('#btnResetAll').addEventListener('click', () => {
+        if (confirm('Reset semua progres game dan mulai ulang onboarding?')) {
+          localStorage.removeItem(STORAGE_KEY);
+          state = structuredClone(DEFAULT_STATE);
+          parentUnlocked = false;
+          saveState();
+          showOnboarding();
+          switchTab('map');
+        }
+      });
+    }
+  }
+
+  /* ==================== FIRST-TIME ONBOARDING ==================== */
+  function showOnboarding() {
+    openModal(`
+      <div class="space-y-4">
+        <div class="text-center space-y-1.5">
+          <div class="text-5xl animate-float">🐉✨</div>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
+            Edisi Eksklusif Shaqila Library
+          </span>
+          <h2 class="text-xl font-bold text-white">Selamat Datang di BintangCilik!</h2>
+          <p class="text-xs text-slate-300">Game petualangan karakter 21 hari untuk anak + Dashboard Analisa 360° &amp; Gemini AI untuk Orang Tua.</p>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="font-bold text-slate-200 block mb-1">Siapa nama panggilan Si Kecil?</label>
+            <input id="obName" class="input-dark" value="${state.childName}" placeholder="Misal: Bimo, Aisyah, Kenzo" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-200 block mb-1">Pilih Usia Anak (Game Otomatis Menyesuaikan):</label>
+            <div class="grid grid-cols-1 gap-2" id="obAgeList">
+              ${Object.entries(AppData.ageProfiles).map(([k, v]) => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/80 border border-white/15 cursor-pointer">
+                  <input type="radio" name="obAge" value="${k}" ${state.ageGroup === k ? 'checked' : ''} class="accent-amber-400" />
+                  <div>
+                    <div class="font-bold text-white">${v.label}</div>
+                    <div class="text-[11px] text-slate-400">${v.badge}</div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <button id="obStartBtn" class="btn-gold w-full py-3.5 text-sm">🚀 Mulai Petualangan Bintang!</button>
+      </div>
+    `, (root) => {
+      root.querySelector('#obStartBtn').addEventListener('click', () => {
+        state.childName = root.querySelector('#obName').value.trim() || 'Bimo';
+        const checked = root.querySelector('input[name="obAge"]:checked');
+        if (checked) state.ageGroup = checked.value;
+        state.onboarded = true;
+        saveState();
+        SoundFX.fanfare();
+        closeModal();
+        switchTab('map');
+        showToast(`✨ Selamat datang, Pahlawan ${state.childName}!`);
+      });
+    });
+  }
+
+  /* ==================== TAB ROUTER ==================== */
+  function switchTab(tab) {
+    runCleanup();
+    activeTab = tab;
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (tab === 'map') renderMap();
+    else if (tab === 'pet') renderPet();
+    else if (tab === 'quests') renderQuests();
+    else if (tab === 'guide') renderGuide();
+    else if (tab === 'parent') renderParent();
+  }
+
+  // Bind Navigation & Mute Button
+  document.querySelectorAll('.nav-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      SoundFX.click();
+      switchTab(btn.dataset.tab);
+    });
+  });
+
+  const muteBtn = document.getElementById('btnMute');
+  muteBtn.addEventListener('click', () => {
+    const next = !SoundFX.isMuted();
+    SoundFX.setMuted(next);
+    muteBtn.textContent = next ? '🔇' : '🔊';
+  });
+
+  // Initialize App
+  updateHeader();
+  switchTab('map');
+  if (!state.onboarded) {
+    showOnboarding();
+  }
+})();
+
+</script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
