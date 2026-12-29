@@ -34,7 +34,7 @@ jobs:
       - name: Prepare web assets and Capacitor Android project
         run: |
           mkdir -p www
-          cp index.html manifest.json sw.js icon.svg www/
+          cp index.html manifest.json sw.js icon.svg three.module.min.js www/
           npm init -y
           npm install @capacitor/core@^6.2.0 @capacitor/cli@^6.2.0 @capacitor/android@^6.2.0
           cat << 'EOF' > capacitor.config.json
